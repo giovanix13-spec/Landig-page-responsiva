@@ -327,6 +327,29 @@
     
     <!-- Phosphor Icons -->
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <style>
+        .clients-tag-cloud a.ed-client-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: #EBF4FC;
+            color: #0066CC;
+            border: 1px solid rgba(0, 102, 204, 0.25);
+            padding: 6px 14px;
+            border-radius: var(--radius-pill);
+            font-size: 0.8125rem;
+            font-weight: 600;
+            letter-spacing: 0.01em;
+            transition: all var(--transition-apple);
+        }
+        .clients-tag-cloud a.ed-client-pill:hover {
+            background: #0066CC;
+            color: #FFFFFF;
+            border-color: #0066CC;
+            transform: translateY(-1px);
+        }
+    </style>
 </head>
 <body>
     <!-- Google Tag Manager (noscript) -->
@@ -455,6 +478,31 @@
                 </div>
 
                 <div class="gallery-grid">
+                    <!-- 1. Drogaria Estrela Dalva (Branding, Campanhas, Mascote 3D & E-commerce) -->
+                    <article class="project-card col-full">
+                        <a href="estrela-dalva.html" class="project-media-wrapper" style="display: block;">
+                            <img src="assets/projects/estrela-dalva-hero.png" alt="Drogaria Estrela Dalva — Direção de Arte, Mascote 3D, Campanhas Sazonais e E-commerce" loading="eager">
+                        </a>
+                        <div class="project-content">
+                            <div>
+                                <div class="project-meta">
+                                    <span class="project-tag">Direção de Arte, Campanhas &amp; E-commerce</span>
+                                    <span style="color: var(--text-tertiary);">•</span>
+                                    <span style="font-size: 0.8125rem; color: var(--text-secondary);">Drogaria Estrela Dalva</span>
+                                </div>
+                                <h3 class="project-title">Drogaria Estrela Dalva — Campanhas Sazonais, Mascote 3D &amp; E-commerce</h3>
+                                <p class="project-desc">
+                                    Desenvolvimento completo da comunicação anual e presença digital para drogaria tradicional com 30 anos de história. O projeto reúne a criação do mascote 3D com múltiplos figurinos, direção de arte para 10 campanhas sazonais desdobradas em banners, stories e tabloides, além da construção do e-commerce próprio da marca.
+                                </p>
+                            </div>
+                            <div>
+                                <a href="estrela-dalva.html" class="link-apple">
+                                    Ver estudo de caso completo <span class="arrow">→</span>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
                     <!-- 1. Nescau Duo (Key Visual & Campanha) -->
                     <article class="project-card col-full">
                         <div class="project-media-wrapper">
@@ -730,7 +778,7 @@
                         <p>Fortalecimento de marca e comunicação visual para grandes redes da região:</p>
                         <div class="clients-tag-cloud">
                             <span>Drogaria Polvilho</span>
-                            <span>Drogaria Estrela Dalva</span>
+                            <a href="estrela-dalva.html" class="ed-client-pill" title="Explorar case completo da Drogaria Estrela Dalva">Drogaria Estrela Dalva <i class="ph ph-arrow-up-right"></i></a>
                             <span>Drogaria Leal</span>
                             <span>Drogaria da Ponte</span>
                         </div>
