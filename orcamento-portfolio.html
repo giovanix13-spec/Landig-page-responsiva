@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Orçamento de Portfólio Digital e Impresso | Giovani Almeida</title>
-    <meta name="description" content="Orçamento de portfólios profissionais, digitais e impressos, com design sob medida por Giovani Almeida.">
+    <title>Orçamento de Portfólios Premium, Digitais e Impressos | Giovani Almeida</title>
+    <meta name="description" content="Orçamento de portfólios premium, digitais e impressos, com página online animada e página para QR Code. Design sob medida por Giovani Almeida.">
     <!-- Página privada: acessível somente por link direto, fora do Google e do sitemap -->
     <meta name="robots" content="noindex, nofollow, noarchive">
     <link rel="canonical" href="https://giovanialmeida.store/orcamento-portfolio.html">
@@ -137,6 +137,15 @@
         .card li { display: flex; align-items: flex-start; gap: 10px; padding: 7px 0; font-size: 0.93rem; color: var(--text-body); }
         .card li i { color: var(--accent-blue); font-size: 1.15rem; margin-top: 2px; flex: none; }
 
+        .note {
+            display: flex; gap: 16px; align-items: flex-start; margin-top: 22px;
+            background: var(--accent-blue-light); border: 1px solid rgba(0, 102, 204, 0.18);
+            border-radius: var(--radius-lg); padding: 22px 24px; font-size: 0.95rem; color: var(--text-body);
+        }
+        .note .ico { flex: none; width: 46px; height: 46px; font-size: 1.45rem; margin: 0; background: #fff; }
+        .note b { display: block; font-size: 1.02rem; color: var(--text-primary); margin-bottom: 4px; }
+        .note em { font-style: normal; font-weight: 600; color: var(--accent-blue); }
+
         /* O QUE MUDA O VALOR */
         .grid-factors { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
         .factor {
@@ -221,6 +230,7 @@
             .bar .btn { width: auto; }
             .hero-actions { flex-direction: column; }
             .cta { padding: 44px 20px; }
+            .note { flex-direction: column; padding: 18px; gap: 12px; }
         }
         @media (prefers-reduced-motion: reduce) { .reveal { transition: none; opacity: 1; transform: none; } html { scroll-behavior: auto; } }
     </style>
@@ -241,9 +251,9 @@
 
         <!-- HERO -->
         <div class="hero">
-            <div class="eyebrow"><i class="ph-fill ph-sparkle"></i> Orçamento de portfólios</div>
-            <h1>Portfólios profissionais, <span>digitais e impressos.</span></h1>
-            <p class="lead">Design sob medida para apresentar o seu trabalho com clareza e credibilidade. Veja abaixo como funciona e quanto costuma custar.</p>
+            <div class="eyebrow"><i class="ph-fill ph-crown-simple"></i> Orçamento de portfólios premium</div>
+            <h1>Portfólios premium, <span>digitais e impressos.</span></h1>
+            <p class="lead">Design sob medida para apresentar o seu trabalho com clareza e credibilidade. No formato digital, você ainda recebe uma página online animada e uma página para QR Code. Veja abaixo como funciona e quanto costuma custar.</p>
             <div class="hero-actions">
                 <a class="btn btn-primary" href="#formatos"><i class="ph-bold ph-arrow-down"></i> Ver formatos e valores</a>
                 <a class="btn btn-wa js-wa" href="#" target="_blank" rel="noopener"><i class="ph-fill ph-whatsapp-logo"></i> Pedir orçamento</a>
@@ -271,8 +281,9 @@
                     <p>Para enviar por WhatsApp, e-mail e redes sociais.</p>
                     <ul>
                         <li><i class="ph-fill ph-check-circle"></i>PDF otimizado para tela e celular</li>
-                        <li><i class="ph-fill ph-check-circle"></i>Layout exclusivo</li>
-                        <li><i class="ph-fill ph-check-circle"></i>Arquivo em alta resolução</li>
+                        <li><i class="ph-fill ph-check-circle"></i>Página online animada com o seu portfólio (sem domínio próprio)</li>
+                        <li><i class="ph-fill ph-check-circle"></i>Página pronta para QR Code (sem domínio próprio)</li>
+                        <li><i class="ph-fill ph-check-circle"></i>Layout exclusivo e arquivo em alta resolução</li>
                     </ul>
                 </article>
                 <article class="card">
@@ -293,11 +304,60 @@
                     <div class="price"><small>a partir de</small>R$ 2.600</div>
                     <p>As duas versões, cada uma ajustada ao seu uso.</p>
                     <ul>
-                        <li><i class="ph-fill ph-check-circle"></i>Tudo do digital e do impresso</li>
+                        <li><i class="ph-fill ph-check-circle"></i>Tudo do digital (com página online e QR Code) e do impresso</li>
                         <li><i class="ph-fill ph-check-circle"></i>Visual igual nos dois formatos</li>
                         <li><i class="ph-fill ph-check-circle"></i>Melhor custo por versão</li>
                     </ul>
                 </article>
+            </div>
+        </section>
+
+        <!-- O QUE VEM NO DIGITAL -->
+        <section id="digital" class="reveal">
+            <div class="sec-head">
+                <div class="kicker">Formato digital</div>
+                <h2>O que você recebe no portfólio digital</h2>
+                <p class="sub">Além do arquivo em PDF, você recebe duas páginas prontas na internet. Veja de forma simples o que é cada entrega:</p>
+            </div>
+            <div class="grid-3">
+                <article class="card">
+                    <div class="ico"><i class="ph-bold ph-file-pdf"></i></div>
+                    <h3>1. Arquivo PDF</h3>
+                    <p>É o seu portfólio em um arquivo único, como uma apresentação. Você manda por WhatsApp ou e-mail e a pessoa abre no celular ou no computador, sem instalar nada.</p>
+                    <ul>
+                        <li><i class="ph-fill ph-check-circle"></i>Leve e fácil de enviar</li>
+                        <li><i class="ph-fill ph-check-circle"></i>Boa leitura no celular</li>
+                    </ul>
+                </article>
+                <article class="card featured">
+                    <span class="ribbon"><i class="ph-fill ph-sparkle"></i> Com animações</span>
+                    <div class="ico"><i class="ph-bold ph-browser"></i></div>
+                    <h3>2. Sua página online</h3>
+                    <p>É um site de uma página só, com o mesmo portfólio, mas com movimento: textos e imagens que aparecem e deslizam enquanto a pessoa rola a tela. Fica no ar com um endereço (link) só seu, para você colocar na bio do Instagram ou enviar para clientes.</p>
+                    <ul>
+                        <li><i class="ph-fill ph-check-circle"></i>Mesmo conteúdo do portfólio</li>
+                        <li><i class="ph-fill ph-check-circle"></i>Animações e visual moderno</li>
+                        <li><i class="ph-fill ph-check-circle"></i>Funciona no celular e no computador</li>
+                        <li><i class="ph-fill ph-check-circle"></i>Sem domínio próprio (veja o aviso abaixo)</li>
+                    </ul>
+                </article>
+                <article class="card">
+                    <div class="ico"><i class="ph-bold ph-qr-code"></i></div>
+                    <h3>3. Página para QR Code</h3>
+                    <p>É uma página simples e rápida, pensada para quem aponta a câmera do celular para o seu QR Code (cartão de visita, folder, vitrine, crachá). Em segundos a pessoa vê o seu portfólio e fala com você.</p>
+                    <ul>
+                        <li><i class="ph-fill ph-check-circle"></i>Abre rápido, até em internet fraca</li>
+                        <li><i class="ph-fill ph-check-circle"></i>Ideal para material impresso</li>
+                        <li><i class="ph-fill ph-check-circle"></i>Sem domínio próprio (veja o aviso abaixo)</li>
+                    </ul>
+                </article>
+            </div>
+            <div class="note">
+                <div class="ico"><i class="ph-bold ph-info"></i></div>
+                <div>
+                    <b>O que significa "sem domínio próprio"?</b>
+                    <p>Domínio é o nome do site, como <em>seunome.com.br</em>. Nas duas páginas acima, você <strong>não</strong> recebe um nome exclusivo desse tipo: o endereço (link) será do tipo <em>giovanialmeida.store/seu-nome</em>, ou outro endereço gratuito que combinarmos. Funciona normalmente, é só um link menos curto. Se mais para frente você quiser um domínio só seu, dá para contratar à parte e eu faço a ligação para você.</p>
+                </div>
             </div>
         </section>
 
@@ -372,7 +432,7 @@
 
     <div class="bar" role="complementary">
         <div>
-            <small>Portfólio digital, impresso ou os dois</small>
+            <small>Portfólio premium · digital, impresso ou os dois</small>
             <strong>A partir de R$ 2.000</strong>
         </div>
         <a class="btn btn-wa js-wa" href="#" target="_blank" rel="noopener"><i class="ph-fill ph-whatsapp-logo"></i> Pedir orçamento</a>
@@ -381,10 +441,10 @@
     <script>
         var WHATS = "5511964894096";
         var EMAIL = "contato@giovanialmeida.com";
-        var msg = "Olá, Giovani! Vi o seu orçamento de portfólios e gostaria de uma proposta para o meu projeto.";
+        var msg = "Olá, Giovani! Vi o seu orçamento de portfólios premium e gostaria de uma proposta para o meu projeto.";
         var waUrl = "https://wa.me/" + WHATS + "?text=" + encodeURIComponent(msg);
         document.querySelectorAll(".js-wa").forEach(function (a) { a.href = waUrl; });
-        document.getElementById("mail-link").href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent("Orçamento de portfólio") + "&body=" + encodeURIComponent(msg);
+        document.getElementById("mail-link").href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent("Orçamento de portfólio premium") + "&body=" + encodeURIComponent(msg);
 
         var io = new IntersectionObserver(function (entries) {
             entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("visible"); io.unobserve(e.target); } });
