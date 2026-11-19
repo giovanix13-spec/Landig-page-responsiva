@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Orçamento de Portfólio Digital e Impresso | Giovani Almeida</title>
+    <meta name="description" content="Orçamento de portfólios profissionais, digitais e impressos, com design sob medida por Giovani Almeida.">
+    <!-- Página privada: acessível somente por link direto, fora do Google e do sitemap -->
+    <meta name="robots" content="noindex, nofollow, noarchive">
+    <link rel="canonical" href="https://giovanialmeida.store/orcamento-portfolio.html">
+    <meta name="theme-color" content="#F5F5F7">
+
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <style>
+        :root {
+            --bg-base: #F5F5F7;
+            --bg-white: #FFFFFF;
+            --bg-subtle: #E8E8ED;
+            --text-primary: #1D1D1F;
+            --text-secondary: #86868B;
+            --text-body: #424245;
+            --accent-blue: #0066CC;
+            --accent-blue-hover: #0077ED;
+            --accent-blue-light: #EBF4FC;
+            --whatsapp-green: #25D366;
+            --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", "Inter", sans-serif;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --radius-xl: 32px;
+            --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.04);
+            --shadow-elevated: 0 20px 48px rgba(0, 0, 0, 0.08);
+            --transition-apple: 0.28s cubic-bezier(0.25, 0.1, 0.25, 1);
+        }
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+        html { scroll-behavior: smooth; background: var(--bg-base); }
+        body {
+            font-family: var(--font-sans);
+            background: var(--bg-base);
+            color: var(--text-primary);
+            line-height: 1.55;
+            letter-spacing: -0.011em;
+            overflow-x: hidden;
+            padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+        }
+        a { text-decoration: none; color: inherit; transition: all var(--transition-apple); }
+        .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+        /* HEADER */
+        .top {
+            position: sticky; top: 0; z-index: 50;
+            background: rgba(255, 255, 255, 0.82);
+            backdrop-filter: saturate(180%) blur(20px);
+            -webkit-backdrop-filter: saturate(180%) blur(20px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+        }
+        .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 14px; height: 64px; }
+        .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 1rem; letter-spacing: -0.02em; }
+        .brand-dot {
+            width: 28px; height: 28px; border-radius: 9px;
+            background: linear-gradient(135deg, #0066CC, #4F9CF5);
+            display: grid; place-items: center; color: #fff; font-size: 0.95rem;
+        }
+        .badge-private {
+            display: inline-flex; align-items: center; gap: 6px;
+            font-size: 0.72rem; font-weight: 600; color: var(--accent-blue);
+            background: var(--accent-blue-light); padding: 6px 12px; border-radius: 999px;
+        }
+
+        /* HERO */
+        .hero { padding: 72px 0 24px; text-align: center; }
+        .eyebrow {
+            display: inline-flex; align-items: center; gap: 8px;
+            font-size: 0.8rem; font-weight: 600; color: var(--accent-blue);
+            background: var(--bg-white); border: 1px solid var(--bg-subtle);
+            padding: 7px 14px; border-radius: 999px; margin-bottom: 22px;
+        }
+        h1 {
+            font-size: clamp(2.1rem, 6vw, 3.9rem); font-weight: 800;
+            letter-spacing: -0.035em; line-height: 1.05; margin-bottom: 18px;
+        }
+        h1 span { color: var(--accent-blue); }
+        .lead { color: var(--text-secondary); font-size: clamp(1.02rem, 2.4vw, 1.25rem); max-width: 40em; margin: 0 auto 30px; }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+            padding: 14px 26px; border-radius: 999px; font-weight: 600; font-size: 0.96rem; cursor: pointer; border: none;
+        }
+        .btn-primary { background: var(--accent-blue); color: #fff; }
+        .btn-primary:hover { background: var(--accent-blue-hover); transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0, 102, 204, 0.28); }
+        .btn-secondary { background: var(--bg-white); color: var(--text-primary); border: 1px solid var(--bg-subtle); }
+        .btn-secondary:hover { transform: translateY(-2px); box-shadow: var(--shadow-card); }
+        .btn-wa { background: var(--whatsapp-green); color: #fff; }
+        .btn-wa:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(37, 211, 102, 0.3); }
+
+        .trust { display: flex; flex-wrap: wrap; gap: 10px 22px; justify-content: center; margin-top: 34px; color: var(--text-secondary); font-size: 0.86rem; font-weight: 500; }
+        .trust span { display: inline-flex; align-items: center; gap: 7px; }
+        .trust i { color: var(--accent-blue); font-size: 1.1rem; }
+
+        /* SECTIONS */
+        section { padding: 64px 0 0; }
+        .sec-head { text-align: center; margin-bottom: 36px; }
+        .sec-head .kicker { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-blue); }
+        h2 { font-size: clamp(1.7rem, 4.2vw, 2.5rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; margin: 8px 0 10px; }
+        .sub { color: var(--text-secondary); max-width: 38em; margin: 0 auto; font-size: 1.02rem; }
+
+        /* FORMATOS */
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+        .card {
+            position: relative; background: var(--bg-white); border-radius: var(--radius-lg);
+            padding: 30px 26px; box-shadow: var(--shadow-card); border: 1px solid transparent;
+            display: flex; flex-direction: column; transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .card:hover { transform: translateY(-6px); box-shadow: var(--shadow-elevated); }
+        .card.featured { border-color: var(--accent-blue); box-shadow: 0 0 0 1px var(--accent-blue), var(--shadow-elevated); }
+        .ribbon {
+            position: absolute; top: -13px; left: 50%; transform: translateX(-50%);
+            background: var(--accent-blue); color: #fff; font-size: 0.72rem; font-weight: 700;
+            padding: 5px 14px; border-radius: 999px; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+        }
+        .ico {
+            width: 54px; height: 54px; border-radius: 16px; background: var(--accent-blue-light);
+            color: var(--accent-blue); display: grid; place-items: center; font-size: 1.7rem; margin-bottom: 18px;
+        }
+        .card h3 { font-size: 1.28rem; font-weight: 700; letter-spacing: -0.02em; }
+        .price { margin: 12px 0 6px; font-size: 2.2rem; font-weight: 800; letter-spacing: -0.03em; }
+        .price small { display: block; font-size: 0.8rem; font-weight: 500; color: var(--text-secondary); letter-spacing: 0; margin-bottom: 2px; }
+        .card > p { color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 18px; }
+        .card ul { list-style: none; margin-top: auto; border-top: 1px solid var(--bg-subtle); padding-top: 14px; }
+        .card li { display: flex; align-items: flex-start; gap: 10px; padding: 7px 0; font-size: 0.93rem; color: var(--text-body); }
+        .card li i { color: var(--accent-blue); font-size: 1.15rem; margin-top: 2px; flex: none; }
+
+        /* O QUE MUDA O VALOR */
+        .grid-factors { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+        .factor {
+            display: flex; align-items: center; gap: 14px; background: var(--bg-white);
+            border-radius: var(--radius-md); padding: 18px 20px; box-shadow: var(--shadow-card);
+            font-weight: 500; font-size: 0.97rem;
+        }
+        .factor i { flex: none; width: 42px; height: 42px; border-radius: 12px; background: var(--accent-blue-light); color: var(--accent-blue); display: grid; place-items: center; font-size: 1.35rem; }
+
+        /* PASSOS */
+        .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; list-style: none; counter-reset: s; position: relative; }
+        .step { background: var(--bg-white); border-radius: var(--radius-lg); padding: 26px 22px; box-shadow: var(--shadow-card); counter-increment: s; position: relative; }
+        .step::after {
+            content: counter(s, decimal-leading-zero); position: absolute; top: 18px; right: 20px;
+            font-size: 0.82rem; font-weight: 800; color: var(--bg-subtle); letter-spacing: 0.04em;
+        }
+        .step .ico { width: 48px; height: 48px; font-size: 1.5rem; margin-bottom: 14px; }
+        .step b { display: block; font-size: 1.05rem; margin-bottom: 6px; letter-spacing: -0.015em; }
+        .step p { color: var(--text-secondary); font-size: 0.92rem; }
+
+        /* CONDIÇÕES */
+        .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+        .term { background: var(--bg-white); border-radius: var(--radius-lg); padding: 26px 22px; box-shadow: var(--shadow-card); }
+        .term .ico { width: 46px; height: 46px; font-size: 1.45rem; margin-bottom: 14px; }
+        .term h3 { font-size: 1.02rem; margin-bottom: 6px; }
+        .term p { color: var(--text-secondary); font-size: 0.92rem; }
+
+        /* CTA */
+        .cta {
+            margin-top: 72px; border-radius: var(--radius-xl); padding: 56px 28px; text-align: center; color: #fff;
+            background: radial-gradient(circle at 20% 0%, #2F86E8 0%, #0066CC 45%, #004A99 100%);
+            box-shadow: 0 24px 60px rgba(0, 102, 204, 0.28);
+        }
+        .cta .ico { background: rgba(255, 255, 255, 0.18); color: #fff; margin: 0 auto 18px; }
+        .cta h2 { color: #fff; margin: 0 0 10px; }
+        .cta p { color: rgba(255, 255, 255, 0.85); max-width: 34em; margin: 0 auto 26px; }
+        .cta .actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+        .cta .btn-light { background: #fff; color: var(--accent-blue); }
+        .cta .btn-light:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2); }
+        .cta .btn-ghost { background: rgba(255, 255, 255, 0.16); color: #fff; border: 1px solid rgba(255, 255, 255, 0.35); }
+        .cta .btn-ghost:hover { background: rgba(255, 255, 255, 0.26); }
+
+        footer { padding: 52px 0 24px; text-align: center; color: var(--text-secondary); font-size: 0.9rem; }
+        footer p + p { margin-top: 8px; }
+        footer a { color: var(--accent-blue); font-weight: 500; }
+        footer a:hover { text-decoration: underline; }
+        .foot-icons { display: flex; gap: 10px; justify-content: center; margin-bottom: 16px; }
+        .foot-icons a { width: 40px; height: 40px; border-radius: 12px; background: var(--bg-white); display: grid; place-items: center; font-size: 1.2rem; color: var(--text-primary); box-shadow: var(--shadow-card); }
+        .foot-icons a:hover { color: var(--accent-blue); transform: translateY(-2px); }
+
+        /* BARRA FIXA */
+        .bar {
+            position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 60;
+            max-width: 720px; margin: 0 auto; background: rgba(29, 29, 31, 0.88);
+            backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px);
+            color: #fff; border-radius: 999px; padding: 10px 10px 10px 24px;
+            display: flex; align-items: center; justify-content: space-between; gap: 14px;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25);
+        }
+        .bar small { display: block; font-size: 0.72rem; opacity: 0.7; line-height: 1.2; }
+        .bar strong { font-size: 1.05rem; letter-spacing: -0.02em; }
+        .bar .btn { padding: 12px 22px; font-size: 0.9rem; white-space: nowrap; }
+
+        .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
+        .reveal.visible { opacity: 1; transform: none; }
+
+        @media (max-width: 900px) {
+            .grid-4, .steps { grid-template-columns: repeat(2, 1fr); }
+            .grid-3 { grid-template-columns: 1fr; }
+            .grid-factors { grid-template-columns: repeat(2, 1fr); }
+            .card.featured { margin-top: 10px; }
+        }
+        @media (max-width: 600px) {
+            .wrap { padding: 0 18px; }
+            .hero { padding: 48px 0 12px; }
+            section { padding-top: 52px; }
+            .grid-4, .steps, .grid-factors { grid-template-columns: 1fr; }
+            .badge-private span { display: none; }
+            .bar { padding-left: 18px; }
+            .bar small { display: none; }
+            .btn { width: 100%; }
+            .bar .btn { width: auto; }
+            .hero-actions { flex-direction: column; }
+            .cta { padding: 44px 20px; }
+        }
+        @media (prefers-reduced-motion: reduce) { .reveal { transition: none; opacity: 1; transform: none; } html { scroll-behavior: auto; } }
+    </style>
+</head>
+<body>
+
+    <header class="top">
+        <div class="wrap">
+            <a href="index.html" class="brand" title="Ir para o portfólio principal">
+                <span class="brand-dot"><i class="ph-bold ph-pen-nib"></i></span>
+                Giovani Almeida
+            </a>
+            <span class="badge-private"><i class="ph-fill ph-lock-simple"></i><span>Proposta exclusiva</span></span>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <!-- HERO -->
+        <div class="hero">
+            <div class="eyebrow"><i class="ph-fill ph-sparkle"></i> Orçamento de portfólios</div>
+            <h1>Portfólios profissionais, <span>digitais e impressos.</span></h1>
+            <p class="lead">Design sob medida para apresentar o seu trabalho com clareza e credibilidade. Veja abaixo como funciona e quanto costuma custar.</p>
+            <div class="hero-actions">
+                <a class="btn btn-primary" href="#formatos"><i class="ph-bold ph-arrow-down"></i> Ver formatos e valores</a>
+                <a class="btn btn-wa js-wa" href="#" target="_blank" rel="noopener"><i class="ph-fill ph-whatsapp-logo"></i> Pedir orçamento</a>
+            </div>
+            <div class="trust">
+                <span><i class="ph-fill ph-seal-check"></i> Layout exclusivo</span>
+                <span><i class="ph-fill ph-arrows-clockwise"></i> 2 rodadas de ajustes</span>
+                <span><i class="ph-fill ph-device-mobile"></i> Digital e impresso</span>
+                <span><i class="ph-fill ph-map-pin"></i> Atendimento para todo o Brasil</span>
+            </div>
+        </div>
+
+        <!-- FORMATOS -->
+        <section id="formatos" class="reveal">
+            <div class="sec-head">
+                <div class="kicker">Formatos</div>
+                <h2>Escolha o formato ideal</h2>
+                <p class="sub">Escolha o formato que combina com o seu uso. O valor final é definido depois de entender o seu projeto.</p>
+            </div>
+            <div class="grid-3">
+                <article class="card">
+                    <div class="ico"><i class="ph-bold ph-device-mobile-camera"></i></div>
+                    <h3>Portfólio digital</h3>
+                    <div class="price"><small>a partir de</small>R$ 2.000</div>
+                    <p>Para enviar por WhatsApp, e-mail e redes sociais.</p>
+                    <ul>
+                        <li><i class="ph-fill ph-check-circle"></i>PDF otimizado para tela e celular</li>
+                        <li><i class="ph-fill ph-check-circle"></i>Layout exclusivo</li>
+                        <li><i class="ph-fill ph-check-circle"></i>Arquivo em alta resolução</li>
+                    </ul>
+                </article>
+                <article class="card">
+                    <div class="ico"><i class="ph-bold ph-printer"></i></div>
+                    <h3>Portfólio impresso</h3>
+                    <div class="price"><small>a partir de</small>R$ 2.400</div>
+                    <p>Para entregar em reuniões, eventos e visitas.</p>
+                    <ul>
+                        <li><i class="ph-fill ph-check-circle"></i>Arquivo pronto para gráfica</li>
+                        <li><i class="ph-fill ph-check-circle"></i>Layout exclusivo</li>
+                        <li><i class="ph-fill ph-check-circle"></i>Orientação de papel e acabamento</li>
+                    </ul>
+                </article>
+                <article class="card featured">
+                    <span class="ribbon"><i class="ph-fill ph-star"></i> Melhor custo-benefício</span>
+                    <div class="ico"><i class="ph-bold ph-stack"></i></div>
+                    <h3>Digital e impresso</h3>
+                    <div class="price"><small>a partir de</small>R$ 2.600</div>
+                    <p>As duas versões, cada uma ajustada ao seu uso.</p>
+                    <ul>
+                        <li><i class="ph-fill ph-check-circle"></i>Tudo do digital e do impresso</li>
+                        <li><i class="ph-fill ph-check-circle"></i>Visual igual nos dois formatos</li>
+                        <li><i class="ph-fill ph-check-circle"></i>Melhor custo por versão</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        <!-- O QUE MUDA O VALOR -->
+        <section class="reveal">
+            <div class="sec-head">
+                <div class="kicker">Investimento</div>
+                <h2>O que muda o valor</h2>
+                <p class="sub">Cada portfólio é diferente. Estes pontos entram na conta do seu orçamento:</p>
+            </div>
+            <div class="grid-factors">
+                <div class="factor"><i class="ph-bold ph-files"></i>Quantidade de páginas</div>
+                <div class="factor"><i class="ph-bold ph-image"></i>Se você já tem textos e imagens prontos</div>
+                <div class="factor"><i class="ph-bold ph-magic-wand"></i>Necessidade de criar ou tratar conteúdo</div>
+                <div class="factor"><i class="ph-bold ph-pencil-simple-line"></i>Versão editável para você atualizar depois</div>
+                <div class="factor"><i class="ph-bold ph-instagram-logo"></i>Peças extras para redes sociais</div>
+                <div class="factor"><i class="ph-bold ph-calendar-check"></i>Prazo desejado</div>
+            </div>
+        </section>
+
+        <!-- COMO FUNCIONA -->
+        <section class="reveal">
+            <div class="sec-head">
+                <div class="kicker">Processo</div>
+                <h2>Como funciona</h2>
+                <p class="sub">Você acompanha cada etapa e sempre sabe o que vem a seguir.</p>
+            </div>
+            <ol class="steps">
+                <li class="step"><div class="ico"><i class="ph-bold ph-chats-circle"></i></div><b>Entendimento</b><p>Conversamos sobre o seu trabalho e seus objetivos.</p></li>
+                <li class="step"><div class="ico"><i class="ph-bold ph-compass"></i></div><b>O plano</b><p>Definimos a estrutura e o estilo visual do portfólio.</p></li>
+                <li class="step"><div class="ico"><i class="ph-bold ph-paint-brush-broad"></i></div><b>A criação</b><p>Eu desenvolvo o material e você envia seus ajustes.</p></li>
+                <li class="step"><div class="ico"><i class="ph-bold ph-package"></i></div><b>O resultado</b><p>Você recebe os arquivos finais prontos para usar.</p></li>
+            </ol>
+        </section>
+
+        <!-- CONDIÇÕES -->
+        <section class="reveal">
+            <div class="sec-head">
+                <div class="kicker">Transparência</div>
+                <h2>Condições</h2>
+                <p class="sub">Tudo claro desde o início, sem surpresas.</p>
+            </div>
+            <div class="grid-4">
+                <div class="term"><div class="ico"><i class="ph-bold ph-clock"></i></div><h3>Prazo</h3><p>Combinado conforme o tamanho e a complexidade do projeto.</p></div>
+                <div class="term"><div class="ico"><i class="ph-bold ph-wallet"></i></div><h3>Pagamento</h3><p>50% para iniciar e 50% na entrega dos arquivos finais.</p></div>
+                <div class="term"><div class="ico"><i class="ph-bold ph-arrows-clockwise"></i></div><h3>Ajustes</h3><p>2 rodadas incluídas em todos os projetos.</p></div>
+                <div class="term"><div class="ico"><i class="ph-bold ph-printer"></i></div><h3>Impressão</h3><p>O custo da gráfica não está incluso no valor do projeto.</p></div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <div class="cta reveal">
+            <div class="ico"><i class="ph-bold ph-rocket-launch"></i></div>
+            <h2>Peça o seu orçamento personalizado</h2>
+            <p>Me conte um pouco sobre o seu projeto e eu envio uma proposta com o valor exato.</p>
+            <div class="actions">
+                <a class="btn btn-light js-wa" href="#" target="_blank" rel="noopener"><i class="ph-fill ph-whatsapp-logo"></i> Falar com o Giovani</a>
+                <a class="btn btn-ghost" id="mail-link" href="#"><i class="ph-bold ph-envelope-simple"></i> Enviar e-mail</a>
+            </div>
+        </div>
+
+        <footer>
+            <div class="foot-icons">
+                <a href="https://giovanialmeida.store/" aria-label="Site" title="Site"><i class="ph-bold ph-globe"></i></a>
+                <a class="js-wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><i class="ph-fill ph-whatsapp-logo"></i></a>
+                <a href="mailto:contato@giovanialmeida.com" aria-label="E-mail" title="E-mail"><i class="ph-bold ph-envelope-simple"></i></a>
+            </div>
+            <p>Giovani Almeida, direção de arte e estratégia de marcas. Cajamar, SP, com atendimento para todo o Brasil.</p>
+            <p>Veja meus trabalhos: <a href="https://giovanialmeida.store/">giovanialmeida.store</a> · E-mail: <a href="mailto:contato@giovanialmeida.com">contato@giovanialmeida.com</a></p>
+        </footer>
+    </main>
+
+    <div class="bar" role="complementary">
+        <div>
+            <small>Portfólio digital, impresso ou os dois</small>
+            <strong>A partir de R$ 2.000</strong>
+        </div>
+        <a class="btn btn-wa js-wa" href="#" target="_blank" rel="noopener"><i class="ph-fill ph-whatsapp-logo"></i> Pedir orçamento</a>
+    </div>
+
+    <script>
+        var WHATS = "5511964894096";
+        var EMAIL = "contato@giovanialmeida.com";
+        var msg = "Olá, Giovani! Vi o seu orçamento de portfólios e gostaria de uma proposta para o meu projeto.";
+        var waUrl = "https://wa.me/" + WHATS + "?text=" + encodeURIComponent(msg);
+        document.querySelectorAll(".js-wa").forEach(function (a) { a.href = waUrl; });
+        document.getElementById("mail-link").href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent("Orçamento de portfólio") + "&body=" + encodeURIComponent(msg);
+
+        var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("visible"); io.unobserve(e.target); } });
+        }, { threshold: 0.12 });
+        document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
+    </script>
+</body>
+</html>
