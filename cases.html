@@ -22,7 +22,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cases Estratégicos & Portfólio de Branding | Giovani Almeida</title>
-    <meta name="description" content="Explore os cases aprofundados de direção de arte, identidade visual, embalagens e campanhas desenvolvidos por Giovani Almeida. Metodologia com rigor suíço.">
+    <meta name="description" content="Explore os cases reais de direção de arte, identidade visual, campanhas sazonais, e-commerce e key visuals desenvolvidos por Giovani Almeida com rigor suíço.">
     <meta name="keywords" content="Cases de Design Cajamar, Diretor de Arte Cajamar, Branding Cajamar, Identidade Visual Alphaville, Criação de Marcas São Paulo, Design de Embalagens, Rebranding Corporativo, Portfólio de Design">
     <meta name="geo.region" content="BR-SP">
     <meta name="geo.placename" content="Cajamar">
@@ -42,7 +42,7 @@
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://giovanialmeida.store/cases.html">
     <meta property="og:title" content="Cases Estratégicos & Portfólio de Branding | Giovani Almeida">
-    <meta property="og:description" content="Cases detalhados de direção de arte, identidade de marcas, embalagens e campanhas orientadas a resultados comerciais por Giovani Almeida.">
+    <meta property="og:description" content="Cases detalhados de direção de arte, identidade de marcas, embalagens, e-commerce e campanhas orientadas a resultados comerciais por Giovani Almeida.">
     <meta property="og:image" content="https://giovanialmeida.store/og-image.jpg">
     <meta property="og:image:secure_url" content="https://giovanialmeida.store/og-image.jpg">
     <meta property="og:image:type" content="image/jpeg">
@@ -68,7 +68,7 @@
           "@id": "https://giovanialmeida.store/cases.html#collection",
           "url": "https://giovanialmeida.store/cases.html",
           "name": "Cases Estratégicos | Giovani Almeida",
-          "description": "Galeria detalhada de cases de design, branding corporativo, packaging e esteira comercial.",
+          "description": "Galeria detalhada de cases reais de design, branding corporativo, varejo, e-commerce e key visuals.",
           "isPartOf": {
             "@type": "WebSite",
             "@id": "https://giovanialmeida.store/#website",
@@ -111,9 +111,9 @@
     <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
     <link rel="shortcut icon" href="favicon.ico">
-    <meta name="theme-color" content="#08080A">
+    <meta name="theme-color" content="#F5F5F7">
     
-    <!-- Anti-cache para atualização imediata em todos os navegadores (Chrome / Edge / Mobile) -->
+    <!-- Anti-cache para atualização imediata em todos os navegadores -->
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
@@ -123,11 +123,1119 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     
-    <!-- CSS 2027-2028 Minimalismo Suíço & Apple Clean (v2028.14) -->
-    <link rel="stylesheet" href="style.css?v=2028.16">
+    <!-- CSS 2027-2028 Minimalismo Suíço & Apple Clean -->
+    <link rel="stylesheet" href="style.css?v=2028.17">
     
     <!-- Phosphor Icons -->
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Estilos Escopados da Página de Cases (.cs-*) -->
+    <style>
+        .cs-main {
+            padding-top: 68px;
+            background: var(--bg-base);
+        }
+
+        /* 1. Hero Editorial + Métricas + Filtros */
+        .cs-hero {
+            background: linear-gradient(180deg, #FFFFFF 0%, var(--bg-base) 100%);
+            padding: 64px 0 40px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+        }
+
+        .cs-hero-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: rgba(0, 102, 204, 0.08);
+            border: 1px solid rgba(0, 102, 204, 0.16);
+            color: var(--accent-blue);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+        }
+
+        .cs-hero-eyebrow-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--accent-blue);
+        }
+
+        .cs-hero-title {
+            font-size: clamp(2.1rem, 4.4vw, 3.5rem);
+            font-weight: 800;
+            letter-spacing: -0.035em;
+            line-height: 1.08;
+            color: var(--text-primary);
+            max-width: 880px;
+            margin-bottom: 16px;
+        }
+
+        .cs-hero-title span {
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        .cs-hero-sub {
+            font-size: clamp(1rem, 1.5vw, 1.15rem);
+            color: var(--text-secondary);
+            line-height: 1.6;
+            max-width: 680px;
+        }
+
+        /* Faixa de 4 Indicadores de Autoridade */
+        .cs-authority-strip {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            margin-top: 32px;
+        }
+
+        .cs-stat-pill {
+            background: #FFFFFF;
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            border-radius: 18px;
+            padding: 18px 20px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.03);
+        }
+
+        .cs-stat-pill strong {
+            display: block;
+            font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            color: var(--text-primary);
+            line-height: 1.1;
+            margin-bottom: 4px;
+        }
+
+        .cs-stat-pill span {
+            display: block;
+            font-size: 0.8125rem;
+            color: var(--text-secondary);
+            line-height: 1.35;
+        }
+
+        /* Barra de Filtros Interativos */
+        .cs-filter-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-top: 28px;
+            padding-top: 24px;
+            border-top: 1px solid rgba(0, 0, 0, 0.06);
+        }
+
+        .cs-filter-pills {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .cs-filter-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 9px 16px;
+            border-radius: 999px;
+            background: #FFFFFF;
+            border: 1px solid rgba(0, 0, 0, 0.09);
+            color: var(--text-secondary);
+            font-family: var(--font-body);
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.22s ease;
+        }
+
+        .cs-filter-btn:hover {
+            border-color: rgba(0, 102, 204, 0.35);
+            color: var(--text-primary);
+        }
+
+        .cs-filter-btn.is-active {
+            background: #1D1D1F;
+            border-color: #1D1D1F;
+            color: #FFFFFF;
+        }
+
+        .cs-filter-count {
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 999px;
+            background: rgba(0, 0, 0, 0.06);
+            color: var(--text-secondary);
+        }
+
+        .cs-filter-btn.is-active .cs-filter-count {
+            background: rgba(255, 255, 255, 0.18);
+            color: #FFFFFF;
+        }
+
+        .cs-active-status {
+            font-size: 0.8125rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        /* 2. Seção Principal de Cases */
+        .cs-cases-section {
+            padding: 44px 0 72px;
+        }
+
+        /* Case Flagship Full-Width (Drogaria Estrela Dalva) */
+        .cs-flagship-card {
+            background: #FFFFFF;
+            border-radius: 32px;
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            box-shadow: var(--shadow-card);
+            overflow: hidden;
+            margin-bottom: 40px;
+            scroll-margin-top: 96px;
+            transition: transform var(--transition-smooth), box-shadow var(--transition-smooth);
+        }
+
+        .cs-flagship-card:hover {
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+        }
+
+        .cs-flagship-media {
+            position: relative;
+            background: #EEF2F7;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+            overflow: hidden;
+        }
+
+        .cs-flagship-media img {
+            width: 100%;
+            max-height: 520px;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+            cursor: zoom-in;
+            transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .cs-flagship-card:hover .cs-flagship-media img {
+            transform: scale(1.015);
+        }
+
+        .cs-zoom-badge {
+            position: absolute;
+            right: 16px;
+            bottom: 16px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 13px;
+            border-radius: 999px;
+            background: rgba(29, 29, 31, 0.78);
+            backdrop-filter: blur(8px);
+            color: #FFFFFF;
+            font-size: 0.75rem;
+            font-weight: 600;
+            pointer-events: none;
+        }
+
+        .cs-flagship-body {
+            padding: 40px 44px 44px;
+        }
+
+        .cs-flagship-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .cs-case-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--accent-blue);
+            margin-bottom: 8px;
+        }
+
+        .cs-flagship-title {
+            font-size: clamp(1.6rem, 2.8vw, 2.25rem);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.18;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+        }
+
+        .cs-flagship-desc {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            line-height: 1.65;
+            max-width: 780px;
+        }
+
+        /* Ficha Técnica 4 Colunas */
+        .cs-meta-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1px;
+            background: rgba(0, 0, 0, 0.07);
+            border: 1px solid rgba(0, 0, 0, 0.07);
+            border-radius: 18px;
+            overflow: hidden;
+            margin-top: 28px;
+        }
+
+        .cs-meta-grid > div {
+            background: #FAFAFC;
+            padding: 16px 20px;
+        }
+
+        .cs-meta-grid span {
+            display: block;
+            font-size: 0.6875rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-tertiary);
+            margin-bottom: 4px;
+        }
+
+        .cs-meta-grid strong {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            line-height: 1.4;
+        }
+
+        /* 4 KPIs Reais em Destaque */
+        .cs-kpi-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            margin-top: 20px;
+        }
+
+        .cs-kpi-box {
+            background: #F5F5F7;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            border-radius: 16px;
+            padding: 18px 20px;
+        }
+
+        .cs-kpi-box b {
+            display: block;
+            font-size: clamp(1.5rem, 2.5vw, 2.1rem);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.05;
+            color: var(--accent-blue);
+            margin-bottom: 6px;
+        }
+
+        .cs-kpi-box span {
+            display: block;
+            font-size: 0.8125rem;
+            color: var(--text-secondary);
+            line-height: 1.4;
+        }
+
+        .cs-actions-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 28px;
+        }
+
+        /* 3. Cards Editoriais de Estudos de Caso (Equilíbrio Visual 2 Colunas) */
+        .cs-deepdive-list {
+            display: flex;
+            flex-direction: column;
+            gap: 36px;
+        }
+
+        .cs-case-block {
+            background: #FFFFFF;
+            border-radius: 30px;
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            box-shadow: var(--shadow-card);
+            padding: 36px;
+            display: grid;
+            grid-template-columns: 1.02fr 1fr;
+            gap: 36px;
+            align-items: start;
+            scroll-margin-top: 96px;
+            transition: transform var(--transition-smooth), box-shadow var(--transition-smooth);
+        }
+
+        .cs-case-block:hover {
+            box-shadow: 0 18px 48px rgba(0, 0, 0, 0.08);
+        }
+
+        .cs-case-block.is-reversed .cs-media-col {
+            order: 2;
+        }
+
+        .cs-case-block.is-reversed .cs-story-col {
+            order: 1;
+        }
+
+        /* Coluna da Mídia + Ficha Técnica Compacta (Sem Vazio Vertical) */
+        .cs-media-col {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            position: sticky;
+            top: 92px;
+        }
+
+        .cs-media-frame {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            background: #F0F1F4;
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            aspect-ratio: 16 / 10;
+        }
+
+        .cs-media-frame.is-portrait-dark {
+            background: #0B1220;
+            aspect-ratio: 4 / 4.3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+        }
+
+        .cs-media-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            cursor: zoom-in;
+            transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .cs-media-frame.is-portrait-dark img {
+            object-fit: contain;
+            border-radius: 12px;
+        }
+
+        .cs-case-block:hover .cs-media-frame img {
+            transform: scale(1.025);
+        }
+
+        /* Ficha Técnica Compacta Abaixo da Imagem */
+        .cs-tech-specs {
+            background: #F5F5F7;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            border-radius: 18px;
+            padding: 16px 18px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px 16px;
+        }
+
+        .cs-tech-item span {
+            display: block;
+            font-size: 0.6875rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-tertiary);
+            margin-bottom: 2px;
+        }
+
+        .cs-tech-item strong {
+            display: block;
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            line-height: 1.35;
+        }
+
+        /* Coluna de Narrativa + Hierarquia Desafio / Solução / Impacto */
+        .cs-story-col {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cs-case-title {
+            font-size: clamp(1.45rem, 2.3vw, 1.9rem);
+            font-weight: 800;
+            letter-spacing: -0.025em;
+            line-height: 1.2;
+            color: var(--text-primary);
+            margin-bottom: 10px;
+        }
+
+        .cs-case-summary {
+            font-size: 0.96rem;
+            color: var(--text-secondary);
+            line-height: 1.62;
+            margin-bottom: 20px;
+        }
+
+        .cs-narrative-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .cs-subgrid-two {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .cs-topic-box {
+            background: #F5F5F7;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            border-radius: 18px;
+            padding: 18px;
+        }
+
+        .cs-topic-box-title {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-primary);
+            margin-bottom: 10px;
+        }
+
+        .cs-topic-box-title i {
+            font-size: 1.05rem;
+            color: var(--accent-blue);
+        }
+
+        .cs-topic-bullets {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .cs-topic-bullets li {
+            font-size: 0.85rem;
+            line-height: 1.48;
+            color: var(--text-secondary);
+            position: relative;
+            padding-left: 13px;
+        }
+
+        .cs-topic-bullets li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            top: 0;
+            color: var(--accent-blue);
+            font-weight: 700;
+        }
+
+        /* Card Resultado / Impacto em Alto Contraste Escuro (#1D1D1F) */
+        .cs-impact-box {
+            background: #1D1D1F;
+            color: #FFFFFF;
+            border-radius: 20px;
+            padding: 20px 22px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+        }
+
+        .cs-impact-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #60A5FA;
+            margin-bottom: 10px;
+        }
+
+        .cs-impact-title i {
+            font-size: 1.1rem;
+            color: #60A5FA;
+        }
+
+        .cs-impact-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .cs-impact-list li {
+            font-size: 0.875rem;
+            line-height: 1.5;
+            color: rgba(255, 255, 255, 0.88);
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .cs-impact-list li i {
+            color: #60A5FA;
+            font-size: 0.95rem;
+            margin-top: 3px;
+            flex-shrink: 0;
+        }
+
+        .cs-is-hidden {
+            display: none !important;
+        }
+
+        /* Painel Corporativo Clean para Cases Multinacionais (Ex.: Carrefour) */
+        .cs-corporate-showcase {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            background: linear-gradient(180deg, #FFFFFF 0%, #F4F6FA 100%);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .cs-corporate-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 16px 18px 0;
+        }
+
+        .cs-corporate-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 11px;
+            border-radius: 999px;
+            background: rgba(0, 102, 204, 0.08);
+            color: var(--accent-blue);
+            font-size: 0.6875rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        .cs-corporate-logo-wrap {
+            position: relative;
+            padding: 36px 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 210px;
+        }
+
+        .cs-corporate-logo-wrap img {
+            max-width: 82%;
+            max-height: 135px;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            cursor: zoom-in;
+            transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .cs-case-block:hover .cs-corporate-logo-wrap img {
+            transform: scale(1.03);
+        }
+
+        .cs-corporate-kpis {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1px;
+            background: rgba(255, 255, 255, 0.12);
+            border-top: 1px solid rgba(0, 0, 0, 0.06);
+        }
+
+        .cs-corporate-kpis > div {
+            background: #1D1D1F;
+            padding: 14px 14px;
+            text-align: center;
+        }
+
+        .cs-corporate-kpis b {
+            display: block;
+            font-size: 1.15rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: #FFFFFF;
+            margin-bottom: 2px;
+        }
+
+        .cs-corporate-kpis span {
+            display: block;
+            font-size: 0.7rem;
+            color: rgba(255, 255, 255, 0.72);
+            line-height: 1.3;
+        }
+
+        /* Destaque Estratégico iFood dentro do Flagship Case */
+        .cs-highlight-banner {
+            margin-top: 18px;
+            background: #1D1D1F;
+            color: #FFFFFF;
+            border-radius: 18px;
+            padding: 18px 22px;
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+        }
+
+        .cs-highlight-banner-ico {
+            width: 38px;
+            height: 38px;
+            border-radius: 11px;
+            background: rgba(96, 165, 250, 0.15);
+            color: #60A5FA;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .cs-highlight-banner strong {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #FFFFFF;
+            margin-bottom: 4px;
+        }
+
+        .cs-highlight-banner p {
+            margin: 0;
+            font-size: 0.875rem;
+            line-height: 1.55;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        /* Barra Compacta de Credenciais de Trajetória no Hero */
+        .cs-credentials-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px 22px;
+            margin-top: 18px;
+            padding: 14px 18px;
+            border-radius: 16px;
+            background: #FFFFFF;
+            border: 1px solid rgba(0, 0, 0, 0.06);
+        }
+
+        .cs-cred-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 0.8125rem;
+            color: var(--text-secondary);
+        }
+
+        .cs-cred-item i {
+            color: var(--accent-blue);
+            font-size: 1rem;
+        }
+
+        .cs-cred-item strong {
+            color: var(--text-primary);
+            font-weight: 700;
+        }
+
+        /* Faixa de prévia de peças reais dentro do showcase (ex.: Drogaria Polvilho) */
+        .cs-strip-preview {
+            margin: 0 18px 18px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            background: #FFFFFF;
+        }
+
+        .cs-strip-preview img {
+            width: 100%;
+            height: 78px;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+            cursor: zoom-in;
+        }
+
+        /* Painel Visual Escuro para Case de Aquisição & Performance Digital */
+        .cs-perf-panel {
+            border-radius: 20px;
+            overflow: hidden;
+            background: linear-gradient(155deg, #16181D 0%, #0D0E12 100%);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: #FFFFFF;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .cs-perf-head {
+            padding: 20px 22px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .cs-perf-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 11px;
+            border-radius: 999px;
+            background: rgba(96, 165, 250, 0.14);
+            color: #60A5FA;
+            font-size: 0.6875rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        .cs-perf-channels {
+            padding: 6px 22px 22px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .cs-perf-channel {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-radius: 14px;
+            padding: 14px 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .cs-perf-channel i {
+            font-size: 1.35rem;
+            color: #60A5FA;
+            flex-shrink: 0;
+        }
+
+        .cs-perf-channel strong {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #FFFFFF;
+            line-height: 1.25;
+        }
+
+        .cs-perf-channel span {
+            display: block;
+            font-size: 0.7rem;
+            color: rgba(255, 255, 255, 0.64);
+        }
+
+        /* 4. Vitrine Compacta de Clientes Reais (10 Logos) */
+        .cs-clients-section {
+            padding: 72px 0;
+            background: #FFFFFF;
+            border-top: 1px solid rgba(0, 0, 0, 0.06);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+        }
+
+        .cs-clients-header {
+            text-align: center;
+            max-width: 680px;
+            margin: 0 auto 36px;
+        }
+
+        .cs-clients-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 16px;
+        }
+
+        .cs-client-tile {
+            background: #F5F5F7;
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            border-radius: 18px;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .cs-client-tile:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.06);
+        }
+
+        .cs-client-logo-box {
+            background: #FFFFFF;
+            border-radius: 12px;
+            height: 92px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+            overflow: hidden;
+        }
+
+        .cs-client-logo-box img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .cs-client-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 10px 4px 2px;
+        }
+
+        .cs-client-meta strong {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .cs-client-meta span {
+            font-size: 0.68rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            flex-shrink: 0;
+        }
+
+        /* 5. Card CTA Dark Contrast Final */
+        .cs-cta-section {
+            padding: 72px 0 88px;
+            background: var(--bg-base);
+        }
+
+        .cs-cta-dark {
+            background: #1D1D1F;
+            color: #FFFFFF;
+            border-radius: 32px;
+            padding: 60px 40px;
+            text-align: center;
+            box-shadow: var(--shadow-elevated);
+            max-width: 920px;
+            margin: 0 auto;
+        }
+
+        .cs-cta-dark h2 {
+            color: #FFFFFF;
+            font-size: clamp(1.85rem, 3.6vw, 2.75rem);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.15;
+            margin: 10px 0 16px;
+        }
+
+        .cs-cta-dark p {
+            color: rgba(255, 255, 255, 0.74);
+            max-width: 580px;
+            margin: 0 auto 30px;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .cs-btn-dark-primary {
+            background: #FFFFFF;
+            color: #1D1D1F;
+            border-radius: 999px;
+            padding: 14px 28px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+
+        .cs-btn-dark-primary:hover {
+            background: #E8E8ED;
+            transform: translateY(-1px);
+        }
+
+        .cs-btn-dark-ghost {
+            background: rgba(255, 255, 255, 0.08);
+            color: #FFFFFF;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 999px;
+            padding: 14px 24px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            transition: background 0.2s ease;
+        }
+
+        .cs-btn-dark-ghost:hover {
+            background: rgba(255, 255, 255, 0.16);
+        }
+
+        /* 6. Lightbox de Zoom para Inspeção das Artes */
+        .cs-lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: rgba(11, 11, 15, 0.88);
+            backdrop-filter: blur(12px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+        }
+
+        .cs-lightbox.is-open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .cs-lightbox-inner {
+            position: relative;
+            max-width: 1120px;
+            width: 100%;
+            max-height: 88vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .cs-lightbox-inner img {
+            max-width: 100%;
+            max-height: 78vh;
+            object-fit: contain;
+            border-radius: 16px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+            background: #FFFFFF;
+        }
+
+        .cs-lightbox-caption {
+            color: rgba(255, 255, 255, 0.86);
+            font-size: 0.875rem;
+            text-align: center;
+            max-width: 720px;
+        }
+
+        .cs-lightbox-close {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(29, 29, 31, 0.85);
+            color: #FFFFFF;
+            font-size: 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        /* Responsividade */
+        @media (max-width: 992px) {
+            .cs-authority-strip,
+            .cs-meta-grid,
+            .cs-kpi-row {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .cs-case-block,
+            .cs-case-block.is-reversed {
+                grid-template-columns: 1fr;
+                padding: 28px 24px;
+                gap: 24px;
+            }
+
+            .cs-case-block.is-reversed .cs-media-col,
+            .cs-case-block.is-reversed .cs-story-col {
+                order: unset;
+            }
+
+            .cs-media-col {
+                position: static;
+            }
+
+            .cs-clients-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .cs-hero {
+                padding: 44px 0 28px;
+            }
+
+            .cs-flagship-body {
+                padding: 24px 20px 28px;
+            }
+
+            .cs-subgrid-two,
+            .cs-tech-specs,
+            .cs-corporate-kpis {
+                grid-template-columns: 1fr;
+            }
+
+            .cs-highlight-banner {
+                flex-direction: column;
+                padding: 16px 18px;
+            }
+
+            .cs-clients-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+
+            .cs-cta-dark {
+                padding: 42px 22px;
+                border-radius: 24px;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .cs-authority-strip,
+            .cs-meta-grid,
+            .cs-kpi-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 </head>
 <body class="apple-cases-body">
     <!-- Google Tag Manager (noscript) -->
@@ -135,15 +1243,13 @@
     height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- End Google Tag Manager (noscript) -->
 
-    <!-- 1. Barra de Navegação Padrão Apple (Ultra Clean & Minimalista) -->
+    <!-- 1. Barra de Navegação Padrão Apple -->
     <header class="apple-nav-header">
         <div class="apple-nav-container">
-            <!-- Marca à Esquerda -->
             <a href="index.html" class="apple-nav-brand">
                 Giovani Almeida
             </a>
             
-            <!-- Links Centrais Padrão Apple -->
             <nav class="apple-nav-menu">
                 <a href="index.html#trabalhos" class="apple-nav-link">Trabalhos</a>
                 <a href="cases.html" class="apple-nav-link active">Cases</a>
@@ -152,12 +1258,11 @@
                 <a href="index.html#contato" class="apple-nav-link">Contato</a>
             </nav>
             
-            <!-- Ações à Direita -->
             <div class="apple-nav-actions">
                 <a class="apple-nav-sublink client-login-link" style="cursor: pointer;">
                     <i class="ph ph-user"></i> <span>Área do Cliente</span>
                 </a>
-                <a href="index.html#contato" class="apple-btn-cta" style="text-decoration: none;">
+                <a href="https://wa.me/5511964894096?text=Ol%C3%A1%20Giovani!%20Vi%20sua%20p%C3%A1gina%20de%20Cases%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener noreferrer" class="apple-btn-cta" style="text-decoration: none;">
                     Iniciar Projeto
                 </a>
                 <button class="mobile-menu-btn" aria-label="Abrir Menu">
@@ -184,259 +1289,961 @@
         </nav>
     </div>
 
-    <main style="padding-top: 68px;">
+    <main class="cs-main">
         <!-- =========================================================================
-             2. CARROSSEL SHOWCASE NO PADRÃO APPLE STORE
+             1. HERO EDITORIAL + INDICADORES + FILTROS INTERATIVOS
              ========================================================================= -->
-        <section class="apple-carousel-section">
+        <section class="cs-hero">
             <div class="container">
-                <div class="carousel-header-flex">
-                    <div>
-                        <span class="eyebrow" style="color: var(--accent-blue);">Casos de Estudo & Impacto</span>
-                        <h1 class="section-heading" style="font-size: clamp(2.2rem, 4vw, 3.2rem); margin-top: 8px; letter-spacing: -0.03em;">
-                            Resultados e Estratégia.<br>Onde o design encontra a escala comercial.
-                        </h1>
-                        <p class="section-subhead" style="margin-top: 12px; max-width: 680px;">
-                            Uma seleção de operações construídas com rigor estético, precisão matemática e visão corporativa de longo prazo.
-                        </p>
+                <span class="cs-hero-eyebrow">
+                    <span class="cs-hero-eyebrow-dot"></span>
+                    9 Anos em Design, Marketing &amp; Inovação • Cases de Impacto
+                </span>
+                <h1 class="cs-hero-title">
+                    Design, Marketing e Inovação que transformam negócios em escala.
+                    <span>Estratégia conectada à execução e resultados mensuráveis.</span>
+                </h1>
+                <p class="cs-hero-sub">
+                    Atuação de 9 anos unindo criação, posicionamento, liderança criativa e performance digital — com cases de até +130% de contribuição no faturamento, implantação pioneira de iFood em drogarias (~100 pedidos/dia de média por unidade), liderança de equipe no Atacadão com alcance em +100 lojas e campanhas com mais de 100 mil impactos anuais.
+                </p>
+
+                <!-- 4 Principais Indicadores de Carreira -->
+                <div class="cs-authority-strip">
+                    <div class="cs-stat-pill">
+                        <strong>+130%</strong>
+                        <span>Crescimento no faturamento da Drogaria Polvilho</span>
                     </div>
-                    <div class="carousel-nav-controls">
-                        <button class="carousel-btn" id="apple-carousel-prev" aria-label="Caso anterior">
-                            <i class="ph ph-caret-left"></i>
-                        </button>
-                        <button class="carousel-btn" id="apple-carousel-next" aria-label="Próximo caso">
-                            <i class="ph ph-caret-right"></i>
-                        </button>
+                    <div class="cs-stat-pill">
+                        <strong>~100/dia</strong>
+                        <span>Média de pedidos no iFood por unidade inserida</span>
+                    </div>
+                    <div class="cs-stat-pill">
+                        <strong>100 mil+</strong>
+                        <span>Alcance anual informado em mídia paga e campanhas</span>
+                    </div>
+                    <div class="cs-stat-pill">
+                        <strong>60+</strong>
+                        <span>Clientes atendidos em 9 anos de atuação multidisciplinar</span>
                     </div>
                 </div>
 
-                <!-- Track Horizontal Deslizante Apple -->
-                <div class="apple-carousel-track-wrapper" id="apple-carousel-wrapper">
-                    <div class="apple-carousel-track">
-                        <!-- Card 1: Varejo Farma -->
-                        <a href="#case-farma" class="apple-case-card">
-                            <div class="apple-card-media">
-                                <img src="assets/projects/case-apple-farma.jpg" alt="Visão arquitetônica e trade marketing para varejo farmacêutico no padrão Apple" loading="eager">
-                            </div>
-                            <div class="apple-card-content">
-                                <span class="apple-card-tag">Varejo & Saúde</span>
-                                <h3 class="apple-card-title">Reestruturação Visual & Chão de Loja</h3>
-                                <p class="apple-card-desc">
-                                    Transformação integral da jornada do cliente, organização de gôndolas e consolidação premium no varejo farmacêutico.
-                                </p>
-                                <span class="apple-card-cta">
-                                    Explorar estudo detalhado <span class="arrow">→</span>
-                                </span>
-                            </div>
-                        </a>
+                <!-- Dados Complementares da Trajetória -->
+                <div class="cs-credentials-bar" aria-label="Indicadores complementares de trajetória">
+                    <span class="cs-cred-item"><i class="ph-fill ph-briefcase"></i> <strong>9 anos</strong> de experiência profissional</span>
+                    <span class="cs-cred-item"><i class="ph-fill ph-calendar-check"></i> Ciclo principal de resultados: <strong>2020 — 2025</strong></span>
+                    <span class="cs-cred-item"><i class="ph-fill ph-storefront"></i> <strong>100+ lojas</strong> impactadas por projetos</span>
+                    <span class="cs-cred-item"><i class="ph-fill ph-users-three"></i> Equipe de <strong>10 profissionais</strong> liderada no Atacadão</span>
+                    <span class="cs-cred-item"><i class="ph-fill ph-chart-line-up"></i> <strong>6 anos</strong> em mídia paga (Google, Meta, YouTube e LinkedIn)</span>
+                </div>
 
-                        <!-- Card 2: B2B Enterprise -->
-                        <a href="#case-enterprise" class="apple-case-card">
-                            <div class="apple-card-media">
-                                <img src="assets/projects/case-apple-enterprise.jpg" alt="Identidade de marca e pitch deck corporativo no padrão Apple" loading="eager">
-                            </div>
-                            <div class="apple-card-content">
-                                <span class="apple-card-tag">Estrutura B2B</span>
-                                <h3 class="apple-card-title">Identidade Sistêmica & Pitch Decks</h3>
-                                <p class="apple-card-desc">
-                                    Construção de brandbook e apresentações corporativas de alta conversão para conquista de contas institucionais.
-                                </p>
-                                <span class="apple-card-cta">
-                                    Explorar estudo detalhado <span class="arrow">→</span>
-                                </span>
-                            </div>
-                        </a>
-
-                        <!-- Card 3: Performance & Growth -->
-                        <a href="#case-growth" class="apple-case-card">
-                            <div class="apple-card-media">
-                                <img src="assets/projects/case-apple-growth.jpg" alt="Dashboards de estratégia de marketing e conversão omnichannel no padrão Apple" loading="eager">
-                            </div>
-                            <div class="apple-card-content">
-                                <span class="apple-card-tag">Digital & Performance</span>
-                                <h3 class="apple-card-title">Estratégia de Aquisição & ROI Contínuo</h3>
-                                <p class="apple-card-desc">
-                                    Esteiras de conversão integradas com custo de atração reduzido, automações (App/iFood/API) e foco em resultados de vendas.
-                                </p>
-                                <span class="apple-card-cta">
-                                    Explorar estudo detalhado <span class="arrow">→</span>
-                                </span>
-                            </div>
-                        </a>
+                <!-- Filtros por Categoria -->
+                <div class="cs-filter-bar" role="region" aria-label="Filtrar estudos de caso por especialidade">
+                    <div class="cs-filter-pills">
+                        <button type="button" class="cs-filter-btn is-active" data-filter="all">
+                            Todos <span class="cs-filter-count">11</span>
+                        </button>
+                        <button type="button" class="cs-filter-btn" data-filter="varejo">
+                            Varejo &amp; E-commerce <span class="cs-filter-count">3</span>
+                        </button>
+                        <button type="button" class="cs-filter-btn" data-filter="campanhas">
+                            Campanhas &amp; Key Visual <span class="cs-filter-count">8</span>
+                        </button>
+                        <button type="button" class="cs-filter-btn" data-filter="branding">
+                            Branding &amp; Identidade <span class="cs-filter-count">7</span>
+                        </button>
+                        <button type="button" class="cs-filter-btn" data-filter="digital">
+                            Estratégia Digital <span class="cs-filter-count">5</span>
+                        </button>
                     </div>
+                    <span class="cs-active-status" id="cs-filter-status">Exibindo todos os 11 estudos de caso</span>
                 </div>
             </div>
         </section>
 
         <!-- =========================================================================
-             3. ESTUDOS DE CASO EM PROFUNDIDADE (EDITORIAL SUÍÇO & APPLE CLEAN)
+             2. CASE DESTAQUE PRINCIPAL (DROGARIA ESTRELA DALVA) + 6 ESTUDOS REAIS
              ========================================================================= -->
-        <section class="apple-cases-deepdive">
+        <section class="cs-cases-section">
             <div class="container">
-                <!-- CASE 1: DROGARIA / VAREJO FARMA -->
-                <article id="case-farma" class="case-study-block">
-                    <div class="case-study-visual">
-                        <img src="assets/projects/case-apple-farma.jpg" alt="Arquitetura de varejo e trade marketing moderno para drogaria" loading="lazy">
-                    </div>
-                    <div class="case-study-details">
-                        <span class="eyebrow" style="color: var(--accent-blue);">Caso 01 • Varejo & Saúde</span>
-                        <h2 class="section-heading" style="font-size: 2rem; margin: 8px 0 16px 0; text-align: left;">
-                            Cenário Varejo Farma: Reestruturação Visual Corporativa
-                        </h2>
-                        <p class="body-regular" style="color: var(--text-secondary); text-align: left;">
-                            Redesenho completo da experiência física e digital de rede farmacêutica regional, elevando o valor percebido sem descaracterizar sua raiz comunitária.
-                        </p>
 
-                        <div class="case-topic-grid">
-                            <div class="case-topic-card">
-                                <span class="case-topic-title"><i class="ph ph-info"></i> Contexto</span>
-                                <ul class="case-topic-list">
-                                    <li>Rede farmacêutica estabilizada financeiramente.</li>
-                                    <li>Forte pressão e entrada de grandes concorrentes no bairro.</li>
-                                </ul>
+                <!-- CASE DESTAQUE: DROGARIA ESTRELA DALVA -->
+                <article id="case-estrela-dalva" class="cs-flagship-card" data-case-card data-categories="varejo campanhas digital branding">
+                    <div class="cs-flagship-media">
+                        <img src="assets/projects/estrela-dalva-hero.png"
+                             alt="Drogaria Estrela Dalva — Sistema de campanhas, mascote 3D e e-commerce próprio"
+                             loading="eager"
+                             data-zoom>
+                        <span class="cs-zoom-badge"><i class="ph ph-magnifying-glass-plus"></i> Clique para ampliar</span>
+                    </div>
+
+                    <div class="cs-flagship-body">
+                        <div class="cs-flagship-header">
+                            <div>
+                                <span class="cs-case-eyebrow">Case Principal em Destaque • Varejo Farmacêutico &amp; Digital</span>
+                                <h2 class="cs-flagship-title">Drogaria Estrela Dalva — Mascote 3D, 10 Campanhas &amp; E-commerce</h2>
+                                <p class="cs-flagship-desc">
+                                    Reposicionamento visual e digital completo para uma drogaria tradicional com 30 anos de atuação: criação do personagem 3D proprietário em múltiplos figurinos, sistema modular para 10 campanhas sazonais e construção da plataforma própria de vendas online.
+                                </p>
                             </div>
-                            <div class="case-topic-card">
-                                <span class="case-topic-title"><i class="ph ph-warning-circle"></i> Desafio</span>
-                                <ul class="case-topic-list">
-                                    <li>Identidade do salão de vendas enfraquecida.</li>
-                                    <li>Comunicação de chão-de-loja e tabloides desorganizada.</li>
-                                    <li>Pulverização da atenção do fluxo de clientes.</li>
-                                </ul>
+                        </div>
+
+                        <!-- Ficha Técnica -->
+                        <div class="cs-meta-grid">
+                            <div><span>Cliente</span><strong>Drogaria Estrela Dalva</strong></div>
+                            <div><span>Período</span><strong>Julho — Novembro 2026</strong></div>
+                            <div><span>Meu Papel</span><strong>Direção de Arte, Mascote 3D &amp; Web</strong></div>
+                            <div><span>Entregáveis</span><strong>Mascote 3D, 10 Campanhas e E-commerce</strong></div>
+                        </div>
+
+                        <!-- Métricas Reais Verificadas -->
+                        <div class="cs-kpi-row">
+                            <div class="cs-kpi-box">
+                                <b>~150/dia</b>
+                                <span>média de pedidos por dia somente no iFood</span>
                             </div>
-                            <div class="case-topic-card">
-                                <span class="case-topic-title"><i class="ph ph-target"></i> Abordagem</span>
-                                <ul class="case-topic-list">
-                                    <li>Redesign do sistema digital e impresso de Trade Marketing.</li>
-                                    <li>Linguagem limpa instaurada nas diretrizes de vitrines.</li>
-                                    <li>Hierarquização entre perfumaria e gôndolas de alta saída.</li>
-                                </ul>
+                            <div class="cs-kpi-box">
+                                <b>10</b>
+                                <span>campanhas sazonais e datas comerciais</span>
                             </div>
-                            <div class="case-topic-card">
-                                <span class="case-topic-title"><i class="ph ph-trend-up"></i> Resultado</span>
-                                <ul class="case-topic-list">
-                                    <li>Permanência e experiência de compra altamente profissionalizada.</li>
-                                    <li>Facilidade imediata na condução aos produtos foco.</li>
-                                    <li>Consolidação de uma ótica premium acessível.</li>
-                                </ul>
+                            <div class="cs-kpi-box">
+                                <b>100+</b>
+                                <span>peças entre banners, stories, cards e encartes</span>
                             </div>
+                            <div class="cs-kpi-box">
+                                <b>1</b>
+                                <span>mascote 3D proprietário + loja online própria</span>
+                            </div>
+                        </div>
+
+                        <div class="cs-highlight-banner">
+                            <div class="cs-highlight-banner-ico">
+                                <i class="ph-bold ph-handshake"></i>
+                            </div>
+                            <div>
+                                <strong>Pioneirismo Regional na Digitalização Farmacêutica (iFood)</strong>
+                                <p>
+                                    Primeiro profissional da região a articular e implementar o iFood nas drogarias em que atuou — alcançando uma média geral de aproximadamente 100 pedidos/dia por unidade inserida (com destaque de ~150 pedidos/dia nesta operação) e mantendo contatos internos na plataforma para apoiar na negociação de taxas e implantação.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="cs-actions-row">
+                            <a href="estrela-dalva.html" class="btn btn-primary" style="text-decoration: none;">
+                                Abrir estudo de caso completo <i class="ph ph-arrow-right"></i>
+                            </a>
+                            <a href="https://wa.me/5511964894096?text=Ol%C3%A1%20Giovani!%20Vi%20o%20case%20da%20Drogaria%20Estrela%20Dalva%20e%20quero%20um%20projeto%20parecido%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="text-decoration: none;">
+                                Quero um projeto neste nível
+                            </a>
                         </div>
                     </div>
                 </article>
 
-                <!-- CASE 2: B2B ENTERPRISE IDENTITY -->
-                <article id="case-enterprise" class="case-study-block reverse-layout">
-                    <div class="case-study-visual">
-                        <img src="assets/projects/case-apple-enterprise.jpg" alt="Design de marca estratégico para empresa B2B" loading="lazy">
-                    </div>
-                    <div class="case-study-details">
-                        <span class="eyebrow" style="color: var(--accent-blue);">Caso 02 • Estrutura B2B</span>
-                        <h2 class="section-heading" style="font-size: 2rem; margin: 8px 0 16px 0; text-align: left;">
-                            Estrutura B2B Enterprise: Identidade Sistêmica de Marca
-                        </h2>
-                        <p class="body-regular" style="color: var(--text-secondary); text-align: left;">
-                            Alinhamento estético de autoridade e pitch decks de alta conversão para abertura de contas de grandes corporações.
-                        </p>
+                <!-- LISTA DOS 10 ESTUDOS DE CASO EM PROFUNDIDADE -->
+                <div class="cs-deepdive-list">
 
-                        <div class="case-topic-grid">
-                            <div class="case-topic-card">
-                                <span class="case-topic-title"><i class="ph ph-info"></i> Contexto</span>
-                                <ul class="case-topic-list">
-                                    <li>Empresa B2B sólida necessitando prospectar contas enterprise.</li>
-                                    <li>Operação robusta com faturamento de grande porte.</li>
-                                </ul>
+                    <!-- CASE 01: LIDERANÇA & ESCALA (GRUPO CARREFOUR BRASIL / ATACADÃO) -->
+                    <article id="case-carrefour" class="cs-case-block" data-case-card data-categories="varejo campanhas branding">
+                        <div class="cs-media-col">
+                            <div class="cs-corporate-showcase">
+                                <div class="cs-corporate-top">
+                                    <span class="cs-corporate-badge">Liderança &amp; Escala • Varejo Multinacional</span>
+                                    <span style="font-size: 0.72rem; font-weight: 600; color: var(--text-tertiary);">Atacadão / Carrefour</span>
+                                </div>
+                                <div class="cs-corporate-logo-wrap">
+                                    <img src="assets/projects/carrefour-brasil-logo.png"
+                                         alt="Grupo Carrefour Brasil & Atacadão — Liderança criativa, coordenação visual, KVs e brand guidelines"
+                                         loading="lazy"
+                                         data-zoom>
+                                    <span class="cs-zoom-badge"><i class="ph ph-magnifying-glass-plus"></i> Ampliar</span>
+                                </div>
+                                <div class="cs-corporate-kpis">
+                                    <div>
+                                        <b>100+ lojas</b>
+                                        <span>Impactadas por projetos</span>
+                                    </div>
+                                    <div>
+                                        <b>10 pessoas</b>
+                                        <span>Equipe liderada no Atacadão</span>
+                                    </div>
+                                    <div>
+                                        <b>~60%</b>
+                                        <span>Entregas de campanha geridas</span>
+                                    </div>
+                                </div>
                             </div>
-                            <div class="case-topic-card">
-                                <span class="case-topic-title"><i class="ph ph-warning-circle"></i> Desafio</span>
-                                <ul class="case-topic-list">
-                                    <li>Apresentações de vendas inteiramente genéricas.</li>
-                                    <li>Nível visual desalinhado da cifra do faturamento real.</li>
-                                    <li>Fricção de credibilidade com diretores executivos (C-Levels).</li>
-                                </ul>
-                            </div>
-                            <div class="case-topic-card">
-                                <span class="case-topic-title"><i class="ph ph-target"></i> Abordagem</span>
-                                <ul class="case-topic-list">
-                                    <li>Reestruturação técnica de Identidade (Logotipo, Cores, Regras).</li>
-                                    <li>Montagem rigorosa do Brandbook corporativo primário.</li>
-                                    <li>Engenharia limpa e minimalista de Pitch Decks comerciais.</li>
-                                </ul>
-                            </div>
-                            <div class="case-topic-card">
-                                <span class="case-topic-title"><i class="ph ph-trend-up"></i> Resultado</span>
-                                <ul class="case-topic-list">
-                                    <li>Eliminação total de barreiras visuais amadoras em reuniões.</li>
-                                    <li>Crescimento instantâneo do gatilho tático de autoridade.</li>
-                                    <li>Velocidade e encurtamento na recepção de grandes contas.</li>
-                                </ul>
+                            <div class="cs-tech-specs">
+                                <div class="cs-tech-item"><span>Grupo</span><strong>Carrefour Brasil &amp; Atacadão</strong></div>
+                                <div class="cs-tech-item"><span>Regional</span><strong>Jundiaí / Interior (+90 lojas SP)</strong></div>
+                                <div class="cs-tech-item"><span>Liderança</span><strong>Equipe de 10 profissionais</strong></div>
+                                <div class="cs-tech-item"><span>Atuação</span><strong>KVs, Guidelines &amp; Escala Nacional</strong></div>
                             </div>
                         </div>
-                    </div>
-                </article>
 
-                <!-- CASE 3: CANAIS DIGITAIS & PERFORMANCE -->
-                <article id="case-growth" class="case-study-block">
-                    <div class="case-study-visual">
-                        <img src="assets/projects/case-apple-growth.jpg" alt="Dashboards de estratégia de marketing e conversão omnichannel" loading="lazy">
-                    </div>
-                    <div class="case-study-details">
-                        <span class="eyebrow" style="color: var(--accent-blue);">Caso 03 • Digital & Performance</span>
-                        <h2 class="section-heading" style="font-size: 2rem; margin: 8px 0 16px 0; text-align: left;">
-                            Canais Estratégicos: Campanhas de Escoamento Contínuo
-                        </h2>
-                        <p class="body-regular" style="color: var(--text-secondary); text-align: left;">
-                            Estratégia de esteiras de conversão multicanal integrando tráfego pago, produto e percepção de marca sem desgastar o valor do produto.
-                        </p>
+                        <div class="cs-story-col">
+                            <span class="cs-case-eyebrow">Caso 01 • Liderança &amp; Escala Corporativa</span>
+                            <h3 class="cs-case-title">Grupo Carrefour Brasil &amp; Atacadão — Gestão Criativa em Rede Nacional</h3>
+                            <p class="cs-case-summary">
+                                Liderança de equipe criativa multidisciplinar de 10 profissionais no Atacadão e coordenação da comunicação visual da regional Jundiaí/interior de São Paulo em uma rede multinacional com mais de 90 lojas em SP e projetos com alcance em mais de 100 lojas.
+                            </p>
 
-                        <div class="case-topic-grid">
-                            <div class="case-topic-card">
-                                <span class="case-topic-title"><i class="ph ph-info"></i> Contexto</span>
-                                <ul class="case-topic-list">
-                                    <li>Operação varejista com necessidade de escoamento rápido de estoque.</li>
-                                    <li>Demanda por tração contínua em múltiplos canais digitais.</li>
-                                </ul>
+                            <div class="cs-narrative-stack">
+                                <div class="cs-subgrid-two">
+                                    <div class="cs-topic-box">
+                                        <span class="cs-topic-box-title"><i class="ph ph-compass"></i> Governança &amp; Liderança</span>
+                                        <ul class="cs-topic-bullets">
+                                            <li>Liderança direta de equipe criativa multidisciplinar de 10 profissionais no Atacadão.</li>
+                                            <li>Aplicação e governança de diretrizes de marca (brand guidelines) nas lojas da regional.</li>
+                                        </ul>
+                                    </div>
+                                    <div class="cs-topic-box">
+                                        <span class="cs-topic-box-title"><i class="ph ph-stack"></i> Gestão de Agência &amp; KVs</span>
+                                        <ul class="cs-topic-bullets">
+                                            <li>Gestão da agência responsável por cerca de 60% das entregas visuais de campanhas.</li>
+                                            <li>Direção sobre key visuals (KVs), artes de loja e desdobramentos para varejo.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <div class="cs-impact-box">
+                                    <span class="cs-impact-title"><i class="ph ph-trend-up"></i> Impacto &amp; Escala Corporativa</span>
+                                    <ul class="cs-impact-list">
+                                        <li><i class="ph ph-check-circle"></i> <span>Projetos de comunicação e marketing com impacto em mais de 100 lojas, traduzindo orientações corporativas em sistemas visuais consistentes.</span></li>
+                                        <li><i class="ph ph-check-circle"></i> <span>Apoio pontual direto a demandas e à gestão de comunicação em nível nacional.</span></li>
+                                    </ul>
+                                </div>
                             </div>
-                            <div class="case-topic-card">
-                                <span class="case-topic-title"><i class="ph ph-warning-circle"></i> Desafio</span>
-                                <ul class="case-topic-list">
-                                    <li>Baixo engajamento histórico de promoções convencionais.</li>
-                                    <li>Peças apelativas poluidoras que degradavam a imagem da marca.</li>
-                                    <li>Sobrecarga cognitiva do cliente com excesso de informação.</li>
-                                </ul>
-                            </div>
-                            <div class="case-topic-card">
-                                <span class="case-topic-title"><i class="ph ph-target"></i> Abordagem</span>
-                                <ul class="case-topic-list">
-                                    <li>Linguagem tática temporária baseada em blocos limpos.</li>
-                                    <li>Foco absoluto no benefício ímpar ao invés de multi-descontos.</li>
-                                    <li>Priorização estética da fotografia do produto sobre o valor.</li>
-                                </ul>
-                            </div>
-                            <div class="case-topic-card">
-                                <span class="case-topic-title"><i class="ph ph-trend-up"></i> Resultado</span>
-                                <ul class="case-topic-list">
-                                    <li>Ampliação da taxa de retenção dos anúncios de tráfego pago.</li>
-                                    <li>Vendas com gatilho visual cirúrgico, blindando a marca.</li>
-                                    <li>Consistência para escalar receita sem sacrificar reputação.</li>
-                                </ul>
+
+                            <div class="cs-actions-row">
+                                <a href="https://wa.me/5511964894096?text=Ol%C3%A1%20Giovani!%20Vi%20sua%20experi%C3%AAncia%20de%20lideran%C3%A7a%20e%20coordena%C3%A7%C3%A3o%20no%20Grupo%20Carrefour%20Brasil%20%2F%20Atacad%C3%A3o%20e%20quero%20conversar." target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="text-decoration: none;">
+                                    Quero esse padrão na minha marca <i class="ph ph-arrow-right"></i>
+                                </a>
                             </div>
                         </div>
-                    </div>
-                </article>
+                    </article>
 
-                <!-- CARD CTA DE FINALIZAÇÃO -->
-                <div class="apple-cta-card">
-                    <span class="eyebrow" style="color: var(--accent-blue);">Posicionamento Corporativo</span>
-                    <h2 class="section-heading" style="font-size: clamp(2rem, 3.5vw, 2.75rem); margin: 12px 0 18px 0;">
-                        Pronto para elevar o padrão da sua marca?
-                    </h2>
-                    <p class="body-regular" style="max-width: 580px; margin: 0 auto 32px auto; color: var(--text-secondary);">
-                        Entre em contato diretamente para traçar o plano estratégico de design, branding e esteira comercial da sua empresa.
+                    <!-- CASE 02: CRESCIMENTO (DROGARIA POLVILHO) -->
+                    <article id="case-polvilho" class="cs-case-block is-reversed" data-case-card data-categories="varejo digital campanhas">
+                        <div class="cs-media-col">
+                            <div class="cs-corporate-showcase">
+                                <div class="cs-corporate-top">
+                                    <span class="cs-corporate-badge">Crescimento • Transformação Digital</span>
+                                    <span style="font-size: 0.72rem; font-weight: 600; color: var(--text-tertiary);">Varejo Farma</span>
+                                </div>
+                                <div class="cs-corporate-logo-wrap" style="min-height: 170px; padding: 26px 28px;">
+                                    <img src="logos-clientes/cliente-2.png"
+                                         alt="Drogaria Polvilho — Design, marketing e transformação digital com +130% de crescimento no faturamento"
+                                         loading="lazy"
+                                         data-zoom>
+                                </div>
+                                <div class="cs-strip-preview">
+                                    <img src="assets/projects/real-salgadinho.png"
+                                         alt="Peças promocionais e campanhas digitais desenvolvidas para a Drogaria Polvilho"
+                                         loading="lazy"
+                                         data-zoom>
+                                </div>
+                                <div class="cs-corporate-kpis">
+                                    <div>
+                                        <b>+130%</b>
+                                        <span>Faturamento da operação</span>
+                                    </div>
+                                    <div>
+                                        <b>~100/dia</b>
+                                        <span>Média iFood por unidade</span>
+                                    </div>
+                                    <div>
+                                        <b>Multicanal</b>
+                                        <span>PDV, Social &amp; Delivery</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="cs-tech-specs">
+                                <div class="cs-tech-item"><span>Cliente</span><strong>Drogaria Polvilho</strong></div>
+                                <div class="cs-tech-item"><span>Frente</span><strong>Design, Marketing &amp; Digital</strong></div>
+                                <div class="cs-tech-item"><span>Canais</span><strong>iFood, Redes Sociais &amp; PDV</strong></div>
+                                <div class="cs-tech-item"><span>Contexto</span><strong>Contribuição integrada à operação</strong></div>
+                            </div>
+                        </div>
+
+                        <div class="cs-story-col">
+                            <span class="cs-case-eyebrow">Caso 02 • Crescimento &amp; Varejo Farmacêutico</span>
+                            <h3 class="cs-case-title">Drogaria Polvilho — Estratégia Integrada &amp; +130% de Faturamento</h3>
+                            <p class="cs-case-summary">
+                                Desenvolvimento de estratégias integradas de design, marketing e transformação digital, contribuindo diretamente para um crescimento de 130% no faturamento da operação dentro do período trabalhado.
+                            </p>
+
+                            <div class="cs-narrative-stack">
+                                <div class="cs-subgrid-two">
+                                    <div class="cs-topic-box">
+                                        <span class="cs-topic-box-title"><i class="ph ph-warning-circle"></i> Desafio</span>
+                                        <ul class="cs-topic-bullets">
+                                            <li>Estruturar novos canais digitais de venda e relacionamento no varejo farmacêutico local.</li>
+                                            <li>Elevar a clareza das campanhas promocionais entre balcão, mídia social e delivery.</li>
+                                        </ul>
+                                    </div>
+                                    <div class="cs-topic-box">
+                                        <span class="cs-topic-box-title"><i class="ph ph-target"></i> Solução &amp; Execução</span>
+                                        <ul class="cs-topic-bullets">
+                                            <li>Implantação pioneira de canal de vendas no iFood e campanhas recorrentes de oferta.</li>
+                                            <li>Padronização de peças visuais promocionais orientadas à conversão rápida.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <div class="cs-impact-box">
+                                    <span class="cs-impact-title"><i class="ph ph-trend-up"></i> Impacto &amp; Resultado da Operação</span>
+                                    <ul class="cs-impact-list">
+                                        <li><i class="ph ph-check-circle"></i> <span>Contribuição estratégica e visual para o avanço de <strong>+130% no faturamento</strong> da operação durante o ciclo do projeto (em atuação conjunta com a operação da loja).</span></li>
+                                        <li><i class="ph ph-check-circle"></i> <span>Consolidação da média regional de ~100 pedidos/dia por unidade inserida na plataforma iFood.</span></li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="cs-actions-row">
+                                <a href="https://wa.me/5511964894096?text=Ol%C3%A1%20Giovani!%20Vi%20o%20case%20de%20crescimento%20da%20Drogaria%20Polvilho%20(%2B130%25%20de%20faturamento)%20e%20quero%20conversar%20sobre%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="text-decoration: none;">
+                                    Quero crescer minha operação <i class="ph ph-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- CASE 03: NATURAL ALIMENTOS (COORDENAÇÃO DE MARKETING B2B, SISTEMA INTERNO & EMBALAGENS) -->
+                    <article id="case-natural-alimentos" class="cs-case-block" data-case-card data-categories="branding digital campanhas">
+                        <div class="cs-media-col">
+                            <div class="cs-corporate-showcase">
+                                <div class="cs-corporate-top">
+                                    <span class="cs-corporate-badge">Indústria B2B • Coordenação de Marketing</span>
+                                    <span style="font-size: 0.72rem; font-weight: 600; color: var(--text-tertiary);">TV · Digital · Podcasts</span>
+                                </div>
+                                <div class="cs-corporate-logo-wrap">
+                                    <img src="logos-clientes/cliente-8.png"
+                                         alt="Natural Alimentos — Coordenação de Marketing, sistema interno B2B, embalagens e campanhas multicanal"
+                                         loading="lazy"
+                                         data-zoom>
+                                    <span class="cs-zoom-badge"><i class="ph ph-magnifying-glass-plus"></i> Ampliar</span>
+                                </div>
+                                <div class="cs-corporate-kpis">
+                                    <div>
+                                        <b>Sistema B2B</b>
+                                        <span>Ofertas, ranking &amp; categorias</span>
+                                    </div>
+                                    <div>
+                                        <b>Ponta a Ponta</b>
+                                        <span>Embalagens &amp; regulatório</span>
+                                    </div>
+                                    <div>
+                                        <b>Multicanal</b>
+                                        <span>TV, digital &amp; podcasts</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="cs-tech-specs">
+                                <div class="cs-tech-item"><span>Empresa</span><strong>Natural Alimentos</strong></div>
+                                <div class="cs-tech-item"><span>Cargo</span><strong>Coordenador de Marketing</strong></div>
+                                <div class="cs-tech-item"><span>Escopo</span><strong>B2B, Embalagens &amp; Sistema Interno</strong></div>
+                                <div class="cs-tech-item"><span>Campanhas</span><strong>TV, Digital, Podcasts &amp; Catálogos</strong></div>
+                            </div>
+                        </div>
+
+                        <div class="cs-story-col">
+                            <span class="cs-case-eyebrow">Caso 03 • Indústria B2B, Embalagens &amp; Produto Digital</span>
+                            <h3 class="cs-case-title">Natural Alimentos — Coordenação de Marketing, Sistema B2B &amp; Campanhas</h3>
+                            <p class="cs-case-summary">
+                                Atuação como Coordenador de Marketing (Comunicação), estruturando o posicionamento visual e a comunicação B2B da marca ao conectar inteligência comercial, desenvolvimento de produto e execução criativa.
+                            </p>
+
+                            <div class="cs-narrative-stack">
+                                <div class="cs-subgrid-two">
+                                    <div class="cs-topic-box">
+                                        <span class="cs-topic-box-title"><i class="ph ph-chart-bar"></i> Inteligência Comercial &amp; Sistema B2B</span>
+                                        <ul class="cs-topic-bullets">
+                                            <li>Criação do site institucional e de um sistema interno de ofertas B2B para clientes recorrentes.</li>
+                                            <li>Ranking dos melhores compradores e estudo de categorias mapeando perfil de cliente e produto para apoiar o time comercial.</li>
+                                        </ul>
+                                    </div>
+                                    <div class="cs-topic-box">
+                                        <span class="cs-topic-box-title"><i class="ph ph-package"></i> Embalagens, Catálogos &amp; Mídia 360°</span>
+                                        <ul class="cs-topic-bullets">
+                                            <li>Liderança ponta a ponta em embalagens (conceito, estrutura e adequação regulatória), catálogos e ativos de lançamento.</li>
+                                            <li>Direção criativa de campanhas multicanal integrando TV, digital e podcasts.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <div class="cs-impact-box">
+                                    <span class="cs-impact-title"><i class="ph ph-trend-up"></i> Impacto &amp; Conexão Comercial</span>
+                                    <ul class="cs-impact-list">
+                                        <li><i class="ph ph-check-circle"></i> <span>Comunicação B2B alinhada diretamente às metas comerciais, munindo vendedores com leitura clara do perfil de comprador e mix por categoria.</span></li>
+                                        <li><i class="ph ph-check-circle"></i> <span>Unificação de ponta a ponta entre embalagem na gôndola, catálogo técnico e presença em mídia de massa (TV, digital e podcasts).</span></li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="cs-actions-row">
+                                <a href="https://wa.me/5511964894096?text=Ol%C3%A1%20Giovani!%20Vi%20sua%20atua%C3%A7%C3%A3o%20como%20Coordenador%20de%20Marketing%20na%20Natural%20Alimentos%20(sistema%20B2B%2C%20embalagens%20e%20campanhas)%20e%20quero%20conversar." target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="text-decoration: none;">
+                                    Conversar sobre Coordenação &amp; B2B <i class="ph ph-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- CASE 04: AQUISIÇÃO & ALCANCE (MARKETING DE PERFORMANCE) -->
+                    <article id="case-performance" class="cs-case-block is-reversed" data-case-card data-categories="digital campanhas">
+                        <div class="cs-media-col">
+                            <div class="cs-perf-panel">
+                                <div class="cs-perf-head">
+                                    <span class="cs-perf-badge">Aquisição &amp; Alcance Digital</span>
+                                    <span style="font-size: 0.72rem; font-weight: 600; color: rgba(255,255,255,0.55);">6 anos em Tráfego Pago</span>
+                                </div>
+
+                                <div class="cs-perf-channels">
+                                    <div class="cs-perf-channel">
+                                        <i class="ph-bold ph-google-logo"></i>
+                                        <div>
+                                            <strong>Google Ads</strong>
+                                            <span>Busca &amp; Intenção Local</span>
+                                        </div>
+                                    </div>
+                                    <div class="cs-perf-channel">
+                                        <i class="ph-bold ph-meta-logo"></i>
+                                        <div>
+                                            <strong>Meta Ads</strong>
+                                            <span>Instagram &amp; Facebook</span>
+                                        </div>
+                                    </div>
+                                    <div class="cs-perf-channel">
+                                        <i class="ph-bold ph-youtube-logo"></i>
+                                        <div>
+                                            <strong>YouTube</strong>
+                                            <span>Vídeo &amp; Reconhecimento</span>
+                                        </div>
+                                    </div>
+                                    <div class="cs-perf-channel">
+                                        <i class="ph-bold ph-linkedin-logo"></i>
+                                        <div>
+                                            <strong>LinkedIn Ads</strong>
+                                            <span>Geração de Leads B2B</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="cs-corporate-kpis" style="border-top: 1px solid rgba(255,255,255,0.08);">
+                                    <div>
+                                        <b>100 mil+</b>
+                                        <span>Alcance anual informado</span>
+                                    </div>
+                                    <div>
+                                        <b>6 anos</b>
+                                        <span>Experiência em mídia paga</span>
+                                    </div>
+                                    <div>
+                                        <b>60+</b>
+                                        <span>Clientes em múltiplas verticais</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="cs-tech-specs">
+                                <div class="cs-tech-item"><span>Frente</span><strong>Performance &amp; Mídia Paga</strong></div>
+                                <div class="cs-tech-item"><span>Canais</span><strong>Google, Meta, YouTube &amp; LinkedIn</strong></div>
+                                <div class="cs-tech-item"><span>Escala</span><strong>100 mil+ impactos anuais</strong></div>
+                                <div class="cs-tech-item"><span>Base</span><strong>6 anos &amp; 60+ clientes atendidos</strong></div>
+                            </div>
+                        </div>
+
+                        <div class="cs-story-col">
+                            <span class="cs-case-eyebrow">Caso 04 • Aquisição &amp; Alcance Multicanal</span>
+                            <h3 class="cs-case-title">Marketing de Performance — +100 Mil Impactos Anuais em Mídia Paga</h3>
+                            <p class="cs-case-summary">
+                                Mais de 100 mil pessoas impactadas anualmente (alcance acumulado informado nas plataformas) por meio de campanhas de mídia paga, criativos orientados à conversão e funis de relacionamento digital.
+                            </p>
+
+                            <div class="cs-narrative-stack">
+                                <div class="cs-subgrid-two">
+                                    <div class="cs-topic-box">
+                                        <span class="cs-topic-box-title"><i class="ph ph-warning-circle"></i> Desafio</span>
+                                        <ul class="cs-topic-bullets">
+                                            <li>Evitar desperdício de verba com anúncios genéricos sem criativo testado.</li>
+                                            <li>Adaptar a mensagem para diferentes estágios de compra entre B2C local e B2B.</li>
+                                        </ul>
+                                    </div>
+                                    <div class="cs-topic-box">
+                                        <span class="cs-topic-box-title"><i class="ph ph-target"></i> Solução &amp; Método</span>
+                                        <ul class="cs-topic-bullets">
+                                            <li>Integração entre direção de arte dos anúncios e segmentação em Google, Meta, YouTube e LinkedIn.</li>
+                                            <li>Esteiras conectando clique no anúncio ao WhatsApp, iFood ou página de captura.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <div class="cs-impact-box">
+                                    <span class="cs-impact-title"><i class="ph ph-trend-up"></i> Impacto &amp; Transparência de Métricas</span>
+                                    <ul class="cs-impact-list">
+                                        <li><i class="ph ph-check-circle"></i> <span>Mais de <strong>100 mil impactos anuais informados</strong> em campanhas de aquisição e relacionamento ao longo de 6 anos de atuação em tráfego pago.</span></li>
+                                        <li><i class="ph ph-check-circle"></i> <span>União rara entre quem cria o design de alta conversão e quem opera a compra de mídia.</span></li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="cs-actions-row">
+                                <a href="https://wa.me/5511964894096?text=Ol%C3%A1%20Giovani!%20Vi%20sua%20experi%C3%AAncia%20em%20Marketing%20de%20Performance%20(Google%2C%20Meta%2C%20YouTube%20e%20LinkedIn)%20e%20quero%20estruturar%20campanhas." target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="text-decoration: none;">
+                                    Estruturar Campanhas de Mídia <i class="ph ph-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- CASE 05: NESCAU DUO -->
+                    <article id="case-nescau-duo" class="cs-case-block" data-case-card data-categories="campanhas">
+                        <div class="cs-media-col">
+                            <div class="cs-media-frame">
+                                <img src="assets/projects/nescau-duo.png"
+                                     alt="Campanha Nescau Duo — Composição Digital e Key Visual com temática esportiva"
+                                     loading="lazy"
+                                     data-zoom>
+                                <span class="cs-zoom-badge"><i class="ph ph-magnifying-glass-plus"></i> Ampliar</span>
+                            </div>
+                            <div class="cs-tech-specs">
+                                <div class="cs-tech-item"><span>Projeto / Marca</span><strong>Nescau Duo (Nestlé)</strong></div>
+                                <div class="cs-tech-item"><span>Disciplina</span><strong>Key Visual &amp; Manipulação 3D/2D</strong></div>
+                                <div class="cs-tech-item"><span>Conceito</span><strong>Basquete, Energia &amp; Dualidade</strong></div>
+                                <div class="cs-tech-item"><span>Publicação</span><strong>Case Oficial no Behance</strong></div>
+                            </div>
+                        </div>
+
+                        <div class="cs-story-col">
+                            <span class="cs-case-eyebrow">Caso 05 • Composição Digital &amp; Key Visual</span>
+                            <h3 class="cs-case-title">Campanha Nescau Duo — Composição Digital</h3>
+                            <p class="cs-case-summary">
+                                Key Visual promocional desenvolvido para comunicar o lançamento Nescau Duo, unindo chocolate ao leite e chocolate branco em uma cena dinâmica inspirada no basquete urbano.
+                            </p>
+
+                            <div class="cs-narrative-stack">
+                                <div class="cs-subgrid-two">
+                                    <div class="cs-topic-box">
+                                        <span class="cs-topic-box-title"><i class="ph ph-warning-circle"></i> Desafio</span>
+                                        <ul class="cs-topic-bullets">
+                                            <li>Destacar a dupla combinação de sabores em leitura instantânea.</li>
+                                            <li>Conectar o produto ao universo jovem, energético e esportivo da marca.</li>
+                                        </ul>
+                                    </div>
+                                    <div class="cs-topic-box">
+                                        <span class="cs-topic-box-title"><i class="ph ph-target"></i> Solução &amp; Direção</span>
+                                        <ul class="cs-topic-bullets">
+                                            <li>Manipulação de cena integrando atleta, embalagens e bolinhas Duo.</li>
+                                            <li>Hierarquia entre blocos vermelho/azul, raios energéticos e packshots.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <div class="cs-impact-box">
+                                    <span class="cs-impact-title"><i class="ph ph-trend-up"></i> Impacto &amp; Entregas</span>
+                                    <ul class="cs-impact-list">
+                                        <li><i class="ph ph-check-circle"></i> <span>Peça central com alto apelo visual pronta para desdobramento em PDV, mídia paga e social.</span></li>
+                                        <li><i class="ph ph-check-circle"></i> <span>Fusão natural de iluminação, sombras e recorte entre fotografia e embalagem do produto.</span></li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="cs-actions-row">
+                                <a href="https://www.behance.net/gallery/249385345/Composicao-Digital-Campanha-Nescau-Duo" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="text-decoration: none;">
+                                    Ver projeto no Behance <i class="ph ph-arrow-up-right"></i>
+                                </a>
+                                <a href="https://wa.me/5511964894096?text=Ol%C3%A1%20Giovani!%20Vi%20o%20Key%20Visual%20de%20Nescau%20Duo%20nos%20seus%20Cases%20e%20quero%20conversar%20sobre%20campanhas." target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="text-decoration: none;">
+                                    Orçar Key Visual
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- CASE 06: AZEITE DE OLIVA LISBOA -->
+                    <article id="case-azeite-lisboa" class="cs-case-block is-reversed" data-case-card data-categories="campanhas branding">
+                        <div class="cs-media-col">
+                            <div class="cs-media-frame">
+                                <img src="assets/projects/azeite-lisboa-hero.png"
+                                     alt="Azeite de Oliva Lisboa — Fotografia conceitual de produto importado e embalagem"
+                                     loading="lazy"
+                                     data-zoom>
+                                <span class="cs-zoom-badge"><i class="ph ph-magnifying-glass-plus"></i> Ampliar</span>
+                            </div>
+                            <div class="cs-tech-specs">
+                                <div class="cs-tech-item"><span>Projeto / Marca</span><strong>Azeite de Oliva Lisboa</strong></div>
+                                <div class="cs-tech-item"><span>Mercado</span><strong>Produto Importado (AR → BR)</strong></div>
+                                <div class="cs-tech-item"><span>Escopo</span><strong>Lançamento, Rótulo &amp; Campanha</strong></div>
+                                <div class="cs-tech-item"><span>Publicação</span><strong>Case Oficial no Behance</strong></div>
+                            </div>
+                        </div>
+
+                        <div class="cs-story-col">
+                            <span class="cs-case-eyebrow">Caso 06 • Lançamento, Embalagem &amp; Estratégia</span>
+                            <h3 class="cs-case-title">Azeite de Oliva Lisboa — Posicionamento de Lançamento</h3>
+                            <p class="cs-case-summary">
+                                Comunicação completa e direção visual para a entrada de um azeite extra virgem importado da Argentina no mercado brasileiro, respeitando integralmente o DNA original da marca.
+                            </p>
+
+                            <div class="cs-narrative-stack">
+                                <div class="cs-subgrid-two">
+                                    <div class="cs-topic-box">
+                                        <span class="cs-topic-box-title"><i class="ph ph-warning-circle"></i> Desafio</span>
+                                        <ul class="cs-topic-bullets">
+                                            <li>Introduzir um rótulo estrangeiro sem perder autenticidade gastronômica.</li>
+                                            <li>Transmitir pureza, origem clássica e valor agregado na gôndola.</li>
+                                        </ul>
+                                    </div>
+                                    <div class="cs-topic-box">
+                                        <span class="cs-topic-box-title"><i class="ph ph-target"></i> Solução &amp; Direção</span>
+                                        <ul class="cs-topic-bullets">
+                                            <li>Cenas culinárias em luz natural destacando fluidez e textura do azeite.</li>
+                                            <li>Adaptação visual de comunicação preservando a privacidade da marca.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <div class="cs-impact-box">
+                                    <span class="cs-impact-title"><i class="ph ph-trend-up"></i> Impacto &amp; Entregas</span>
+                                    <ul class="cs-impact-list">
+                                        <li><i class="ph ph-check-circle"></i> <span>Enxoval visual pronto para apresentação a redes varejistas e distribuidores.</span></li>
+                                        <li><i class="ph ph-check-circle"></i> <span>Construção de percepção artesanal e premium para competir no topo da categoria.</span></li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="cs-actions-row">
+                                <a href="https://www.behance.net/gallery/243228307/Azeite-de-Oliva-Lisboa" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="text-decoration: none;">
+                                    Ver projeto no Behance <i class="ph ph-arrow-up-right"></i>
+                                </a>
+                                <a href="https://wa.me/5511964894096?text=Ol%C3%A1%20Giovani!%20Vi%20o%20case%20do%20Azeite%20Lisboa%20e%20gostaria%20de%20conversar%20sobre%20embalagem%20e%20lan%C3%A7amento." target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="text-decoration: none;">
+                                    Falar sobre Embalagem
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- CASE 07: LUNA COSMÉTICOS -->
+                    <article id="case-luna" class="cs-case-block" data-case-card data-categories="branding">
+                        <div class="cs-media-col">
+                            <div class="cs-media-frame">
+                                <img src="assets/projects/luna-rebranding.png"
+                                     alt="Luna Cosméticos — Rebranding, paleta terrosa e sistema para redes sociais"
+                                     loading="lazy"
+                                     data-zoom>
+                                <span class="cs-zoom-badge"><i class="ph ph-magnifying-glass-plus"></i> Ampliar</span>
+                            </div>
+                            <div class="cs-tech-specs">
+                                <div class="cs-tech-item"><span>Projeto / Marca</span><strong>Luna Cosméticos</strong></div>
+                                <div class="cs-tech-item"><span>Segmento</span><strong>Beleza, Pele &amp; Bem-Estar</strong></div>
+                                <div class="cs-tech-item"><span>Escopo</span><strong>Rebranding &amp; Sistema Social</strong></div>
+                                <div class="cs-tech-item"><span>Publicação</span><strong>Case Oficial no Behance</strong></div>
+                            </div>
+                        </div>
+
+                        <div class="cs-story-col">
+                            <span class="cs-case-eyebrow">Caso 07 • Rebranding &amp; Identidade Visual</span>
+                            <h3 class="cs-case-title">Luna Cosméticos — Rebranding &amp; Linguagem de Marca</h3>
+                            <p class="cs-case-summary">
+                                Modernização de identidade visual para o setor de skincare e cuidados pessoais, combinando tipografia editorial serifada, paleta orgânica terrosa e templates coesos para Instagram.
+                            </p>
+
+                            <div class="cs-narrative-stack">
+                                <div class="cs-subgrid-two">
+                                    <div class="cs-topic-box">
+                                        <span class="cs-topic-box-title"><i class="ph ph-warning-circle"></i> Desafio</span>
+                                        <ul class="cs-topic-bullets">
+                                            <li>Comunicação anterior sem padronização visual entre feed e destaques.</li>
+                                            <li>Necessidade de elevar sofisticação para público exigente de skincare.</li>
+                                        </ul>
+                                    </div>
+                                    <div class="cs-topic-box">
+                                        <span class="cs-topic-box-title"><i class="ph ph-target"></i> Solução &amp; Direção</span>
+                                        <ul class="cs-topic-bullets">
+                                            <li>Monograma limpo aliado a formas botânicas e tons quentes naturais.</li>
+                                            <li>Sistema modular para feed, destaques e campanhas de cuidado da pele.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <div class="cs-impact-box">
+                                    <span class="cs-impact-title"><i class="ph ph-trend-up"></i> Impacto &amp; Entregas</span>
+                                    <ul class="cs-impact-list">
+                                        <li><i class="ph ph-check-circle"></i> <span>Reconhecimento instantâneo da marca no feed mobile e vitrines digitais.</span></li>
+                                        <li><i class="ph ph-check-circle"></i> <span>Identidade replicável com consistência entre identidade, fotografia e social media.</span></li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="cs-actions-row">
+                                <a href="https://www.behance.net/gallery/192575167/Luna-Cosmticos" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="text-decoration: none;">
+                                    Ver projeto no Behance <i class="ph ph-arrow-up-right"></i>
+                                </a>
+                                <a href="https://wa.me/5511964894096?text=Ol%C3%A1%20Giovani!%20Gostei%20do%20rebranding%20da%20Luna%20Cosm%C3%A9ticos%20e%20quero%20renovar%20a%20identidade%20da%20minha%20marca." target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="text-decoration: none;">
+                                    Solicitar Rebranding
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- CASE 08: GTA VI x WOOB DIGITAL -->
+                    <article id="case-woob-gta" class="cs-case-block is-reversed" data-case-card data-categories="digital campanhas">
+                        <div class="cs-media-col">
+                            <div class="cs-media-frame is-portrait-dark">
+                                <img src="assets/projects/woob-gta.png"
+                                     alt="GTA VI x WooB Digital — Capa de carrossel estratégico sobre faturamento e retenção"
+                                     loading="lazy"
+                                     data-zoom>
+                                <span class="cs-zoom-badge"><i class="ph ph-magnifying-glass-plus"></i> Ampliar</span>
+                            </div>
+                            <div class="cs-tech-specs">
+                                <div class="cs-tech-item"><span>Cliente</span><strong>WooB Digital (@woob.digital)</strong></div>
+                                <div class="cs-tech-item"><span>Formato</span><strong>Carrossel Editorial de Retenção</strong></div>
+                                <div class="cs-tech-item"><span>Escopo</span><strong>Copy Visual &amp; Direção de Arte</strong></div>
+                                <div class="cs-tech-item"><span>Publicação</span><strong>Case Oficial no Behance</strong></div>
+                            </div>
+                        </div>
+
+                        <div class="cs-story-col">
+                            <span class="cs-case-eyebrow">Caso 08 • Estratégia Digital &amp; Retenção</span>
+                            <h3 class="cs-case-title">GTA VI x WooB Digital — Narrativa &amp; Retenção de Feed</h3>
+                            <p class="cs-case-summary">
+                                Direção de arte e engenharia de gancho visual para carrossel educativo sobre marketing e negócios digitais, usando um tema de alta cultura pop para maximizar parada de scroll.
+                            </p>
+
+                            <div class="cs-narrative-stack">
+                                <div class="cs-subgrid-two">
+                                    <div class="cs-topic-box">
+                                        <span class="cs-topic-box-title"><i class="ph ph-warning-circle"></i> Desafio</span>
+                                        <ul class="cs-topic-bullets">
+                                            <li>Romper a saturação de carrosséis corporativos genéricos no Instagram.</li>
+                                            <li>Traduzir números bilionários em leitura de 1 segundo na primeira dobra.</li>
+                                        </ul>
+                                    </div>
+                                    <div class="cs-topic-box">
+                                        <span class="cs-topic-box-title"><i class="ph ph-target"></i> Solução &amp; Direção</span>
+                                        <ul class="cs-topic-bullets">
+                                            <li>Degradê escuro estratégico dando contraste máximo à pílula azul de destaque.</li>
+                                            <li>Ritmo visual guiando o leitor do gancho cultural até o insight de negócios.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <div class="cs-impact-box">
+                                    <span class="cs-impact-title"><i class="ph ph-trend-up"></i> Impacto &amp; Entregas</span>
+                                    <ul class="cs-impact-list">
+                                        <li><i class="ph ph-check-circle"></i> <span>Headline de alto impacto ("US$ 3 BILHÕES com ZERO ANÚNCIO") otimizada para mobile.</span></li>
+                                        <li><i class="ph ph-check-circle"></i> <span>Estrutura replicável de conteúdo editorial com foco em compartilhamento e autoridade.</span></li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="cs-actions-row">
+                                <a href="https://www.behance.net/gallery/254292767/Projeto-Woob-(Teste)" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="text-decoration: none;">
+                                    Ver projeto no Behance <i class="ph ph-arrow-up-right"></i>
+                                </a>
+                                <a href="https://wa.me/5511964894096?text=Ol%C3%A1%20Giovani!%20Vi%20o%20projeto%20GTA%20VI%20x%20WooB%20Digital%20e%20quero%20conversar%20sobre%20criativos%20e%20estrat%C3%A9gia%20digital." target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="text-decoration: none;">
+                                    Falar sobre Criativos
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- CASE 09: GATO IMÓVEIS -->
+                    <article id="case-gato-imoveis" class="cs-case-block" data-case-card data-categories="branding">
+                        <div class="cs-media-col">
+                            <div class="cs-media-frame">
+                                <img src="assets/projects/gato-imoveis.png"
+                                     alt="Gato Imóveis — Logotipo geométrico, sistema de ícones e aplicações da marca"
+                                     loading="lazy"
+                                     data-zoom>
+                                <span class="cs-zoom-badge"><i class="ph ph-magnifying-glass-plus"></i> Ampliar</span>
+                            </div>
+                            <div class="cs-tech-specs">
+                                <div class="cs-tech-item"><span>Cliente</span><strong>Gato Imóveis</strong></div>
+                                <div class="cs-tech-item"><span>Segmento</span><strong>Mercado Imobiliário</strong></div>
+                                <div class="cs-tech-item"><span>Escopo</span><strong>Logotipo, Ícones &amp; Papelaria</strong></div>
+                                <div class="cs-tech-item"><span>Diferencial</span><strong>Símbolo Proprietário Memorável</strong></div>
+                            </div>
+                        </div>
+
+                        <div class="cs-story-col">
+                            <span class="cs-case-eyebrow">Caso 09 • Branding &amp; Identidade Imobiliária</span>
+                            <h3 class="cs-case-title">Gato Imóveis — Símbolo &amp; Sistema Visual de Confiança</h3>
+                            <p class="cs-case-summary">
+                                Construção completa de identidade visual unindo o nome da imobiliária a uma silhueta arquitetônica de telhado e felino em traço geométrico, acompanhada de família de ícones institucionais.
+                            </p>
+
+                            <div class="cs-narrative-stack">
+                                <div class="cs-subgrid-two">
+                                    <div class="cs-topic-box">
+                                        <span class="cs-topic-box-title"><i class="ph ph-warning-circle"></i> Desafio</span>
+                                        <ul class="cs-topic-bullets">
+                                            <li>Transformar um nome incomum no setor imobiliário em marca séria e acolhedora.</li>
+                                            <li>Evitar clichês visuais genéricos de casinhas comuns do mercado.</li>
+                                        </ul>
+                                    </div>
+                                    <div class="cs-topic-box">
+                                        <span class="cs-topic-box-title"><i class="ph ph-target"></i> Solução &amp; Direção</span>
+                                        <ul class="cs-topic-bullets">
+                                            <li>Símbolo geométrico integrando rosto felino e arquitetura em tons de azul confiança.</li>
+                                            <li>Desdobramento para pastas, anúncios, ícones de segurança e linguagem familiar.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <div class="cs-impact-box">
+                                    <span class="cs-impact-title"><i class="ph ph-trend-up"></i> Impacto &amp; Entregas</span>
+                                    <ul class="cs-impact-list">
+                                        <li><i class="ph ph-check-circle"></i> <span>Marca altamente memorável com tagline proprietária ("Aqui a oportunidade não escapa").</span></li>
+                                        <li><i class="ph ph-check-circle"></i> <span>Sistema visual preparado para placas, folders impressos, contratos e redes sociais.</span></li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="cs-actions-row">
+                                <a href="https://wa.me/5511964894096?text=Ol%C3%A1%20Giovani!%20Vi%20o%20case%20da%20Gato%20Im%C3%B3veis%20e%20gostaria%20de%20criar%20uma%20identidade%20visual%20completa%20para%20a%20minha%20empresa." target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="text-decoration: none;">
+                                    Criar minha Identidade Visual <i class="ph ph-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- CASE 10: SILVER SEA PRATA 925 -->
+                    <article id="case-silver-sea" class="cs-case-block is-reversed" data-case-card data-categories="branding">
+                        <div class="cs-media-col">
+                            <div class="cs-media-frame">
+                                <img src="assets/projects/silver-sea.png"
+                                     alt="Silver Sea Prata 925 — Identidade visual, padrão gráfico e cartão de visita frente e verso"
+                                     loading="lazy"
+                                     data-zoom>
+                                <span class="cs-zoom-badge"><i class="ph ph-magnifying-glass-plus"></i> Ampliar</span>
+                            </div>
+                            <div class="cs-tech-specs">
+                                <div class="cs-tech-item"><span>Cliente</span><strong>Silver Sea — Prata 925</strong></div>
+                                <div class="cs-tech-item"><span>Localidade</span><strong>Morungaba — SP</strong></div>
+                                <div class="cs-tech-item"><span>Escopo</span><strong>Logotipo, Pattern &amp; Papelaria</strong></div>
+                                <div class="cs-tech-item"><span>Estética</span><strong>Azul Marinho &amp; Rosé Suave</strong></div>
+                            </div>
+                        </div>
+
+                        <div class="cs-story-col">
+                            <span class="cs-case-eyebrow">Caso 10 • Branding &amp; Joalheria Boutique</span>
+                            <h3 class="cs-case-title">Silver Sea (Prata 925) — Sistema Visual &amp; Papelaria Fina</h3>
+                            <p class="cs-case-summary">
+                                Desenvolvimento de símbolo orgânico fluído inspirado em ondas e lapidação circular, aliado a tipografia refinada, pattern institucional e papelaria frente e verso para joalheria em prata 925.
+                            </p>
+
+                            <div class="cs-narrative-stack">
+                                <div class="cs-subgrid-two">
+                                    <div class="cs-topic-box">
+                                        <span class="cs-topic-box-title"><i class="ph ph-warning-circle"></i> Desafio</span>
+                                        <ul class="cs-topic-bullets">
+                                            <li>Posicionar uma joalheria autoral com sofisticação logo no primeiro contato.</li>
+                                            <li>Criar um símbolo versátil para gravação, tags de peças e impressos.</li>
+                                        </ul>
+                                    </div>
+                                    <div class="cs-topic-box">
+                                        <span class="cs-topic-box-title"><i class="ph ph-target"></i> Solução &amp; Direção</span>
+                                        <ul class="cs-topic-bullets">
+                                            <li>Emblema espiral equilibrado combinando azul profundo e rosé metálico suave.</li>
+                                            <li>Pattern em marca d'água no verso dos cartões elevando o acabamento tátil.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <div class="cs-impact-box">
+                                    <span class="cs-impact-title"><i class="ph ph-trend-up"></i> Impacto &amp; Entregas</span>
+                                    <ul class="cs-impact-list">
+                                        <li><i class="ph ph-check-circle"></i> <span>Percepção imediata de joalheria boutique desde a entrega do cartão e embalagem.</span></li>
+                                        <li><i class="ph ph-check-circle"></i> <span>Identidade pronta para tags de joias, caixas de envio e vitrine no Instagram.</span></li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="cs-actions-row">
+                                <a href="https://wa.me/5511964894096?text=Ol%C3%A1%20Giovani!%20Vi%20o%20case%20da%20Silver%20Sea%20e%20quero%20desenvolver%20a%20identidade%20visual%20da%20minha%20marca." target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="text-decoration: none;">
+                                    Conversar sobre Branding <i class="ph ph-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================================
+             4. VITRINE DE EMPRESAS E MARCAS ATENDIDAS (10 LOGOS REAIS)
+             ========================================================================= -->
+        <section class="cs-clients-section">
+            <div class="container">
+                <div class="cs-clients-header">
+                    <span class="eyebrow" style="color: var(--accent-blue);">Experiência Comprovada</span>
+                    <h2 class="section-heading" style="margin-top: 8px;">Empresas &amp; clientes onde o método foi aplicado</h2>
+                    <p class="section-subhead" style="margin-top: 10px;">
+                        De grandes operações corporativas e varejistas a redes regionais e negócios locais em expansão.
                     </p>
-                    <div style="display: flex; justify-content: center; gap: 16px; flex-wrap: wrap;">
-                        <a href="https://wa.me/5511964894096" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding: 14px 32px;">
-                            Iniciar Conversa no WhatsApp <i class="ph ph-arrow-right"></i>
+                </div>
+
+                <div class="cs-clients-grid">
+                    <a href="#case-carrefour" class="cs-client-tile" style="text-decoration: none;" title="Ver estudo de caso do Grupo Carrefour Brasil">
+                        <div class="cs-client-logo-box"><img src="logos-clientes/cliente-6.png" alt="Grupo Carrefour Brasil" loading="lazy"></div>
+                        <div class="cs-client-meta"><strong>Grupo Carrefour</strong><span style="color: var(--accent-blue);">Ver Case →</span></div>
+                    </a>
+                    <div class="cs-client-tile">
+                        <div class="cs-client-logo-box"><img src="logos-clientes/cliente-7.png" alt="Nestlé Nescau" loading="lazy"></div>
+                        <div class="cs-client-meta"><strong>Nestlé Nescau</strong><span>Campanhas</span></div>
+                    </div>
+                    <div class="cs-client-tile">
+                        <div class="cs-client-logo-box"><img src="logos-clientes/cliente-1.png" alt="Colliers International" loading="lazy"></div>
+                        <div class="cs-client-meta"><strong>Colliers Intl.</strong><span>Corporate</span></div>
+                    </div>
+                    <a href="#case-natural-alimentos" class="cs-client-tile" style="text-decoration: none;" title="Ver estudo de caso da Natural Alimentos">
+                        <div class="cs-client-logo-box"><img src="logos-clientes/cliente-8.png" alt="Natural Alimentos" loading="lazy"></div>
+                        <div class="cs-client-meta"><strong>Natural Alimentos</strong><span style="color: var(--accent-blue);">Ver Case →</span></div>
+                    </a>
+                    <div class="cs-client-tile">
+                        <div class="cs-client-logo-box"><img src="logos-clientes/cliente-10.png" alt="Sabor da Vovó Marmitaria" loading="lazy"></div>
+                        <div class="cs-client-meta"><strong>Sabor da Vovó</strong><span>Gastronomia</span></div>
+                    </div>
+                    <div class="cs-client-tile">
+                        <div class="cs-client-logo-box"><img src="logos-clientes/cliente-9.png" alt="Brama Casa e Construção" loading="lazy"></div>
+                        <div class="cs-client-meta"><strong>Brama Construção</strong><span>Varejo</span></div>
+                    </div>
+                    <a href="estrela-dalva.html" class="cs-client-tile" style="text-decoration: none;" title="Ver estudo de caso completo da Drogaria Estrela Dalva">
+                        <div class="cs-client-logo-box"><img src="logos-clientes/cliente-5.png" alt="Drogaria Estrela Dalva" loading="lazy"></div>
+                        <div class="cs-client-meta"><strong>Estrela Dalva</strong><span style="color: var(--accent-blue);">Ver Case →</span></div>
+                    </a>
+                    <div class="cs-client-tile">
+                        <div class="cs-client-logo-box"><img src="logos-clientes/cliente-4.png" alt="Portal Farma" loading="lazy"></div>
+                        <div class="cs-client-meta"><strong>Portal Farma</strong><span>Farma</span></div>
+                    </div>
+                    <div class="cs-client-tile">
+                        <div class="cs-client-logo-box"><img src="logos-clientes/cliente-3.png" alt="Drogaria Leal" loading="lazy"></div>
+                        <div class="cs-client-meta"><strong>Drogaria Leal</strong><span>Farma</span></div>
+                    </div>
+                    <a href="#case-polvilho" class="cs-client-tile" style="text-decoration: none;" title="Ver estudo de caso da Drogaria Polvilho (+130% de faturamento)">
+                        <div class="cs-client-logo-box"><img src="logos-clientes/cliente-2.png" alt="Drogaria Polvilho" loading="lazy"></div>
+                        <div class="cs-client-meta"><strong>Drogaria Polvilho</strong><span style="color: var(--accent-blue);">Ver Case →</span></div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================================
+             5. CARD CTA DE FINALIZAÇÃO (CONVERSÃO CONTEXTUAL)
+             ========================================================================= -->
+        <section class="cs-cta-section">
+            <div class="container">
+                <div class="cs-cta-dark">
+                    <span class="eyebrow" style="color: #60A5FA;">Próximo Case de Sucesso</span>
+                    <h2>Pronto para elevar o padrão visual e comercial da sua marca?</h2>
+                    <p>
+                        Me conte qual é o momento do seu negócio hoje — seja para um projeto pontual de identidade visual ou para estruturar campanhas e presença digital completa.
+                    </p>
+                    <div class="apple-cta-actions" style="display: flex; justify-content: center; gap: 14px; flex-wrap: wrap;">
+                        <a href="https://wa.me/5511964894096?text=Ol%C3%A1%20Giovani!%20Vi%20a%20p%C3%A1gina%20de%20Cases%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto%20para%20a%20minha%20empresa." target="_blank" rel="noopener noreferrer" class="cs-btn-dark-primary">
+                            <i class="ph-fill ph-whatsapp-logo"></i> Iniciar Conversa no WhatsApp
                         </a>
-                        <a href="index.html#contato" class="btn btn-secondary" style="padding: 14px 28px;">
+                        <a href="parceria.html" class="cs-btn-dark-ghost">
+                            Conhecer Modelo de Parceria <i class="ph ph-arrow-right"></i>
+                        </a>
+                        <a href="index.html#contato" class="cs-btn-dark-ghost">
                             Ver Outros Canais
                         </a>
                     </div>
@@ -444,6 +2251,17 @@
             </div>
         </section>
     </main>
+
+    <!-- Lightbox Interativo para Zoom das Artes -->
+    <div id="cs-lightbox" class="cs-lightbox" aria-hidden="true">
+        <button type="button" id="cs-lightbox-close" class="cs-lightbox-close" aria-label="Fechar ampliação">
+            <i class="ph ph-x"></i>
+        </button>
+        <div class="cs-lightbox-inner">
+            <img id="cs-lightbox-img" src="" alt="">
+            <p id="cs-lightbox-caption" class="cs-lightbox-caption"></p>
+        </div>
+    </div>
 
     <!-- Rodapé Minimalista Apple -->
     <footer class="footer-apple">
@@ -498,9 +2316,76 @@
         </div>
     </div>
 
-    <!-- Scripts (v2028.6) -->
-    <script src="script.js?v=2028.6"></script>
+    <!-- Scripts Globais -->
+    <script src="script.js?v=2028.7"></script>
+
+    <!-- Scripts Específicos da Página de Cases (Filtros + Lightbox) -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Filtros por Categoria
+            const filterBtns = document.querySelectorAll('.cs-filter-btn');
+            const caseCards = document.querySelectorAll('[data-case-card]');
+            const statusLabel = document.getElementById('cs-filter-status');
+
+            filterBtns.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const filter = btn.getAttribute('data-filter');
+                    filterBtns.forEach((b) => b.classList.remove('is-active'));
+                    btn.classList.add('is-active');
+
+                    let visibleCount = 0;
+                    caseCards.forEach((card) => {
+                        const cats = (card.getAttribute('data-categories') || '').split(/\s+/);
+                        const match = filter === 'all' || cats.includes(filter);
+                        card.classList.toggle('cs-is-hidden', !match);
+                        if (match) visibleCount += 1;
+                    });
+
+                    if (statusLabel) {
+                        statusLabel.textContent = filter === 'all'
+                            ? `Exibindo todos os ${visibleCount} estudos de caso`
+                            : `Exibindo ${visibleCount} ${visibleCount === 1 ? 'estudo de caso' : 'estudos de caso'} nesta categoria`;
+                    }
+                });
+            });
+
+            // 2. Lightbox de Zoom para Artes
+            const lightbox = document.getElementById('cs-lightbox');
+            const lightboxImg = document.getElementById('cs-lightbox-img');
+            const lightboxCaption = document.getElementById('cs-lightbox-caption');
+            const closeLightboxBtn = document.getElementById('cs-lightbox-close');
+
+            const closeLightbox = () => {
+                if (!lightbox) return;
+                lightbox.classList.remove('is-open');
+                lightbox.setAttribute('aria-hidden', 'true');
+                document.body.style.overflow = '';
+            };
+
+            document.querySelectorAll('img[data-zoom]').forEach((img) => {
+                img.addEventListener('click', () => {
+                    if (!lightbox || !lightboxImg) return;
+                    lightboxImg.src = img.currentSrc || img.src;
+                    lightboxImg.alt = img.alt || '';
+                    if (lightboxCaption) lightboxCaption.textContent = img.alt || '';
+                    lightbox.classList.add('is-open');
+                    lightbox.setAttribute('aria-hidden', 'false');
+                    document.body.style.overflow = 'hidden';
+                });
+            });
+
+            if (closeLightboxBtn) closeLightboxBtn.addEventListener('click', closeLightbox);
+            if (lightbox) {
+                lightbox.addEventListener('click', (e) => {
+                    if (e.target === lightbox) closeLightbox();
+                });
+            }
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && lightbox && lightbox.classList.contains('is-open')) {
+                    closeLightbox();
+                }
+            });
+        });
+    </script>
 </body>
 </html>
-
-

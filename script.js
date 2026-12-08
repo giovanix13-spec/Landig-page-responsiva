@@ -127,6 +127,43 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // Submissão do formulário Área do Cliente (quando sem onsubmit inline)
+    const clientAccessForm = document.getElementById('clientAccessForm');
+    if (clientAccessForm && !clientAccessForm.hasAttribute('onsubmit')) {
+        clientAccessForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('clientName')?.value.trim() || '';
+            const email = document.getElementById('clientEmail')?.value.trim() || '';
+            const company = document.getElementById('clientCompany')?.value.trim() || '';
+            const msg = document.getElementById('clientMessage')?.value.trim() || '';
+            const submitBtn = document.getElementById('clientSubmitBtn');
+
+            const whatsappBody = `Olá Giovani! Gostaria de solicitar acesso à *Área do Cliente*.\n\n` +
+                `• *Nome:* ${name}\n` +
+                `• *Empresa:* ${company}\n` +
+                `• *E-mail:* ${email}` +
+                (msg ? `\n• *Mensagem:* ${msg}` : '');
+
+            const url = `https://wa.me/${PHONE_NUMBER}?text=${encodeURIComponent(whatsappBody)}`;
+            window.open(url, '_blank', 'noopener,noreferrer');
+
+            if (submitBtn) {
+                const originalHtml = submitBtn.innerHTML;
+                submitBtn.innerHTML = '<i class="ph ph-check-circle"></i> Solicitação enviada';
+                submitBtn.disabled = true;
+                setTimeout(() => {
+                    submitBtn.innerHTML = originalHtml;
+                    submitBtn.disabled = false;
+                }, 2500);
+            }
+
+            setTimeout(() => {
+                closeClientModal();
+                clientAccessForm.reset();
+            }, 600);
+        });
+    }
+
     // Fechar com tecla ESC
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
@@ -382,9 +419,16 @@ document.addEventListener('DOMContentLoaded', () => {
     const revealObserver = new IntersectionObserver((entries, observer) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
-                entry.target.style.opacity = '1';
-                entry.target.style.transform = 'translateY(0)';
-                observer.unobserve(entry.target);
+                const el = entry.target;
+                el.style.opacity = '1';
+                el.style.transform = 'translateY(0)';
+                const clearInlineTransform = () => {
+                    el.style.transform = '';
+                    el.style.transition = '';
+                };
+                el.addEventListener('transitionend', clearInlineTransform, { once: true });
+                setTimeout(clearInlineTransform, 700);
+                observer.unobserve(el);
             }
         });
     }, observerOptions);
