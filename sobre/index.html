@@ -49,7 +49,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     
     <!-- CSS 2027-2028 Minimalismo Suíço & Apple Clean -->
-    <link rel="stylesheet" href="../style.css?v=2028.18">
+    <link rel="stylesheet" href="../style.css?v=2028.19">
     
     <!-- Phosphor Icons -->
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
@@ -402,13 +402,13 @@
             </button>
             <div style="text-align: center; margin-bottom: 24px;">
                 <div style="font-size: 2.2rem; color: #0066CC; margin-bottom: 12px;"><i class="ph ph-lock-key"></i></div>
-                <h3 style="font-size: 1.6rem; color: #1D1D1F; font-weight: 700; margin-bottom: 6px;">Área do Cliente</h3>
-                <p style="color: #86868B; font-size: 0.875rem; line-height: 1.5;">
+                <h3 style="font-size: 1.6rem; color: #111113; font-weight: 700; margin-bottom: 6px;">Área do Cliente</h3>
+                <p style="color: #3A3A3C; font-size: 0.875rem; line-height: 1.5;">
                     Espaço dedicado para clientes ativos acompanharem entregas e arquivos.
                 </p>
             </div>
             <div style="display: flex; flex-direction: column; gap: 12px;">
-                <input type="text" placeholder="Código de Acesso do Projeto" style="width: 100%; padding: 13px 16px; border-radius: 12px; border: 1px solid rgba(0,0,0,0.12); font-size: 0.9375rem; font-family: inherit; box-sizing: border-box;">
+                <input type="text" placeholder="Código de Acesso do Projeto" style="width: 100%; padding: 13px 16px; border-radius: 12px; border: 1.5px solid #C7C7CC; background: #F2F2F7; color: #111113; font-size: 0.9375rem; font-family: inherit; box-sizing: border-box;">
                 <button type="button" class="btn btn-primary" onclick="alert('Código em validação. Caso precise de suporte, chame no WhatsApp.')" style="width: 100%; justify-content: center; padding: 13px 20px;">
                     Acessar Entregáveis
                 </button>
@@ -424,22 +424,22 @@
             </button>
             
             <div style="text-align: left; margin-bottom: 20px;">
-                <div class="modal-apple-badge" style="background: rgba(0, 102, 204, 0.1); color: #0066CC;">
-                    <i class="ph ph-envelope-simple-open" style="color: #0066CC;"></i>
+                <div class="modal-apple-badge" style="background: #E8F2FC; color: #0055B3; border: 1px solid rgba(0, 102, 204, 0.25);">
+                    <i class="ph ph-envelope-simple-open" style="color: #0055B3;"></i>
                     <span>Envio Automático no E-mail</span>
                 </div>
-                <h3 class="modal-apple-title" style="font-size: 1.4rem;">Receber Apresentação Executiva</h3>
-                <p class="modal-apple-desc" style="font-size: 0.8125rem;">
-                    Preencha seus dados para receber o link completo de <strong id="requested-doc-name" style="color: #1D1D1F;">Apresentação Executiva</strong> (com opção em PDF) diretamente no seu e-mail corporativo.
+                <h3 class="modal-apple-title" style="font-size: 1.4rem; color: #111113;">Receber Apresentação Executiva</h3>
+                <p class="modal-apple-desc" style="font-size: 0.8125rem; color: #3A3A3C;">
+                    Preencha seus dados para receber o link completo de <strong id="requested-doc-name" style="color: #111113;">Apresentação Executiva</strong> (com opção em PDF) diretamente no seu e-mail corporativo.
                 </p>
             </div>
 
             <!-- Opção 1: Envio Automático por E-mail + Captura -->
             <form id="authDownloadForm" style="display: flex; flex-direction: column; gap: 10px;">
-                <input type="text" id="authName" placeholder="Seu Nome Completo" required style="width: 100%; padding: 11px 14px; border-radius: 10px; border: 1px solid rgba(0,0,0,0.12); background: #F5F5F7; color: #1D1D1F; font-size: 0.875rem; font-family: inherit; box-sizing: border-box;">
-                <input type="email" id="authEmail" placeholder="Seu E-mail Corporativo" required style="width: 100%; padding: 11px 14px; border-radius: 10px; border: 1px solid rgba(0,0,0,0.12); background: #F5F5F7; color: #1D1D1F; font-size: 0.875rem; font-family: inherit; box-sizing: border-box;">
-                <input type="text" id="authCompany" placeholder="Empresa / Agência" required style="width: 100%; padding: 11px 14px; border-radius: 10px; border: 1px solid rgba(0,0,0,0.12); background: #F5F5F7; color: #1D1D1F; font-size: 0.875rem; font-family: inherit; box-sizing: border-box;">
-                <input type="text" id="authReason" placeholder="Finalidade (ex: Direção de Arte, Contratação, Parceria)" required style="width: 100%; padding: 11px 14px; border-radius: 10px; border: 1px solid rgba(0,0,0,0.12); background: #F5F5F7; color: #1D1D1F; font-size: 0.875rem; font-family: inherit; box-sizing: border-box;">
+                <input type="text" id="authName" placeholder="Seu Nome Completo" required style="width: 100%; padding: 11px 14px; border-radius: 10px; border: 1.5px solid #C7C7CC; background: #F2F2F7; color: #111113; font-size: 0.875rem; font-family: inherit; box-sizing: border-box;">
+                <input type="email" id="authEmail" placeholder="Seu E-mail Corporativo" required style="width: 100%; padding: 11px 14px; border-radius: 10px; border: 1.5px solid #C7C7CC; background: #F2F2F7; color: #111113; font-size: 0.875rem; font-family: inherit; box-sizing: border-box;">
+                <input type="text" id="authCompany" placeholder="Empresa / Agência" required style="width: 100%; padding: 11px 14px; border-radius: 10px; border: 1.5px solid #C7C7CC; background: #F2F2F7; color: #111113; font-size: 0.875rem; font-family: inherit; box-sizing: border-box;">
+                <input type="text" id="authReason" placeholder="Finalidade (ex: Direção de Arte, Contratação, Parceria)" required style="width: 100%; padding: 11px 14px; border-radius: 10px; border: 1.5px solid #C7C7CC; background: #F2F2F7; color: #111113; font-size: 0.875rem; font-family: inherit; box-sizing: border-box;">
 
                 <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; padding: 12px 18px; margin-top: 6px; font-size: 0.875rem;">
                     <i class="ph ph-paper-plane-tilt" style="font-size: 1.15rem;"></i> Enviar Apresentação para meu E-mail
@@ -448,10 +448,10 @@
             <div id="authFeedback" style="margin-top: 12px; font-size: 0.85rem;"></div>
 
             <!-- Opção 2: Desbloqueio com Código VIP -->
-            <div style="margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(0,0,0,0.08); text-align: center;">
-                <span style="font-size: 0.75rem; color: #86868B; display: block; margin-bottom: 8px;">Já possui uma credencial VIP?</span>
+            <div style="margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(0,0,0,0.1); text-align: center;">
+                <span style="font-size: 0.75rem; color: #3A3A3C; font-weight: 500; display: block; margin-bottom: 8px;">Já possui uma credencial VIP?</span>
                 <div style="display: flex; gap: 8px;">
-                    <input type="text" id="vipPassInput" placeholder="CÓDIGO VIP" style="flex: 1; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(0,0,0,0.12); background: #F5F5F7; color: #1D1D1F; font-size: 0.8125rem; font-family: inherit; text-transform: uppercase;">
+                    <input type="text" id="vipPassInput" placeholder="CÓDIGO VIP" style="flex: 1; padding: 10px 12px; border-radius: 10px; border: 1.5px solid #C7C7CC; background: #F2F2F7; color: #111113; font-size: 0.8125rem; font-family: inherit; text-transform: uppercase;">
                     <button type="button" id="btnUnlockVip" class="btn btn-secondary" style="padding: 10px 16px; font-size: 0.8125rem;">Desbloquear</button>
                 </div>
                 <div id="vipFeedback" style="font-size: 0.75rem; margin-top: 6px; min-height: 16px;"></div>
@@ -460,7 +460,7 @@
     </div>
 
     <!-- Scripts -->
-    <script src="../script.js?v=2028.12"></script>
+    <script src="../script.js?v=2028.13"></script>
 </body>
 </html>
 

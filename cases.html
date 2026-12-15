@@ -124,7 +124,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     
     <!-- CSS 2027-2028 Minimalismo Suíço & Apple Clean -->
-    <link rel="stylesheet" href="style.css?v=2028.18">
+    <link rel="stylesheet" href="style.css?v=2028.19">
     
     <!-- Phosphor Icons -->
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
@@ -2282,14 +2282,14 @@
 
     <!-- Modal Área do Cliente -->
     <div id="client-area-modal" class="whatsapp-modal-overlay">
-        <div class="whatsapp-modal-content" style="max-width: 480px; padding: 40px 32px; border-radius: 32px;">
+        <div class="whatsapp-modal-sheet" style="max-width: 480px; padding: 40px 32px; border-radius: 32px;">
             <button class="close-modal-btn" id="close-client-modal" aria-label="Fechar Modal">
                 <i class="ph ph-x"></i>
             </button>
             <div class="modal-header" style="text-align: center; border-bottom: none; padding-bottom: 0;">
                 <div class="modal-icon" style="font-size: 2.5rem; color: var(--accent-blue); margin-bottom: 1rem;"><i class="ph ph-lock-key"></i></div>
-                <h3 class="section-title" style="font-size: 1.8rem; margin-bottom: 0.5rem; line-height: 1.2;">Área do Cliente</h3>
-                <p class="text-body" style="color: var(--text-secondary); font-size: 0.95rem; margin: 0 auto 2rem auto;">
+                <h3 class="section-title" style="font-size: 1.8rem; margin-bottom: 0.5rem; line-height: 1.2; color: #111113;">Área do Cliente</h3>
+                <p class="text-body" style="color: #3A3A3C; font-size: 0.95rem; margin: 0 auto 2rem auto;">
                     Espaço dedicado para clientes ativos acompanharem entregas, cronogramas e aprovações de projetos.
                 </p>
             </div>
@@ -2297,16 +2297,16 @@
                 <form id="clientAccessForm">
                     <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
                     <div class="form-group" style="margin-bottom: 1rem;">
-                        <input type="text" id="clientName" placeholder="Seu Nome Completo" required style="width: 100%; padding: 14px 18px; border-radius: 14px; background: #F5F5F7; border: 1px solid rgba(0,0,0,0.08); color: var(--text-primary); font-family: var(--font-body); font-size: 0.95rem;">
+                        <input type="text" id="clientName" placeholder="Seu Nome Completo" required style="width: 100%; padding: 14px 18px; border-radius: 14px; background: #F2F2F7; border: 1.5px solid #C7C7CC; color: #111113; font-family: var(--font-body); font-size: 0.95rem;">
                     </div>
                     <div class="form-group" style="margin-bottom: 1rem;">
-                        <input type="email" id="clientEmail" placeholder="E-mail Corporativo" required style="width: 100%; padding: 14px 18px; border-radius: 14px; background: #F5F5F7; border: 1px solid rgba(0,0,0,0.08); color: var(--text-primary); font-family: var(--font-body); font-size: 0.95rem;">
+                        <input type="email" id="clientEmail" placeholder="E-mail Corporativo" required style="width: 100%; padding: 14px 18px; border-radius: 14px; background: #F2F2F7; border: 1.5px solid #C7C7CC; color: #111113; font-family: var(--font-body); font-size: 0.95rem;">
                     </div>
                     <div class="form-group" style="margin-bottom: 1rem;">
-                        <input type="text" id="clientCompany" placeholder="Empresa / Marca" required style="width: 100%; padding: 14px 18px; border-radius: 14px; background: #F5F5F7; border: 1px solid rgba(0,0,0,0.08); color: var(--text-primary); font-family: var(--font-body); font-size: 0.95rem;">
+                        <input type="text" id="clientCompany" placeholder="Empresa / Marca" required style="width: 100%; padding: 14px 18px; border-radius: 14px; background: #F2F2F7; border: 1.5px solid #C7C7CC; color: #111113; font-family: var(--font-body); font-size: 0.95rem;">
                     </div>
                     <div class="form-group" style="margin-bottom: 1.5rem;">
-                        <textarea id="clientMessage" rows="2" placeholder="Sua Mensagem (Opcional)" style="width: 100%; padding: 14px 18px; border-radius: 14px; background: #F5F5F7; border: 1px solid rgba(0,0,0,0.08); color: var(--text-primary); font-family: var(--font-body); font-size: 0.95rem;"></textarea>
+                        <textarea id="clientMessage" rows="2" placeholder="Sua Mensagem (Opcional)" style="width: 100%; padding: 14px 18px; border-radius: 14px; background: #F2F2F7; border: 1.5px solid #C7C7CC; color: #111113; font-family: var(--font-body); font-size: 0.95rem;"></textarea>
                     </div>
                     <button type="submit" class="btn btn-primary w-full" id="clientSubmitBtn" style="border-radius: 999px; padding: 14px 24px;">
                         Solicitar Acesso <i class="ph ph-arrow-right"></i>
@@ -2326,20 +2326,20 @@
                 <div style="font-size: 2.25rem; color: #0071E3; margin-bottom: 10px;">
                     <i class="ph ph-envelope-simple-open"></i>
                 </div>
-                <div style="display: inline-block; padding: 4px 12px; border-radius: 999px; background: rgba(0, 113, 227, 0.1); color: #0071E3; font-size: 0.75rem; font-weight: 600; margin-bottom: 10px;">
+                <div style="display: inline-block; padding: 4px 12px; border-radius: 999px; background: #E8F2FC; color: #0055B3; border: 1px solid rgba(0, 102, 204, 0.25); font-size: 0.75rem; font-weight: 700; margin-bottom: 10px;">
                     ACESSO EXCLUSIVO • ENVIO IMEDIATO
                 </div>
-                <h3 class="modal-title" style="font-size: 1.55rem; margin-bottom: 8px;">Receber Apresentação por E-mail</h3>
-                <p style="color: var(--text-secondary); font-size: 0.9rem; margin: 0 auto 20px auto; line-height: 1.5;">
+                <h3 class="modal-title" style="font-size: 1.55rem; margin-bottom: 8px; color: #111113;">Receber Apresentação por E-mail</h3>
+                <p style="color: #3A3A3C; font-size: 0.9rem; margin: 0 auto 20px auto; line-height: 1.5;">
                     Informe seus dados corporativos abaixo para receber o link completo da apresentação (com opção em PDF) diretamente no seu e-mail.
                 </p>
             </div>
 
-            <div style="background: rgba(0, 113, 227, 0.05); border: 1px solid rgba(0, 113, 227, 0.15); border-radius: 12px; padding: 10px 16px; margin-bottom: 20px; display: flex; align-items: center; gap: 10px;">
-                <i class="ph ph-presentation-chart" style="font-size: 1.4rem; color: #0071E3;"></i>
+            <div style="background: #F0F6FC; border: 1px solid rgba(0, 102, 204, 0.22); border-radius: 12px; padding: 10px 16px; margin-bottom: 20px; display: flex; align-items: center; gap: 10px;">
+                <i class="ph ph-presentation-chart" style="font-size: 1.4rem; color: #0066CC;"></i>
                 <div style="text-align: left;">
-                    <span style="font-size: 0.75rem; color: var(--text-tertiary); display: block; text-transform: uppercase;">Material Requisitado</span>
-                    <strong id="requested-doc-name" style="font-size: 0.9375rem; color: var(--text-primary);">Apresentação Executiva — Direção de Arte</strong>
+                    <span style="font-size: 0.75rem; color: #48484A; font-weight: 700; display: block; text-transform: uppercase;">Material Requisitado</span>
+                    <strong id="requested-doc-name" style="font-size: 0.9375rem; color: #111113;">Apresentação Executiva — Direção de Arte</strong>
                 </div>
             </div>
 
@@ -2370,8 +2370,8 @@
             </form>
             <div id="authFeedback" style="margin-top: 12px; font-size: 0.85rem;"></div>
 
-            <div style="margin-top: 22px; padding-top: 18px; border-top: 1px solid rgba(0, 0, 0, 0.08); text-align: center;">
-                <p style="font-size: 0.8125rem; color: var(--text-tertiary); margin-bottom: 10px;">
+            <div style="margin-top: 22px; padding-top: 18px; border-top: 1px solid rgba(0, 0, 0, 0.1); text-align: center;">
+                <p style="font-size: 0.8125rem; color: #3A3A3C; font-weight: 500; margin-bottom: 10px;">
                     Já possui um código de acesso direto?
                 </p>
                 <div style="display: flex; gap: 8px;">
@@ -2386,7 +2386,7 @@
     </div>
 
     <!-- Scripts Globais -->
-    <script src="script.js?v=2028.12"></script>
+    <script src="script.js?v=2028.13"></script>
 
     <!-- Scripts Específicos da Página de Cases (Filtros + Lightbox) -->
     <script>

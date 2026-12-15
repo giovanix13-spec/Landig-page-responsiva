@@ -1557,7 +1557,7 @@ h1, h2, h3, h4, h5, h6 {
 .whatsapp-modal-overlay {
     position: fixed;
     inset: 0;
-    background-color: rgba(0, 0, 0, 0.45);
+    background-color: rgba(10, 10, 14, 0.62);
     backdrop-filter: blur(24px) saturate(180%);
     -webkit-backdrop-filter: blur(24px) saturate(180%);
     z-index: 3000;
@@ -1577,8 +1577,8 @@ h1, h2, h3, h4, h5, h6 {
 
 .whatsapp-modal-sheet,
 .whatsapp-modal-content {
-    background-color: #FFFFFF;
-    border: 1px solid rgba(0, 0, 0, 0.08);
+    background-color: #FFFFFF !important;
+    border: 1px solid rgba(0, 0, 0, 0.12);
     border-radius: 28px;
     padding: 36px 32px 28px 32px;
     width: 100%;
@@ -1589,8 +1589,8 @@ h1, h2, h3, h4, h5, h6 {
     position: relative;
     transform: translateY(20px) scale(0.97);
     transition: all var(--transition-apple);
-    box-shadow: 0 28px 80px rgba(0, 0, 0, 0.18), 0 4px 16px rgba(0, 0, 0, 0.06);
-    color: #1D1D1F;
+    box-shadow: 0 28px 80px rgba(0, 0, 0, 0.28), 0 4px 16px rgba(0, 0, 0, 0.08);
+    color: #111113 !important;
 }
 
 .whatsapp-modal-overlay.active .whatsapp-modal-sheet,
@@ -1605,9 +1605,9 @@ h1, h2, h3, h4, h5, h6 {
     width: 32px;
     height: 32px;
     border-radius: 50%;
-    background-color: #E8E8ED;
+    background-color: #E5E5EA;
     border: none;
-    color: #1D1D1F;
+    color: #111113;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1656,7 +1656,7 @@ h1, h2, h3, h4, h5, h6 {
 
 .modal-apple-desc {
     font-size: 0.875rem;
-    color: #86868B;
+    color: #3A3A3C;
     line-height: 1.5;
     margin-bottom: 20px;
 }
@@ -1826,33 +1826,74 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .whatsapp-modal-sheet .input-suisse,
-.whatsapp-modal-content .input-suisse {
-    background-color: #F5F5F7;
-    border: 1px solid rgba(0, 0, 0, 0.12);
-    color: #1D1D1F;
+.whatsapp-modal-content .input-suisse,
+.whatsapp-modal-sheet input,
+.whatsapp-modal-sheet select,
+.whatsapp-modal-sheet textarea,
+.whatsapp-modal-content input,
+.whatsapp-modal-content select,
+.whatsapp-modal-content textarea {
+    background-color: #F2F2F7 !important;
+    border: 1.5px solid #C7C7CC !important;
+    color: #111113 !important;
+    font-weight: 500;
     box-sizing: border-box;
 }
 
 .whatsapp-modal-sheet .input-suisse::placeholder,
-.whatsapp-modal-content .input-suisse::placeholder {
-    color: #6E6E73;
+.whatsapp-modal-content .input-suisse::placeholder,
+.whatsapp-modal-sheet input::placeholder,
+.whatsapp-modal-sheet textarea::placeholder,
+.whatsapp-modal-content input::placeholder,
+.whatsapp-modal-content textarea::placeholder {
+    color: #515154 !important;
+    opacity: 1;
 }
 
 .whatsapp-modal-sheet .input-suisse:focus,
-.whatsapp-modal-content .input-suisse:focus {
-    border-color: var(--accent-blue);
-    background-color: #FFFFFF;
+.whatsapp-modal-content .input-suisse:focus,
+.whatsapp-modal-sheet input:focus,
+.whatsapp-modal-sheet select:focus,
+.whatsapp-modal-sheet textarea:focus,
+.whatsapp-modal-content input:focus,
+.whatsapp-modal-content select:focus,
+.whatsapp-modal-content textarea:focus {
+    border-color: #0066CC !important;
+    background-color: #FFFFFF !important;
+    box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.14);
 }
 
 .whatsapp-modal-sheet .input-suisse option,
-.whatsapp-modal-content .input-suisse option {
+.whatsapp-modal-content .input-suisse option,
+.whatsapp-modal-sheet select option,
+.whatsapp-modal-content select option {
     background-color: #FFFFFF;
-    color: #1D1D1F;
+    color: #111113;
 }
 
 .whatsapp-modal-sheet .modal-title,
-.whatsapp-modal-content .modal-title {
-    color: #1D1D1F;
+.whatsapp-modal-content .modal-title,
+.whatsapp-modal-sheet .modal-apple-title {
+    color: #111113 !important;
+}
+
+.whatsapp-modal-sheet p,
+.whatsapp-modal-content p {
+    color: #3A3A3C !important;
+}
+
+.whatsapp-modal-sheet .btn-secondary,
+.whatsapp-modal-content .btn-secondary {
+    background-color: #F2F2F7;
+    color: #111113;
+    border: 1.5px solid #C7C7CC;
+    font-weight: 600;
+}
+
+.whatsapp-modal-sheet .btn-secondary:hover,
+.whatsapp-modal-content .btn-secondary:hover {
+    background-color: #E5E5EA;
+    border-color: #8E8E93;
 }
 
 /* =========================================================================

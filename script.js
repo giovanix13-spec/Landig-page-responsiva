@@ -185,6 +185,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const vipFeedback = document.getElementById('vipFeedback');
 
     let currentRequestedDoc = "Apresentação Executiva";
+    const APPS_SCRIPT_ENDPOINT = ""; // Cole aqui a URL /exec do Web App do Google Apps Script
 
     const getRootPrefix = () => (window.location.pathname.includes('/sobre/') ? '../' : '');
 
@@ -299,11 +300,11 @@ document.addEventListener('DOMContentLoaded', () => {
             if (window.location.protocol === 'file:') {
                 if (feedbackEl) {
                     const localBox = document.createElement('div');
-                    localBox.style.cssText = 'padding: 14px 16px; border-radius: 14px; background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.35); color: #92400E; text-align: left; font-size: 0.8125rem; line-height: 1.5;';
+                    localBox.style.cssText = 'padding: 14px 16px; border-radius: 14px; background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.4); color: #78350F; text-align: left; font-size: 0.8125rem; line-height: 1.5;';
 
-                    const msg = document.createElement('p');
-                    msg.style.cssText = 'margin: 0 0 10px 0;';
-                    msg.textContent = 'O envio automático por e-mail funciona apenas no site publicado (https://giovanialmeida.store), pois navegadores bloqueiam formulários externos via arquivo local (file://).';
+                    const msg = document.createElement('span');
+                    msg.style.cssText = 'display: block; margin: 0 0 10px 0;';
+                    msg.textContent = 'O envio automático por e-mail funciona apenas no site publicado (https://giovanialmeida.store), pois navegadores bloqueiam envios externos via arquivo local (file://).';
 
                     const openLocal = document.createElement('a');
                     openLocal.href = `${basePrefix}apresentacao.html`;
@@ -321,49 +322,57 @@ document.addEventListener('DOMContentLoaded', () => {
                 return;
             }
 
+            if (!APPS_SCRIPT_ENDPOINT) {
+                if (feedbackEl) {
+                    const configBox = document.createElement('div');
+                    configBox.style.cssText = 'padding: 14px 16px; border-radius: 14px; background: #F0F6FC; border: 1px solid rgba(0, 102, 204, 0.25); color: #111113; text-align: left; font-size: 0.8125rem; line-height: 1.5;';
+
+                    const configTitle = document.createElement('strong');
+                    configTitle.style.cssText = 'display: block; margin-bottom: 4px; color: #0055B3;';
+                    configTitle.textContent = 'Envio direto aguardando vinculação do Apps Script';
+
+                    const configDesc = document.createElement('span');
+                    configDesc.style.cssText = 'display: block; color: #3A3A3C;';
+                    configDesc.textContent = 'Seus dados foram mantidos abaixo. Solicite o recebimento imediato pelo WhatsApp ou E-mail com apenas 1 clique:';
+
+                    configBox.appendChild(configTitle);
+                    configBox.appendChild(configDesc);
+                    configBox.appendChild(createFallbackActions(name, email, company, reason));
+                    feedbackEl.replaceChildren(configBox);
+                }
+                return;
+            }
+
             if (submitBtn) {
                 submitBtn.disabled = true;
                 submitBtn.innerHTML = '<i class="ph ph-spinner"></i><span>Enviando para o seu e-mail...</span>';
             }
             if (feedbackEl) feedbackEl.replaceChildren();
 
-            const autoresponseMsg =
-                `Olá ${name},\n\n` +
-                `Obrigado pelo interesse em conhecer meu trabalho em Direção de Arte e Coordenação Criativa.\n\n` +
-                `Segue o acesso direto à Apresentação Executiva e aos Estudos de Caso:\n` +
-                `• Apresentação Executiva (com opção de Salvar em PDF): https://giovanialmeida.store/apresentacao.html\n` +
-                `• Cases Estratégicos: https://giovanialmeida.store/cases.html\n\n` +
-                `Fico à disposição para conversarmos.\n\n` +
-                `Giovani Almeida\n` +
-                `Diretor de Arte & Coordenador Criativo\n` +
-                `WhatsApp: +55 (11) 96489-4096 | contato@giovanialmeida.com`;
+            const controller = new AbortController();
+            const timeoutId = setTimeout(() => controller.abort(), 12000);
 
             try {
-                const res = await fetch('https://formsubmit.co/ajax/contato@giovanialmeida.com', {
+                const res = await fetch(APPS_SCRIPT_ENDPOINT, {
                     method: 'POST',
                     headers: {
-                        'Content-Type': 'application/json',
-                        'Accept': 'application/json'
+                        'Content-Type': 'text/plain;charset=utf-8'
                     },
+                    redirect: 'follow',
+                    signal: controller.signal,
                     body: JSON.stringify({
                         name,
                         email,
-                        Empresa: company,
-                        Finalidade: reason,
-                        Material_Solicitado: currentRequestedDoc,
-                        Pagina_Origem: window.location.href,
-                        Data_Hora: new Date().toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' }),
-                        _subject: `Novo acesso solicitado à Apresentação — ${company || name}`,
-                        _template: 'table',
-                        _captcha: 'false',
-                        _autoresponse: autoresponseMsg
+                        company,
+                        reason,
+                        document: currentRequestedDoc,
+                        origin: window.location.href,
+                        timestamp: new Date().toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' })
                     })
                 });
 
                 const data = await res.json().catch(() => ({}));
-                const serverMsg = String(data.message || '');
-
-                if (res.ok && (data.success === true || data.success === 'true')) {
+                if (res.ok && data.ok === true) {
                     if (typeof gtag === 'function') {
                         gtag('event', 'presentation_lead', {
                             company,
@@ -374,7 +383,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
                     if (feedbackEl) {
                         const box = document.createElement('div');
-                        box.style.cssText = 'padding: 14px 16px; border-radius: 14px; background: rgba(48, 209, 88, 0.12); border: 1px solid rgba(48, 209, 88, 0.35); color: #166534; text-align: left; line-height: 1.5;';
+                        box.style.cssText = 'padding: 14px 16px; border-radius: 14px; background: rgba(48, 209, 88, 0.14); border: 1px solid rgba(48, 209, 88, 0.4); color: #14532D; text-align: left; line-height: 1.5;';
 
                         const title = document.createElement('strong');
                         title.style.display = 'block';
@@ -402,36 +411,21 @@ document.addEventListener('DOMContentLoaded', () => {
                     }
 
                     authDownloadForm.reset();
-                } else if (serverMsg.toLowerCase().includes('activat')) {
-                    if (feedbackEl) {
-                        const actBox = document.createElement('div');
-                        actBox.style.cssText = 'padding: 14px 16px; border-radius: 14px; background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.35); color: #92400E; text-align: left; font-size: 0.8125rem; line-height: 1.5;';
-
-                        const actTitle = document.createElement('strong');
-                        actTitle.style.cssText = 'display: block; margin-bottom: 4px;';
-                        actTitle.textContent = 'Ativação inicial pendente no serviço de e-mail';
-
-                        const actDesc = document.createElement('span');
-                        actDesc.style.cssText = 'display: block;';
-                        actDesc.textContent = 'O serviço acabou de enviar um link de ativação única para contato@giovanialmeida.com. Assim que o proprietário confirmar uma única vez, os próximos envios serão automáticos. Enquanto isso, solicite por aqui:';
-
-                        actBox.appendChild(actTitle);
-                        actBox.appendChild(actDesc);
-                        actBox.appendChild(createFallbackActions(name, email, company, reason));
-                        feedbackEl.appendChild(actBox);
-                    }
                 } else {
-                    throw new Error(serverMsg || 'Falha ao enviar solicitação.');
+                    throw new Error(String(data.message || 'Falha ao enviar solicitação.'));
                 }
             } catch (err) {
                 if (feedbackEl) {
                     const errBox = document.createElement('div');
-                    errBox.style.cssText = 'padding: 12px 14px; border-radius: 12px; background: rgba(255, 69, 58, 0.1); border: 1px solid rgba(255, 69, 58, 0.3); color: #991B1B; text-align: left; font-size: 0.8125rem; line-height: 1.45;';
-                    errBox.textContent = 'Não foi possível concluir o envio automático agora. Você pode solicitar diretamente pelos canais abaixo:';
+                    errBox.style.cssText = 'padding: 12px 14px; border-radius: 12px; background: rgba(255, 69, 58, 0.12); border: 1px solid rgba(255, 69, 58, 0.35); color: #7F1D1D; text-align: left; font-size: 0.8125rem; line-height: 1.45;';
+                    errBox.textContent = err && err.name === 'AbortError'
+                        ? 'O servidor demorou para responder (tempo limite de 12s). Seus dados foram preservados; solicite diretamente pelos canais abaixo:'
+                        : 'Não foi possível concluir o envio automático agora. Você pode solicitar diretamente pelos canais abaixo:';
                     errBox.appendChild(createFallbackActions(name, email, company, reason));
                     feedbackEl.appendChild(errBox);
                 }
             } finally {
+                clearTimeout(timeoutId);
                 if (submitBtn) {
                     submitBtn.disabled = false;
                     submitBtn.innerHTML = originalBtnHtml;
