@@ -1391,7 +1391,7 @@
                         <div class="cs-meta-grid">
                             <div><span>Cliente</span><strong>Drogaria Estrela Dalva</strong></div>
                             <div><span>Período</span><strong>Julho — Novembro 2026</strong></div>
-                            <div><span>Meu Papel</span><strong>Direção de Arte, Mascote 3D &amp; Web</strong></div>
+                            <div><span>Meu Papel</span><strong>Concepção de KV, Direção de Arte &amp; Mascote 3D</strong></div>
                             <div><span>Entregáveis</span><strong>Mascote 3D, 10 Campanhas e E-commerce</strong></div>
                         </div>
 
@@ -1475,7 +1475,7 @@
                                 <div class="cs-tech-item"><span>Grupo</span><strong>Carrefour Brasil &amp; Atacadão</strong></div>
                                 <div class="cs-tech-item"><span>Regional</span><strong>Jundiaí / Interior (+90 lojas SP)</strong></div>
                                 <div class="cs-tech-item"><span>Liderança</span><strong>Equipe de 10 profissionais</strong></div>
-                                <div class="cs-tech-item"><span>Atuação</span><strong>KVs, Guidelines &amp; Escala Nacional</strong></div>
+                                <div class="cs-tech-item"><span>Atuação</span><strong>Coordenação Criativa (Base em Direção de Arte)</strong></div>
                             </div>
                         </div>
 
@@ -1638,7 +1638,7 @@
                             </div>
                             <div class="cs-tech-specs">
                                 <div class="cs-tech-item"><span>Empresa</span><strong>Natural Alimentos</strong></div>
-                                <div class="cs-tech-item"><span>Cargo</span><strong>Coordenador de Marketing</strong></div>
+                                <div class="cs-tech-item"><span>Cargo</span><strong>Coordenador de Marketing (Base em Direção de Arte)</strong></div>
                                 <div class="cs-tech-item"><span>Escopo</span><strong>B2B, Embalagens &amp; Sistema Interno</strong></div>
                                 <div class="cs-tech-item"><span>Campanhas</span><strong>TV, Digital, Podcasts &amp; Catálogos</strong></div>
                             </div>
@@ -1803,7 +1803,7 @@
                             </div>
                             <div class="cs-tech-specs">
                                 <div class="cs-tech-item"><span>Projeto / Marca</span><strong>Nescau Duo (Nestlé)</strong></div>
-                                <div class="cs-tech-item"><span>Disciplina</span><strong>Key Visual &amp; Manipulação 3D/2D</strong></div>
+                                <div class="cs-tech-item"><span>Disciplina</span><strong>Concepção de KV &amp; Direção de Arte</strong></div>
                                 <div class="cs-tech-item"><span>Conceito</span><strong>Basquete, Energia &amp; Dualidade</strong></div>
                                 <div class="cs-tech-item"><span>Publicação</span><strong>Case Oficial no Behance</strong></div>
                             </div>
@@ -1867,7 +1867,7 @@
                             <div class="cs-tech-specs">
                                 <div class="cs-tech-item"><span>Projeto / Marca</span><strong>Azeite de Oliva Lisboa</strong></div>
                                 <div class="cs-tech-item"><span>Mercado</span><strong>Produto Importado (AR → BR)</strong></div>
-                                <div class="cs-tech-item"><span>Escopo</span><strong>Lançamento, Rótulo &amp; Campanha</strong></div>
+                                <div class="cs-tech-item"><span>Escopo</span><strong>Concepção de KV, Rótulo &amp; Campanha</strong></div>
                                 <div class="cs-tech-item"><span>Publicação</span><strong>Case Oficial no Behance</strong></div>
                             </div>
                         </div>
@@ -1993,7 +1993,7 @@
                             <div class="cs-tech-specs">
                                 <div class="cs-tech-item"><span>Cliente</span><strong>WooB Digital (@woob.digital)</strong></div>
                                 <div class="cs-tech-item"><span>Formato</span><strong>Carrossel Editorial de Retenção</strong></div>
-                                <div class="cs-tech-item"><span>Escopo</span><strong>Copy Visual &amp; Direção de Arte</strong></div>
+                                <div class="cs-tech-item"><span>Escopo</span><strong>Concepção Visual, Copy &amp; Direção de Arte</strong></div>
                                 <div class="cs-tech-item"><span>Publicação</span><strong>Case Oficial no Behance</strong></div>
                             </div>
                         </div>
@@ -2240,11 +2240,11 @@
                         <a href="https://wa.me/5511964894096?text=Ol%C3%A1%20Giovani!%20Vi%20a%20p%C3%A1gina%20de%20Cases%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto%20para%20a%20minha%20empresa." target="_blank" rel="noopener noreferrer" class="cs-btn-dark-primary">
                             <i class="ph-fill ph-whatsapp-logo"></i> Iniciar Conversa no WhatsApp
                         </a>
+                        <button type="button" class="cs-btn-dark-ghost btn-request-doc" data-document="Apresentação Executiva — Direção de Arte" style="cursor: pointer;">
+                            <i class="ph ph-envelope-simple"></i> Receber Apresentação por E-mail
+                        </button>
                         <a href="parceria.html" class="cs-btn-dark-ghost">
                             Conhecer Modelo de Parceria <i class="ph ph-arrow-right"></i>
-                        </a>
-                        <a href="index.html#contato" class="cs-btn-dark-ghost">
-                            Ver Outros Canais
                         </a>
                     </div>
                 </div>
@@ -2316,8 +2316,77 @@
         </div>
     </div>
 
+    <!-- Modal de Envio Automático da Apresentação (Captura de Recrutador / Empresa) -->
+    <div id="auth-download-modal" class="whatsapp-modal-overlay">
+        <div class="whatsapp-modal-content" style="max-width: 500px; padding: 36px 30px; border-radius: 28px;">
+            <button class="close-modal-btn" id="close-auth-modal" aria-label="Fechar Modal">
+                <i class="ph ph-x"></i>
+            </button>
+            <div class="modal-header" style="text-align: center; border-bottom: none; padding-bottom: 0;">
+                <div style="font-size: 2.25rem; color: #0071E3; margin-bottom: 10px;">
+                    <i class="ph ph-envelope-simple-open"></i>
+                </div>
+                <div style="display: inline-block; padding: 4px 12px; border-radius: 999px; background: rgba(0, 113, 227, 0.1); color: #0071E3; font-size: 0.75rem; font-weight: 600; margin-bottom: 10px;">
+                    ACESSO EXCLUSIVO • ENVIO IMEDIATO
+                </div>
+                <h3 class="modal-title" style="font-size: 1.55rem; margin-bottom: 8px;">Receber Apresentação por E-mail</h3>
+                <p style="color: var(--text-secondary); font-size: 0.9rem; margin: 0 auto 20px auto; line-height: 1.5;">
+                    Informe seus dados corporativos abaixo para receber o link completo da apresentação (com opção em PDF) diretamente no seu e-mail.
+                </p>
+            </div>
+
+            <div style="background: rgba(0, 113, 227, 0.05); border: 1px solid rgba(0, 113, 227, 0.15); border-radius: 12px; padding: 10px 16px; margin-bottom: 20px; display: flex; align-items: center; gap: 10px;">
+                <i class="ph ph-presentation-chart" style="font-size: 1.4rem; color: #0071E3;"></i>
+                <div style="text-align: left;">
+                    <span style="font-size: 0.75rem; color: var(--text-tertiary); display: block; text-transform: uppercase;">Material Requisitado</span>
+                    <strong id="requested-doc-name" style="font-size: 0.9375rem; color: var(--text-primary);">Apresentação Executiva — Direção de Arte</strong>
+                </div>
+            </div>
+
+            <form id="authDownloadForm">
+                <div style="margin-bottom: 12px;">
+                    <input type="text" id="authName" placeholder="Seu Nome Completo *" required class="input-suisse">
+                </div>
+                <div style="margin-bottom: 12px;">
+                    <input type="email" id="authEmail" placeholder="Seu E-mail Corporativo *" required class="input-suisse">
+                </div>
+                <div style="margin-bottom: 12px;">
+                    <input type="text" id="authCompany" placeholder="Empresa / Agência *" required class="input-suisse">
+                </div>
+                <div style="margin-bottom: 18px;">
+                    <select id="authReason" required class="input-suisse">
+                        <option value="" disabled selected>Finalidade do Acesso *</option>
+                        <option value="Contratação / Direção de Arte / Recrutamento">Contratação / Direção de Arte / Recrutamento</option>
+                        <option value="Avaliação para Projeto / Campanha">Avaliação para Projeto / Campanha</option>
+                        <option value="Parceria Comercial / Agência">Parceria Comercial / Agência</option>
+                        <option value="Outros">Outros</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-full" style="padding: 14px; display: flex; align-items: center; justify-content: center; gap: 8px;">
+                    <i class="ph ph-paper-plane-tilt" style="font-size: 1.15rem;"></i>
+                    <span>Enviar Apresentação para meu E-mail</span>
+                </button>
+            </form>
+            <div id="authFeedback" style="margin-top: 12px; font-size: 0.85rem;"></div>
+
+            <div style="margin-top: 22px; padding-top: 18px; border-top: 1px solid rgba(0, 0, 0, 0.08); text-align: center;">
+                <p style="font-size: 0.8125rem; color: var(--text-tertiary); margin-bottom: 10px;">
+                    Já possui um código de acesso direto?
+                </p>
+                <div style="display: flex; gap: 8px;">
+                    <input type="text" id="vipPassInput" placeholder="Código de Liberação" class="input-suisse" style="padding: 10px 14px; font-size: 0.875rem; text-transform: uppercase;">
+                    <button type="button" id="btnUnlockVip" class="btn btn-secondary" style="padding: 10px 16px; font-size: 0.8125rem; white-space: nowrap;">
+                        Liberar <i class="ph ph-lock-key-open"></i>
+                    </button>
+                </div>
+                <span id="vipFeedback" style="display: block; font-size: 0.75rem; margin-top: 8px; color: #FF453A;"></span>
+            </div>
+        </div>
+    </div>
+
     <!-- Scripts Globais -->
-    <script src="script.js?v=2028.7"></script>
+    <script src="script.js?v=2028.11"></script>
 
     <!-- Scripts Específicos da Página de Cases (Filtros + Lightbox) -->
     <script>

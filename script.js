@@ -185,11 +185,27 @@ document.addEventListener('DOMContentLoaded', () => {
     const btnUnlockVip = document.getElementById('btnUnlockVip');
     const vipFeedback = document.getElementById('vipFeedback');
 
-    let currentRequestedDoc = "Currículo Executivo";
+    let currentRequestedDoc = "Apresentação Executiva";
+
+    const getRootPrefix = () => (window.location.pathname.includes('/sobre/') ? '../' : '');
+
+    const getAuthFeedbackEl = () => {
+        let el = document.getElementById('authFeedback');
+        if (!el && authDownloadForm) {
+            el = document.createElement('div');
+            el.id = 'authFeedback';
+            el.style.marginTop = '12px';
+            el.style.fontSize = '0.85rem';
+            authDownloadForm.insertAdjacentElement('afterend', el);
+        }
+        return el;
+    };
 
     const openAuthModal = (docName) => {
-        currentRequestedDoc = docName || "Currículo Executivo";
+        currentRequestedDoc = docName || "Apresentação Executiva";
         if (requestedDocNameEl) requestedDocNameEl.textContent = currentRequestedDoc;
+        const authFeedback = document.getElementById('authFeedback');
+        if (authFeedback) authFeedback.replaceChildren();
         if (vipFeedback) {
             vipFeedback.textContent = '';
             vipFeedback.style.color = '#FF453A';
@@ -212,7 +228,7 @@ document.addEventListener('DOMContentLoaded', () => {
     btnRequestDocs.forEach(btn => {
         btn.addEventListener('click', (e) => {
             e.preventDefault();
-            const docName = btn.getAttribute('data-document') || "Currículo Executivo";
+            const docName = btn.getAttribute('data-document') || "Apresentação Executiva";
             openAuthModal(docName);
         });
     });
@@ -224,38 +240,138 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Submissão do formulário de solicitação de aprovação
+    // Submissão com envio automático ao e-mail do recrutador + captura de lead
     if (authDownloadForm) {
-        authDownloadForm.addEventListener('submit', (e) => {
+        authDownloadForm.addEventListener('submit', async (e) => {
             e.preventDefault();
-            const name = document.getElementById('authName')?.value || '';
-            const email = document.getElementById('authEmail')?.value || '';
-            const company = document.getElementById('authCompany')?.value || '';
-            const reason = document.getElementById('authReason')?.value || '';
+            const name = document.getElementById('authName')?.value.trim() || '';
+            const email = document.getElementById('authEmail')?.value.trim() || '';
+            const company = document.getElementById('authCompany')?.value.trim() || '';
+            const reason = document.getElementById('authReason')?.value.trim() || '';
+            const submitBtn = authDownloadForm.querySelector('button[type="submit"]');
+            const feedbackEl = getAuthFeedbackEl();
+            const originalBtnHtml = submitBtn ? submitBtn.innerHTML : '';
+            const basePrefix = getRootPrefix();
 
-            const message = `Olá Giovani! Gostaria de solicitar aprovação para download do material restrito: *${currentRequestedDoc}*.\n\n` +
-                            `• *Nome:* ${name}\n` +
-                            `• *Empresa:* ${company}\n` +
-                            `• *E-mail:* ${email}\n` +
-                            `• *Finalidade:* ${reason}`;
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="ph ph-spinner"></i><span>Enviando para o seu e-mail...</span>';
+            }
+            if (feedbackEl) feedbackEl.replaceChildren();
 
-            const url = `https://wa.me/${PHONE_NUMBER}?text=${encodeURIComponent(message)}`;
-            window.open(url, '_blank', 'noopener,noreferrer');
-            closeAuthModal();
-            authDownloadForm.reset();
+            const autoresponseMsg =
+                `Olá ${name},\n\n` +
+                `Obrigado pelo interesse em conhecer meu trabalho em Direção de Arte e Coordenação Criativa.\n\n` +
+                `Segue o acesso direto à Apresentação Executiva e aos Estudos de Caso:\n` +
+                `• Apresentação Executiva (com opção de Salvar em PDF): https://giovanialmeida.store/apresentacao.html\n` +
+                `• Cases Estratégicos: https://giovanialmeida.store/cases.html\n\n` +
+                `Fico à disposição para conversarmos.\n\n` +
+                `Giovani Almeida\n` +
+                `Diretor de Arte & Coordenador Criativo\n` +
+                `WhatsApp: +55 (11) 96489-4096 | contato@giovanialmeida.com`;
+
+            try {
+                const res = await fetch('https://formsubmit.co/ajax/contato@giovanialmeida.com', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        Nome: name,
+                        email: email,
+                        Empresa: company,
+                        Finalidade: reason,
+                        Material_Solicitado: currentRequestedDoc,
+                        Pagina_Origem: window.location.href,
+                        Data_Hora: new Date().toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' }),
+                        _subject: `Novo acesso solicitado à Apresentação — ${company || name}`,
+                        _template: 'table',
+                        _captcha: 'false',
+                        _replyto: email,
+                        _autoresponse: autoresponseMsg
+                    })
+                });
+
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok || (data.success !== true && data.success !== 'true')) {
+                    throw new Error(data.message || 'Falha ao enviar solicitação.');
+                }
+
+                if (typeof gtag === 'function') {
+                    gtag('event', 'presentation_lead', {
+                        company,
+                        reason,
+                        document_name: currentRequestedDoc
+                    });
+                }
+
+                if (feedbackEl) {
+                    const box = document.createElement('div');
+                    box.style.cssText = 'padding: 14px 16px; border-radius: 14px; background: rgba(48, 209, 88, 0.12); border: 1px solid rgba(48, 209, 88, 0.35); color: #166534; text-align: left; line-height: 1.5;';
+
+                    const title = document.createElement('strong');
+                    title.style.display = 'block';
+                    title.style.marginBottom = '4px';
+                    title.textContent = `Apresentação enviada para ${email}`;
+
+                    const desc = document.createElement('span');
+                    desc.style.display = 'block';
+                    desc.style.fontSize = '0.8125rem';
+                    desc.style.marginBottom = '10px';
+                    desc.textContent = 'Confira sua caixa de entrada ou spam. Você também pode abrir agora:';
+
+                    const openLink = document.createElement('a');
+                    openLink.href = `${basePrefix}apresentacao.html`;
+                    openLink.target = '_blank';
+                    openLink.rel = 'noopener noreferrer';
+                    openLink.className = 'btn btn-primary w-full';
+                    openLink.style.cssText = 'display: inline-flex; width: 100%; justify-content: center; align-items: center; gap: 6px; padding: 10px 16px; border-radius: 999px; text-decoration: none; font-size: 0.85rem;';
+                    openLink.textContent = 'Abrir Apresentação Executiva →';
+
+                    box.appendChild(title);
+                    box.appendChild(desc);
+                    box.appendChild(openLink);
+                    feedbackEl.appendChild(box);
+                }
+
+                authDownloadForm.reset();
+            } catch (err) {
+                if (feedbackEl) {
+                    const errBox = document.createElement('div');
+                    errBox.style.cssText = 'padding: 12px 14px; border-radius: 12px; background: rgba(255, 69, 58, 0.1); border: 1px solid rgba(255, 69, 58, 0.3); color: #991B1B; text-align: left; font-size: 0.8125rem; line-height: 1.45;';
+                    errBox.textContent = 'Não foi possível concluir o envio automático agora. Você pode solicitar diretamente pelo WhatsApp abaixo: ';
+
+                    const waFallback = document.createElement('a');
+                    const fallbackText = `Olá Giovani! Sou ${name} (${company} - ${email}) e solicitei acesso à ${currentRequestedDoc} (${reason}).`;
+                    waFallback.href = `https://wa.me/${PHONE_NUMBER}?text=${encodeURIComponent(fallbackText)}`;
+                    waFallback.target = '_blank';
+                    waFallback.rel = 'noopener noreferrer';
+                    waFallback.style.cssText = 'display: inline-block; margin-top: 6px; font-weight: 700; color: #991B1B; text-decoration: underline;';
+                    waFallback.textContent = 'Receber pelo WhatsApp →';
+
+                    errBox.appendChild(waFallback);
+                    feedbackEl.appendChild(errBox);
+                }
+            } finally {
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = originalBtnHtml;
+                }
+            }
         });
     }
 
     // Desbloqueio com Código VIP
     const triggerFileDownload = (docName) => {
-        const link = document.createElement('a');
-        if (docName.toLowerCase().includes('currículo') || docName.toLowerCase().includes('curriculo')) {
-            link.href = 'curriculo-giovani-almeida.pdf.pdf';
-            link.download = 'curriculo-giovani-almeida.pdf';
-        } else {
-            link.href = 'STRATEGIC PRESENTATION.pdf';
-            link.download = 'STRATEGIC PRESENTATION.pdf';
+        const basePrefix = getRootPrefix();
+        if (docName.toLowerCase().includes('apresenta')) {
+            window.open(`${basePrefix}apresentacao.html`, '_blank', 'noopener,noreferrer');
+            return;
         }
+        const link = document.createElement('a');
+        link.href = `${basePrefix}curriculo-giovani-almeida.pdf.pdf`;
+        link.download = 'curriculo-giovani-almeida.pdf';
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
