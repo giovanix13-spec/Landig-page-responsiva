@@ -41,6 +41,8 @@
         html {
             scroll-behavior: smooth;
             -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+            max-width: 100%;
         }
 
         body {
@@ -49,6 +51,8 @@
             color: var(--ink);
             line-height: 1.45;
             letter-spacing: -0.014em;
+            overflow-x: hidden;
+            max-width: 100%;
         }
 
         /* Barra Superior Discreta de Navegação & Exportação PDF */
@@ -171,6 +175,8 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 6px 12px;
             padding-bottom: 14px;
             border-bottom: 1px solid var(--line-light);
             font-size: 0.72rem;
@@ -203,10 +209,16 @@
             align-items: stretch;
         }
 
+        .slide-body > * {
+            min-width: 0;
+        }
+
         .slide-foot {
             display: flex;
             align-items: center;
             justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 6px 12px;
             padding-top: 12px;
             border-top: 1px solid var(--line-light);
             font-size: 0.72rem;
@@ -447,27 +459,155 @@
             line-height: 1.45;
         }
 
+        /* Grids e Molduras Responsivas (substituem estilos inline fixos) */
+        .credit-strip-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px 20px;
+        }
+
+        .dual-cards-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .estrela-subgrid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            height: 128px;
+        }
+
+        .estrela-stat-box {
+            background: #121214;
+            color: #FFFFFF;
+            padding: 16px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .frame-portrait {
+            width: 100%;
+            max-height: 520px;
+            background: #FFFFFF;
+        }
+
+        .frame-hero-wide { height: 365px; }
+        .frame-kv { height: 490px; background: #0B0B0D; }
+        .frame-kv-light { height: 490px; background: #FFFFFF; }
+        .frame-logo-tall { height: 170px; }
+        .frame-case-mid { height: 300px; background: #FFFFFF; }
+        .frame-brand-card { height: 280px; }
+
+        .slide-card-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 6px 12px;
+            margin-bottom: 18px;
+        }
+
+        .stat-banner-num {
+            font-size: clamp(1.55rem, 5.5vw, 2.3rem);
+            font-weight: 800;
+            letter-spacing: -0.04em;
+            display: block;
+            line-height: 1.05;
+        }
+
+        .slide-col-stack {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 100%;
+        }
+
+        .slide-9-head {
+            margin-bottom: -10px;
+        }
+
         /* Responsividade em Telas Menores */
         @media (max-width: 960px) {
             .toolbar-brand span { display: none; }
-            .deck { padding: 72px 12px 40px; gap: 18px; }
+            .deck { padding: 66px 10px 32px; gap: 16px; }
             .slide {
                 min-height: auto;
-                padding: 28px 22px 24px;
+                padding: 22px 18px 20px;
+                scroll-margin-top: 64px;
             }
             .slide-body {
-                grid-template-columns: 1fr;
-                gap: 20px;
+                grid-template-columns: minmax(0, 1fr);
+                gap: 18px;
+                padding: 18px 0;
             }
             .col-3, .col-4, .col-5, .col-6, .col-7, .col-8, .col-12 {
                 grid-column: span 1;
             }
-            .kpi-grid-4 {
-                grid-template-columns: repeat(2, 1fr);
+            .credit-strip, .credit-strip-3, .dual-cards-grid, .stack-grid {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 12px;
             }
-            .kpi-cell { border-bottom: 1px solid var(--line-light); }
+            .estrela-subgrid {
+                grid-template-columns: minmax(0, 1fr);
+                height: auto;
+            }
+            .estrela-subgrid .frame { height: 150px; }
+            .frame-portrait { aspect-ratio: 4 / 5; max-height: 400px; height: auto; }
+            .frame-hero-wide, .frame-kv, .frame-kv-light, .frame-case-mid {
+                height: auto;
+                aspect-ratio: 16 / 10;
+            }
+            .frame-kv img, .frame-kv-light img, .frame-hero-wide img, .frame-case-mid img {
+                object-fit: contain;
+            }
+            .frame-logo-tall { height: 120px; }
+            .frame-brand-card { height: auto; aspect-ratio: 4 / 3; }
+            .slide-col-stack { height: auto; gap: 18px; }
+            .slide-9-head { margin-bottom: 0; }
+            .h-display { font-size: clamp(1.6rem, 6.5vw, 2.25rem); line-height: 1.08; margin-bottom: 14px; }
+            .h-title { font-size: clamp(1.3rem, 5.2vw, 1.75rem); line-height: 1.14; }
+            .h-sub { font-size: 0.92rem; line-height: 1.55; }
+            .kpi-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .kpi-cell { padding: 16px 12px; border-bottom: 1px solid var(--line-light); }
+            .kpi-cell:nth-child(2n) { border-right: none; }
+            .kpi-cell:nth-last-child(-n+2) { border-bottom: none; }
+            .kpi-cell b { font-size: clamp(1.3rem, 5.4vw, 1.8rem); margin-bottom: 6px; }
+            .kpi-cell span { font-size: 0.78rem; }
             .logo-matrix { grid-template-columns: repeat(2, 1fr); }
-            .stack-grid, .credit-strip { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .toolbar { padding: 0 12px; gap: 8px; height: 52px; }
+            .toolbar-brand {
+                font-size: 0.72rem;
+                letter-spacing: 0.05em;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+            .toolbar-controls { gap: 6px; flex-shrink: 0; }
+            .tb-btn { height: 32px; padding: 0 9px; font-size: 0.72rem; }
+            .tb-counter { padding: 0 4px; font-size: 0.72rem; }
+        }
+
+        @media (max-width: 600px) {
+            .tb-hide-xs { display: none; }
+        }
+
+        @media (max-width: 480px) {
+            .toolbar { padding: 0 10px; gap: 6px; }
+            .toolbar-brand { font-size: 0.68rem; }
+            .toolbar-controls { gap: 4px; }
+            .tb-btn { padding: 0 8px; font-size: 0.7rem; }
+        }
+
+        @media (max-width: 380px) {
+            .kpi-grid-4 { grid-template-columns: 1fr; }
+            .kpi-cell { border-right: none; border-bottom: 1px solid var(--line-light); }
+            .kpi-cell:last-child { border-bottom: none; }
         }
 
         /* Exportação Perfeita em PDF Paisagem (1280 x 720) */
@@ -523,9 +663,9 @@
                 <i class="ph ph-arrow-right"></i>
             </button>
             <button type="button" class="tb-btn tb-btn-primary" onclick="window.print()">
-                <i class="ph ph-file-pdf"></i> Salvar em PDF
+                <i class="ph ph-file-pdf"></i> <span class="tb-hide-xs">Salvar em </span>PDF
             </button>
-            <a href="cases.html" class="tb-btn">Cases Online</a>
+            <a href="cases.html" class="tb-btn">Cases<span class="tb-hide-xs"> Online</span></a>
         </div>
     </header>
 
@@ -562,7 +702,7 @@
                 </div>
 
                 <div class="col-5" style="display: flex; align-items: stretch;">
-                    <div class="frame" style="width: 100%; max-height: 520px; background: #FFFFFF;">
+                    <div class="frame frame-portrait">
                         <img src="giovani-editorial.jpg" alt="Giovani Almeida — Diretor de Arte e Coordenador Criativo" style="object-position: center 45%;">
                     </div>
                 </div>
@@ -616,7 +756,7 @@
                 </div>
 
                 <div class="col-12">
-                    <div class="credit-strip" style="grid-template-columns: repeat(3, 1fr); margin-top: 0;">
+                    <div class="credit-strip-3">
                         <div class="rule-box">
                             <span class="rule-label">Experiência &amp; Clientes</span>
                             <span class="rule-val">9 anos de carreira · 60+ clientes atendidos em múltiplos segmentos</span>
@@ -659,7 +799,7 @@
                     </p>
                 </div>
 
-                <div class="col-7" style="display: grid; grid-template-columns: 1fr 1fr; gap: 18px;">
+                <div class="col-7 dual-cards-grid">
                     <div style="border: 1px solid var(--line-dark); background: var(--dark-surface); padding: 24px;">
                         <span class="rule-label">Atacadão &amp; Carrefour Brasil</span>
                         <h3 style="font-size: 1.12rem; font-weight: 700; margin-bottom: 12px;">Governança de Rede &amp; Direção de KVs</h3>
@@ -699,14 +839,14 @@
 
             <div class="slide-body" style="align-items: center;">
                 <div class="col-7" style="display: flex; flex-direction: column; gap: 14px;">
-                    <div class="frame" style="height: 365px;">
+                    <div class="frame frame-hero-wide">
                         <img src="assets/projects/estrela-dalva-hero.png" alt="Drogaria Estrela Dalva — E-commerce, Mascote 3D e Campanhas">
                     </div>
-                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; height: 128px;">
+                    <div class="estrela-subgrid">
                         <div class="frame is-contain">
                             <img src="assets/projects/estrela-dalva/mascote/concept-6.png" alt="Concept Art do Mascote 3D da Drogaria Estrela Dalva">
                         </div>
-                        <div style="background: #121214; color: #FFFFFF; padding: 16px 20px; display: flex; flex-direction: column; justify-content: center;">
+                        <div class="estrela-stat-box">
                             <span style="font-size: 1.65rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.05;">~150 pedidos/dia</span>
                             <span style="font-size: 0.78rem; color: rgba(255,255,255,0.72); margin-top: 6px;">Média diária somente no iFood · pioneirismo regional no segmento farma</span>
                         </div>
@@ -756,12 +896,12 @@
 
             <div class="slide-body" style="align-items: center;">
                 <div class="col-8">
-                    <div class="frame" style="height: 490px; background: #0B0B0D;">
+                    <div class="frame frame-kv">
                         <img src="assets/projects/nescau-duo.png" alt="Campanha Nescau Duo — Concepção de Key Visual e Composição Digital">
                     </div>
                 </div>
 
-                <div class="col-4" style="display: flex; flex-direction: column; justify-content: space-between; height: 100%;">
+                <div class="col-4 slide-col-stack">
                     <div>
                         <span class="kicker">04 · Nestlé Nescau Duo</span>
                         <h2 class="h-title">Concepção de KV &amp; Composição Digital</h2>
@@ -803,7 +943,7 @@
             </div>
 
             <div class="slide-body" style="align-items: center;">
-                <div class="col-4" style="display: flex; flex-direction: column; justify-content: space-between; height: 100%;">
+                <div class="col-4 slide-col-stack">
                     <div>
                         <span class="kicker">05 · Azeite de Oliva Lisboa</span>
                         <h2 class="h-title">Lançamento, Rótulo &amp; Direção Visual</h2>
@@ -829,7 +969,7 @@
                 </div>
 
                 <div class="col-8">
-                    <div class="frame" style="height: 490px;">
+                    <div class="frame frame-kv-light">
                         <img src="assets/projects/azeite-lisboa-hero.png" alt="Azeite de Oliva Lisboa — Direção de cena e lançamento">
                     </div>
                 </div>
@@ -854,7 +994,7 @@
                 <!-- Coluna Esquerda: Carrefour / Atacadão -->
                 <div class="col-6" style="display: flex; flex-direction: column; justify-content: space-between; border: 1px solid var(--line-light); background: #FFFFFF; padding: 26px;">
                     <div>
-                        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px;">
+                        <div class="slide-card-head">
                             <span class="kicker" style="margin-bottom: 0;">06 · Varejo Multinacional</span>
                             <span style="font-size: 0.72rem; font-weight: 600; color: var(--ink-muted);">Atacadão / Carrefour Brasil</span>
                         </div>
@@ -879,7 +1019,7 @@
                 <!-- Coluna Direita: Natural Alimentos -->
                 <div class="col-6" style="display: flex; flex-direction: column; justify-content: space-between; border: 1px solid var(--line-light); background: #FFFFFF; padding: 26px;">
                     <div>
-                        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px;">
+                        <div class="slide-card-head">
                             <span class="kicker" style="margin-bottom: 0;">07 · Indústria &amp; B2B</span>
                             <span style="font-size: 0.72rem; font-weight: 600; color: var(--ink-muted);">Natural Alimentos</span>
                         </div>
@@ -918,7 +1058,7 @@
             </div>
 
             <div class="slide-body" style="align-items: center;">
-                <div class="col-5" style="display: flex; flex-direction: column; justify-content: space-between; height: 100%;">
+                <div class="col-5 slide-col-stack">
                     <div>
                         <span class="kicker">08 · Drogaria Polvilho</span>
                         <h2 class="h-title">Design, Varejo e Transformação Digital</h2>
@@ -929,7 +1069,7 @@
 
                     <div style="display: flex; flex-direction: column; gap: 14px;">
                         <div style="background: #121214; color: #FFFFFF; padding: 20px 22px;">
-                            <span style="font-size: 2.3rem; font-weight: 800; letter-spacing: -0.04em; display: block; line-height: 1;">+130% Faturamento</span>
+                            <span class="stat-banner-num">+130% Faturamento</span>
                             <span style="font-size: 0.8rem; color: rgba(255,255,255,0.72); display: block; margin-top: 6px;">Contribuição em atuação conjunta com a operação da loja</span>
                         </div>
                         <div class="rule-box">
@@ -940,10 +1080,10 @@
                 </div>
 
                 <div class="col-7" style="display: flex; flex-direction: column; gap: 16px;">
-                    <div class="frame is-contain" style="height: 170px;">
+                    <div class="frame is-contain frame-logo-tall">
                         <img src="logos-clientes/cliente-2.png" alt="Drogaria Polvilho" style="max-height: 115px;">
                     </div>
-                    <div class="frame" style="height: 300px;">
+                    <div class="frame frame-case-mid">
                         <img src="assets/projects/real-salgadinho.png" alt="Campanhas e peças promocionais desenvolvidas para a Drogaria Polvilho">
                     </div>
                 </div>
@@ -965,14 +1105,14 @@
             </div>
 
             <div class="slide-body">
-                <div class="col-12" style="margin-bottom: -10px;">
+                <div class="col-12 slide-9-head">
                     <span class="kicker">09 · Sistemas de Marca &amp; Conteúdo</span>
                     <h2 class="h-title" style="margin-bottom: 4px;">Rebranding, Símbolos Proprietários e Direção Editorial</h2>
                 </div>
 
                 <!-- 4 Cards Visuais Reais -->
                 <div class="col-3" style="display: flex; flex-direction: column; gap: 10px;">
-                    <div class="frame" style="height: 280px;">
+                    <div class="frame frame-brand-card">
                         <img src="assets/projects/luna-rebranding.png" alt="Luna Cosméticos — Rebranding">
                     </div>
                     <div class="rule-box">
@@ -982,7 +1122,7 @@
                 </div>
 
                 <div class="col-3" style="display: flex; flex-direction: column; gap: 10px;">
-                    <div class="frame is-contain" style="height: 280px; background: #0B1220; padding: 10px;">
+                    <div class="frame is-contain frame-brand-card" style="background: #0B1220; padding: 10px;">
                         <img src="assets/projects/woob-gta.png" alt="GTA VI x WooB Digital">
                     </div>
                     <div class="rule-box">
@@ -992,7 +1132,7 @@
                 </div>
 
                 <div class="col-3" style="display: flex; flex-direction: column; gap: 10px;">
-                    <div class="frame" style="height: 280px;">
+                    <div class="frame frame-brand-card">
                         <img src="assets/projects/gato-imoveis.png" alt="Gato Imóveis — Identidade Visual">
                     </div>
                     <div class="rule-box">
@@ -1002,7 +1142,7 @@
                 </div>
 
                 <div class="col-3" style="display: flex; flex-direction: column; gap: 10px;">
-                    <div class="frame" style="height: 280px;">
+                    <div class="frame frame-brand-card">
                         <img src="assets/projects/silver-sea.png" alt="Silver Sea — Prata 925">
                     </div>
                     <div class="rule-box">
@@ -1134,7 +1274,7 @@
                         if (idx >= 0) updateCounter(idx);
                     }
                 });
-            }, { threshold: 0.45 });
+            }, { rootMargin: '-35% 0px -35% 0px', threshold: 0 });
 
             slides.forEach((s) => observer.observe(s));
         });
