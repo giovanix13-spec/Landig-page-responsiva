@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /apresentacao.html
 
 Sitemap: https://giovanialmeida.store/sitemap.xml

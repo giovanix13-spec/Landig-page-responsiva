@@ -185,6 +185,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const vipFeedback = document.getElementById('vipFeedback');
 
     let currentRequestedDoc = "Apresentação Executiva";
+    let authModalOpenedAt = 0;
+    const SUBMIT_COOLDOWN_MS = 60000;
+    const LAST_REQ_STORAGE_KEY = 'ga_last_req_ts';
     const APPS_SCRIPT_ENDPOINT = "https://script.google.com/macros/s/AKfycbzI3DWTIIMFLAUYZ2G6cCfMM4Kc5V26Ogz_qxIVyCL4I8BfB0tcTqOhiUY80bq43xQ/exec";
 
     const getRootPrefix = () => (window.location.pathname.includes('/sobre/') ? '../' : '');
@@ -227,6 +230,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const openAuthModal = (docName) => {
         currentRequestedDoc = docName || "Apresentação Executiva";
+        authModalOpenedAt = Date.now();
         if (requestedDocNameEl) requestedDocNameEl.textContent = currentRequestedDoc;
         const authFeedback = document.getElementById('authFeedback');
         if (authFeedback) authFeedback.replaceChildren();
@@ -269,32 +273,77 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Submissão com envio automático ao e-mail do recrutador + captura de lead
     if (authDownloadForm) {
+        const showFormWarning = (feedbackEl, text) => {
+            if (!feedbackEl) return;
+            const warnBox = document.createElement('div');
+            warnBox.style.cssText = 'padding: 12px 14px; border-radius: 12px; background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.4); color: #78350F; text-align: left; font-size: 0.8125rem; line-height: 1.45;';
+            warnBox.textContent = text;
+            feedbackEl.replaceChildren(warnBox);
+        };
+
         authDownloadForm.addEventListener('submit', async (e) => {
             e.preventDefault();
             const nameInput = document.getElementById('authName');
             const emailInput = document.getElementById('authEmail');
             const companyInput = document.getElementById('authCompany');
             const reasonInput = document.getElementById('authReason');
+            const honeypotInput = document.getElementById('authWebsite');
 
             const name = nameInput?.value.trim() || '';
             const email = emailInput?.value.trim() || '';
             const company = companyInput?.value.trim() || '';
             const reason = reasonInput?.value.trim() || '';
+            const websiteVal = honeypotInput?.value.trim() || '';
+            const elapsedMs = authModalOpenedAt ? (Date.now() - authModalOpenedAt) : 0;
             const submitBtn = authDownloadForm.querySelector('button[type="submit"]');
             const feedbackEl = getAuthFeedbackEl();
             const originalBtnHtml = submitBtn ? submitBtn.innerHTML : '';
             const basePrefix = getRootPrefix();
 
-            if (!name || !email || !company || !reason) {
+            if (websiteVal) {
                 if (feedbackEl) {
-                    const warnBox = document.createElement('div');
-                    warnBox.style.cssText = 'padding: 12px 14px; border-radius: 12px; background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.35); color: #92400E; text-align: left; font-size: 0.8125rem; line-height: 1.45;';
-                    warnBox.textContent = 'Preencha todos os campos obrigatórios antes de solicitar o envio.';
-                    feedbackEl.replaceChildren(warnBox);
+                    const fakeOk = document.createElement('div');
+                    fakeOk.style.cssText = 'padding: 12px 14px; border-radius: 12px; background: rgba(48, 209, 88, 0.12); border: 1px solid rgba(48, 209, 88, 0.35); color: #14532D; text-align: left; font-size: 0.8125rem;';
+                    fakeOk.textContent = 'Solicitação registrada.';
+                    feedbackEl.replaceChildren(fakeOk);
                 }
+                authDownloadForm.reset();
+                return;
+            }
+
+            if (elapsedMs < 2000) {
+                showFormWarning(feedbackEl, 'Confira seus dados e tente enviar novamente.');
+                return;
+            }
+
+            if (!name || !email || !company || !reason) {
+                showFormWarning(feedbackEl, 'Preencha todos os campos obrigatórios antes de solicitar o envio.');
                 const firstMissing = [nameInput, emailInput, companyInput, reasonInput].find(el => el && !el.value.trim());
                 firstMissing?.focus();
                 return;
+            }
+
+            if (!/^\S+@\S+\.\S{2,}$/.test(email)) {
+                showFormWarning(feedbackEl, 'Informe um endereço de e-mail válido.');
+                emailInput?.focus();
+                return;
+            }
+
+            if (name.length > 100 || email.length > 140 || company.length > 100 || reason.length > 140) {
+                showFormWarning(feedbackEl, 'Um ou mais campos excederam o tamanho máximo permitido.');
+                return;
+            }
+
+            try {
+                const lastTs = Number(localStorage.getItem(LAST_REQ_STORAGE_KEY) || 0);
+                const diff = Date.now() - lastTs;
+                if (lastTs && diff >= 0 && diff < SUBMIT_COOLDOWN_MS) {
+                    const waitSecs = Math.ceil((SUBMIT_COOLDOWN_MS - diff) / 1000);
+                    showFormWarning(feedbackEl, `Aguarde ${waitSecs} segundos antes de enviar outra solicitação.`);
+                    return;
+                }
+            } catch (_) {
+                // Ignora bloqueio de localStorage em modos restritos
             }
 
             if (window.location.protocol === 'file:') {
@@ -365,6 +414,8 @@ document.addEventListener('DOMContentLoaded', () => {
                         email,
                         company,
                         reason,
+                        website: websiteVal,
+                        elapsedMs,
                         document: currentRequestedDoc,
                         origin: window.location.href,
                         timestamp: new Date().toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' })
@@ -373,6 +424,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 const data = await res.json().catch(() => ({}));
                 if (res.ok && data.ok === true) {
+                    try {
+                        localStorage.setItem(LAST_REQ_STORAGE_KEY, String(Date.now()));
+                    } catch (_) {
+                        // Ignora bloqueio de localStorage
+                    }
+
                     if (typeof gtag === 'function') {
                         gtag('event', 'presentation_lead', {
                             company,
@@ -434,35 +491,76 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Desbloqueio com Código VIP
-    const triggerFileDownload = (docName) => {
+    // Desbloqueio com Código VIP (validação via hash SHA-256 + proteção anti-força-bruta)
+    const VIP_HASHES = new Set([
+        'a65c5eac7dd2417e417d70fe5293f4954c5cb139fd6a6a20d3889232c4108965',
+        'db012b7eab917fb1053fdc4c11193df1995799ebba1cd80fc1aa01ef6ff6e9f6',
+        '1c138bcd226a529fd9572d1629bf5f505eb92249e69e850ffc4cf2a0304d899f'
+    ]);
+    let vipAttempts = 0;
+    let vipLockedUntil = 0;
+
+    const sha256Hex = async (text) => {
+        const encoded = new TextEncoder().encode(text);
+        const digest = await window.crypto.subtle.digest('SHA-256', encoded);
+        return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('');
+    };
+
+    const triggerFileDownload = () => {
         const basePrefix = getRootPrefix();
-        if (docName.toLowerCase().includes('apresenta')) {
-            window.open(`${basePrefix}apresentacao.html`, '_blank', 'noopener,noreferrer');
-            return;
-        }
-        const link = document.createElement('a');
-        link.href = `${basePrefix}curriculo-giovani-almeida.pdf.pdf`;
-        link.download = 'curriculo-giovani-almeida.pdf';
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
+        window.open(`${basePrefix}apresentacao.html`, '_blank', 'noopener,noreferrer');
     };
 
     if (btnUnlockVip && vipPassInput) {
-        btnUnlockVip.addEventListener('click', () => {
-            const enteredCode = vipPassInput.value.trim().toUpperCase();
-            if (enteredCode === 'GIOVANI2027' || enteredCode === 'VIP2027' || enteredCode === 'ALMEIDA2027') {
+        btnUnlockVip.addEventListener('click', async () => {
+            const now = Date.now();
+            if (now < vipLockedUntil) {
+                const waitSecs = Math.ceil((vipLockedUntil - now) / 1000);
                 if (vipFeedback) {
-                    vipFeedback.textContent = '✓ Código VIP aprovado! Iniciando download...';
-                    vipFeedback.style.color = '#30D158';
+                    vipFeedback.textContent = `Muitas tentativas. Aguarde ${waitSecs}s para tentar novamente.`;
+                    vipFeedback.style.color = '#FF453A';
+                }
+                return;
+            }
+
+            const enteredCode = vipPassInput.value.trim().toUpperCase();
+            if (!enteredCode) {
+                if (vipFeedback) {
+                    vipFeedback.textContent = 'Digite um código de liberação.';
+                    vipFeedback.style.color = '#FF453A';
+                }
+                return;
+            }
+
+            if (!window.crypto || !window.crypto.subtle) {
+                if (vipFeedback) {
+                    vipFeedback.textContent = 'Validação segura disponível apenas em HTTPS. Solicite pelo formulário acima.';
+                    vipFeedback.style.color = '#FF453A';
+                }
+                return;
+            }
+
+            const enteredHash = await sha256Hex(enteredCode);
+            if (VIP_HASHES.has(enteredHash)) {
+                vipAttempts = 0;
+                if (vipFeedback) {
+                    vipFeedback.textContent = '✓ Código VIP aprovado! Abrindo apresentação...';
+                    vipFeedback.style.color = '#14532D';
                 }
                 setTimeout(() => {
-                    triggerFileDownload(currentRequestedDoc);
+                    triggerFileDownload();
                     closeAuthModal();
-                }, 1000);
+                }, 800);
             } else {
-                if (vipFeedback) {
+                vipAttempts += 1;
+                if (vipAttempts >= 5) {
+                    vipLockedUntil = Date.now() + 60000;
+                    vipAttempts = 0;
+                    if (vipFeedback) {
+                        vipFeedback.textContent = 'Bloqueado por 60s após 5 tentativas incorretas.';
+                        vipFeedback.style.color = '#FF453A';
+                    }
+                } else if (vipFeedback) {
                     vipFeedback.textContent = 'Código incorreto. Solicite autorização pelo botão acima.';
                     vipFeedback.style.color = '#FF453A';
                 }

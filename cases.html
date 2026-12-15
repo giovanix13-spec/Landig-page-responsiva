@@ -21,6 +21,8 @@
     
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src 'self' https://fonts.gstatic.com https://unpkg.com data:; img-src 'self' data: https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com; media-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
     <title>Cases Estratégicos & Portfólio de Branding | Giovani Almeida</title>
     <meta name="description" content="Explore os cases reais de direção de arte, identidade visual, campanhas sazonais, e-commerce e key visuals desenvolvidos por Giovani Almeida com rigor suíço.">
     <meta name="keywords" content="Cases de Design Cajamar, Diretor de Arte Cajamar, Branding Cajamar, Identidade Visual Alphaville, Criação de Marcas São Paulo, Design de Embalagens, Rebranding Corporativo, Portfólio de Design">
@@ -127,7 +129,7 @@
     <link rel="stylesheet" href="style.css?v=2028.19">
     
     <!-- Phosphor Icons -->
-    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="https://unpkg.com/@phosphor-icons/web@2.1.1/src/index.js"></script>
 
     <!-- Estilos Escopados da Página de Cases (.cs-*) -->
     <style>
@@ -2344,14 +2346,18 @@
             </div>
 
             <form id="authDownloadForm">
-                <div style="margin-bottom: 12px;">
-                    <input type="text" id="authName" placeholder="Seu Nome Completo *" required class="input-suisse">
+                <div style="position: absolute; left: -9999px; opacity: 0; height: 0; overflow: hidden;" aria-hidden="true">
+                    <label for="authWebsite">Website</label>
+                    <input type="text" id="authWebsite" name="website" tabindex="-1" autocomplete="off">
                 </div>
                 <div style="margin-bottom: 12px;">
-                    <input type="email" id="authEmail" placeholder="Seu E-mail Corporativo *" required class="input-suisse">
+                    <input type="text" id="authName" placeholder="Seu Nome Completo *" maxlength="100" required class="input-suisse">
                 </div>
                 <div style="margin-bottom: 12px;">
-                    <input type="text" id="authCompany" placeholder="Empresa / Agência *" required class="input-suisse">
+                    <input type="email" id="authEmail" placeholder="Seu E-mail Corporativo *" maxlength="140" required class="input-suisse">
+                </div>
+                <div style="margin-bottom: 12px;">
+                    <input type="text" id="authCompany" placeholder="Empresa / Agência *" maxlength="100" required class="input-suisse">
                 </div>
                 <div style="margin-bottom: 18px;">
                     <select id="authReason" required class="input-suisse">
@@ -2375,7 +2381,7 @@
                     Já possui um código de acesso direto?
                 </p>
                 <div style="display: flex; gap: 8px;">
-                    <input type="text" id="vipPassInput" placeholder="Código de Liberação" class="input-suisse" style="padding: 10px 14px; font-size: 0.875rem; text-transform: uppercase;">
+                    <input type="text" id="vipPassInput" placeholder="Código de Liberação" maxlength="32" class="input-suisse" style="padding: 10px 14px; font-size: 0.875rem; text-transform: uppercase;">
                     <button type="button" id="btnUnlockVip" class="btn btn-secondary" style="padding: 10px 16px; font-size: 0.8125rem; white-space: nowrap;">
                         Liberar <i class="ph ph-lock-key-open"></i>
                     </button>
@@ -2386,7 +2392,7 @@
     </div>
 
     <!-- Scripts Globais -->
-    <script src="script.js?v=2028.14"></script>
+    <script src="script.js?v=2028.15"></script>
 
     <!-- Scripts Específicos da Página de Cases (Filtros + Lightbox) -->
     <script>

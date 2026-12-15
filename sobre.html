@@ -22,6 +22,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src 'self' https://fonts.gstatic.com https://unpkg.com data:; img-src 'self' data: https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com; media-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
     
     <!-- SEO Primary Tags -->
     <title>Sobre Mim — Giovani Almeida | Diretor de Arte &amp; Coordenador Criativo</title>
@@ -52,7 +54,7 @@
     <link rel="stylesheet" href="style.css?v=2028.19">
     
     <!-- Phosphor Icons -->
-    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="https://unpkg.com/@phosphor-icons/web@2.1.1/src/index.js"></script>
 </head>
 <body>
     <!-- Google Tag Manager (noscript) -->
@@ -436,10 +438,14 @@
 
             <!-- Opção 1: Envio Automático por E-mail + Captura -->
             <form id="authDownloadForm" style="display: flex; flex-direction: column; gap: 10px;">
-                <input type="text" id="authName" placeholder="Seu Nome Completo" required style="width: 100%; padding: 11px 14px; border-radius: 10px; border: 1.5px solid #C7C7CC; background: #F2F2F7; color: #111113; font-size: 0.875rem; font-family: inherit; box-sizing: border-box;">
-                <input type="email" id="authEmail" placeholder="Seu E-mail Corporativo" required style="width: 100%; padding: 11px 14px; border-radius: 10px; border: 1.5px solid #C7C7CC; background: #F2F2F7; color: #111113; font-size: 0.875rem; font-family: inherit; box-sizing: border-box;">
-                <input type="text" id="authCompany" placeholder="Empresa / Agência" required style="width: 100%; padding: 11px 14px; border-radius: 10px; border: 1.5px solid #C7C7CC; background: #F2F2F7; color: #111113; font-size: 0.875rem; font-family: inherit; box-sizing: border-box;">
-                <input type="text" id="authReason" placeholder="Finalidade (ex: Direção de Arte, Contratação, Parceria)" required style="width: 100%; padding: 11px 14px; border-radius: 10px; border: 1.5px solid #C7C7CC; background: #F2F2F7; color: #111113; font-size: 0.875rem; font-family: inherit; box-sizing: border-box;">
+                <div style="position: absolute; left: -9999px; opacity: 0; height: 0; overflow: hidden;" aria-hidden="true">
+                    <label for="authWebsite">Website</label>
+                    <input type="text" id="authWebsite" name="website" tabindex="-1" autocomplete="off">
+                </div>
+                <input type="text" id="authName" placeholder="Seu Nome Completo" maxlength="100" required style="width: 100%; padding: 11px 14px; border-radius: 10px; border: 1.5px solid #C7C7CC; background: #F2F2F7; color: #111113; font-size: 0.875rem; font-family: inherit; box-sizing: border-box;">
+                <input type="email" id="authEmail" placeholder="Seu E-mail Corporativo" maxlength="140" required style="width: 100%; padding: 11px 14px; border-radius: 10px; border: 1.5px solid #C7C7CC; background: #F2F2F7; color: #111113; font-size: 0.875rem; font-family: inherit; box-sizing: border-box;">
+                <input type="text" id="authCompany" placeholder="Empresa / Agência" maxlength="100" required style="width: 100%; padding: 11px 14px; border-radius: 10px; border: 1.5px solid #C7C7CC; background: #F2F2F7; color: #111113; font-size: 0.875rem; font-family: inherit; box-sizing: border-box;">
+                <input type="text" id="authReason" placeholder="Finalidade (ex: Direção de Arte, Contratação, Parceria)" maxlength="140" required style="width: 100%; padding: 11px 14px; border-radius: 10px; border: 1.5px solid #C7C7CC; background: #F2F2F7; color: #111113; font-size: 0.875rem; font-family: inherit; box-sizing: border-box;">
 
                 <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; padding: 12px 18px; margin-top: 6px; font-size: 0.875rem;">
                     <i class="ph ph-paper-plane-tilt" style="font-size: 1.15rem;"></i> Enviar Apresentação para meu E-mail
@@ -451,7 +457,7 @@
             <div style="margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(0,0,0,0.1); text-align: center;">
                 <span style="font-size: 0.75rem; color: #3A3A3C; font-weight: 500; display: block; margin-bottom: 8px;">Já possui uma credencial VIP?</span>
                 <div style="display: flex; gap: 8px;">
-                    <input type="text" id="vipPassInput" placeholder="CÓDIGO VIP" style="flex: 1; padding: 10px 12px; border-radius: 10px; border: 1.5px solid #C7C7CC; background: #F2F2F7; color: #111113; font-size: 0.8125rem; font-family: inherit; text-transform: uppercase;">
+                    <input type="text" id="vipPassInput" placeholder="CÓDIGO VIP" maxlength="32" style="flex: 1; padding: 10px 12px; border-radius: 10px; border: 1.5px solid #C7C7CC; background: #F2F2F7; color: #111113; font-size: 0.8125rem; font-family: inherit; text-transform: uppercase;">
                     <button type="button" id="btnUnlockVip" class="btn btn-secondary" style="padding: 10px 16px; font-size: 0.8125rem;">Desbloquear</button>
                 </div>
                 <div id="vipFeedback" style="font-size: 0.75rem; margin-top: 6px; min-height: 16px;"></div>
@@ -460,7 +466,7 @@
     </div>
 
     <!-- Scripts -->
-    <script src="script.js?v=2028.14"></script>
+    <script src="script.js?v=2028.15"></script>
 </body>
 </html>
 
