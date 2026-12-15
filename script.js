@@ -185,7 +185,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const vipFeedback = document.getElementById('vipFeedback');
 
     let currentRequestedDoc = "Apresentação Executiva";
-    const APPS_SCRIPT_ENDPOINT = ""; // Cole aqui a URL /exec do Web App do Google Apps Script
+    const APPS_SCRIPT_ENDPOINT = "https://script.google.com/macros/s/AKfycbzI3DWTIIMFLAUYZ2G6cCfMM4Kc5V26Ogz_qxIVyCL4I8BfB0tcTqOhiUY80bq43xQ/exec";
 
     const getRootPrefix = () => (window.location.pathname.includes('/sobre/') ? '../' : '');
 
