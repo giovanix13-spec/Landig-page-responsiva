@@ -1575,13 +1575,17 @@ h1, h2, h3, h4, h5, h6 {
     pointer-events: auto;
 }
 
-.whatsapp-modal-sheet {
+.whatsapp-modal-sheet,
+.whatsapp-modal-content {
     background-color: #FFFFFF;
     border: 1px solid rgba(0, 0, 0, 0.08);
     border-radius: 28px;
     padding: 36px 32px 28px 32px;
     width: 100%;
     max-width: 480px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-sizing: border-box;
     position: relative;
     transform: translateY(20px) scale(0.97);
     transition: all var(--transition-apple);
@@ -1589,7 +1593,8 @@ h1, h2, h3, h4, h5, h6 {
     color: #1D1D1F;
 }
 
-.whatsapp-modal-overlay.active .whatsapp-modal-sheet {
+.whatsapp-modal-overlay.active .whatsapp-modal-sheet,
+.whatsapp-modal-overlay.active .whatsapp-modal-content {
     transform: translateY(0) scale(1);
 }
 
@@ -1818,6 +1823,36 @@ h1, h2, h3, h4, h5, h6 {
 .input-suisse option {
     background-color: #16161A;
     color: #FFFFFF;
+}
+
+.whatsapp-modal-sheet .input-suisse,
+.whatsapp-modal-content .input-suisse {
+    background-color: #F5F5F7;
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    color: #1D1D1F;
+    box-sizing: border-box;
+}
+
+.whatsapp-modal-sheet .input-suisse::placeholder,
+.whatsapp-modal-content .input-suisse::placeholder {
+    color: #6E6E73;
+}
+
+.whatsapp-modal-sheet .input-suisse:focus,
+.whatsapp-modal-content .input-suisse:focus {
+    border-color: var(--accent-blue);
+    background-color: #FFFFFF;
+}
+
+.whatsapp-modal-sheet .input-suisse option,
+.whatsapp-modal-content .input-suisse option {
+    background-color: #FFFFFF;
+    color: #1D1D1F;
+}
+
+.whatsapp-modal-sheet .modal-title,
+.whatsapp-modal-content .modal-title {
+    color: #1D1D1F;
 }
 
 /* =========================================================================

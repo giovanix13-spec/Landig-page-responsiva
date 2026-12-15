@@ -178,7 +178,6 @@ document.addEventListener('DOMContentLoaded', () => {
     // -------------------------------------------------------------
     const authDownloadModal = document.getElementById('auth-download-modal');
     const closeAuthModalBtn = document.getElementById('close-auth-modal');
-    const btnRequestDocs = document.querySelectorAll('.btn-request-doc');
     const requestedDocNameEl = document.getElementById('requested-doc-name');
     const authDownloadForm = document.getElementById('authDownloadForm');
     const vipPassInput = document.getElementById('vipPassInput');
@@ -201,6 +200,30 @@ document.addEventListener('DOMContentLoaded', () => {
         return el;
     };
 
+    const createFallbackActions = (name, email, company, reason) => {
+        const actions = document.createElement('div');
+        actions.style.cssText = 'display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px;';
+
+        const fallbackText = `Olá Giovani! Sou ${name} (${company} - ${email}) e solicitei acesso à ${currentRequestedDoc} (${reason}).`;
+        const waFallback = document.createElement('a');
+        waFallback.href = `https://wa.me/${PHONE_NUMBER}?text=${encodeURIComponent(fallbackText)}`;
+        waFallback.target = '_blank';
+        waFallback.rel = 'noopener noreferrer';
+        waFallback.style.cssText = 'display: inline-block; font-weight: 700; color: inherit; text-decoration: underline;';
+        waFallback.textContent = 'Receber pelo WhatsApp →';
+
+        const mailSubject = `Solicitação de Apresentação — ${company || name}`;
+        const mailBody = `Olá Giovani,\n\nGostaria de receber a ${currentRequestedDoc}.\n\nNome: ${name}\nE-mail: ${email}\nEmpresa: ${company}\nFinalidade: ${reason}`;
+        const mailFallback = document.createElement('a');
+        mailFallback.href = `mailto:contato@giovanialmeida.com?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(mailBody)}`;
+        mailFallback.style.cssText = 'display: inline-block; font-weight: 700; color: inherit; text-decoration: underline;';
+        mailFallback.textContent = 'Solicitar via E-mail →';
+
+        actions.appendChild(waFallback);
+        actions.appendChild(mailFallback);
+        return actions;
+    };
+
     const openAuthModal = (docName) => {
         currentRequestedDoc = docName || "Apresentação Executiva";
         if (requestedDocNameEl) requestedDocNameEl.textContent = currentRequestedDoc;
@@ -215,6 +238,9 @@ document.addEventListener('DOMContentLoaded', () => {
         if (authDownloadModal) {
             authDownloadModal.classList.add('active');
             document.body.style.overflow = 'hidden';
+            setTimeout(() => {
+                document.getElementById('authName')?.focus();
+            }, 120);
         }
     };
 
@@ -225,12 +251,12 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
-    btnRequestDocs.forEach(btn => {
-        btn.addEventListener('click', (e) => {
-            e.preventDefault();
-            const docName = btn.getAttribute('data-document') || "Apresentação Executiva";
-            openAuthModal(docName);
-        });
+    document.addEventListener('click', (e) => {
+        const trigger = e.target.closest('.btn-request-doc');
+        if (!trigger) return;
+        e.preventDefault();
+        const docName = trigger.getAttribute('data-document') || "Apresentação Executiva";
+        openAuthModal(docName);
     });
 
     if (closeAuthModalBtn) closeAuthModalBtn.addEventListener('click', closeAuthModal);
@@ -244,14 +270,56 @@ document.addEventListener('DOMContentLoaded', () => {
     if (authDownloadForm) {
         authDownloadForm.addEventListener('submit', async (e) => {
             e.preventDefault();
-            const name = document.getElementById('authName')?.value.trim() || '';
-            const email = document.getElementById('authEmail')?.value.trim() || '';
-            const company = document.getElementById('authCompany')?.value.trim() || '';
-            const reason = document.getElementById('authReason')?.value.trim() || '';
+            const nameInput = document.getElementById('authName');
+            const emailInput = document.getElementById('authEmail');
+            const companyInput = document.getElementById('authCompany');
+            const reasonInput = document.getElementById('authReason');
+
+            const name = nameInput?.value.trim() || '';
+            const email = emailInput?.value.trim() || '';
+            const company = companyInput?.value.trim() || '';
+            const reason = reasonInput?.value.trim() || '';
             const submitBtn = authDownloadForm.querySelector('button[type="submit"]');
             const feedbackEl = getAuthFeedbackEl();
             const originalBtnHtml = submitBtn ? submitBtn.innerHTML : '';
             const basePrefix = getRootPrefix();
+
+            if (!name || !email || !company || !reason) {
+                if (feedbackEl) {
+                    const warnBox = document.createElement('div');
+                    warnBox.style.cssText = 'padding: 12px 14px; border-radius: 12px; background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.35); color: #92400E; text-align: left; font-size: 0.8125rem; line-height: 1.45;';
+                    warnBox.textContent = 'Preencha todos os campos obrigatórios antes de solicitar o envio.';
+                    feedbackEl.replaceChildren(warnBox);
+                }
+                const firstMissing = [nameInput, emailInput, companyInput, reasonInput].find(el => el && !el.value.trim());
+                firstMissing?.focus();
+                return;
+            }
+
+            if (window.location.protocol === 'file:') {
+                if (feedbackEl) {
+                    const localBox = document.createElement('div');
+                    localBox.style.cssText = 'padding: 14px 16px; border-radius: 14px; background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.35); color: #92400E; text-align: left; font-size: 0.8125rem; line-height: 1.5;';
+
+                    const msg = document.createElement('p');
+                    msg.style.cssText = 'margin: 0 0 10px 0;';
+                    msg.textContent = 'O envio automático por e-mail funciona apenas no site publicado (https://giovanialmeida.store), pois navegadores bloqueiam formulários externos via arquivo local (file://).';
+
+                    const openLocal = document.createElement('a');
+                    openLocal.href = `${basePrefix}apresentacao.html`;
+                    openLocal.target = '_blank';
+                    openLocal.rel = 'noopener noreferrer';
+                    openLocal.className = 'btn btn-primary w-full';
+                    openLocal.style.cssText = 'display: inline-flex; width: 100%; justify-content: center; align-items: center; gap: 6px; padding: 10px 16px; border-radius: 999px; text-decoration: none; font-size: 0.85rem; margin-bottom: 6px;';
+                    openLocal.textContent = 'Abrir Apresentação Localmente →';
+
+                    localBox.appendChild(msg);
+                    localBox.appendChild(openLocal);
+                    localBox.appendChild(createFallbackActions(name, email, company, reason));
+                    feedbackEl.replaceChildren(localBox);
+                }
+                return;
+            }
 
             if (submitBtn) {
                 submitBtn.disabled = true;
@@ -278,8 +346,8 @@ document.addEventListener('DOMContentLoaded', () => {
                         'Accept': 'application/json'
                     },
                     body: JSON.stringify({
-                        Nome: name,
-                        email: email,
+                        name,
+                        email,
                         Empresa: company,
                         Finalidade: reason,
                         Material_Solicitado: currentRequestedDoc,
@@ -288,69 +356,79 @@ document.addEventListener('DOMContentLoaded', () => {
                         _subject: `Novo acesso solicitado à Apresentação — ${company || name}`,
                         _template: 'table',
                         _captcha: 'false',
-                        _replyto: email,
                         _autoresponse: autoresponseMsg
                     })
                 });
 
                 const data = await res.json().catch(() => ({}));
-                if (!res.ok || (data.success !== true && data.success !== 'true')) {
-                    throw new Error(data.message || 'Falha ao enviar solicitação.');
+                const serverMsg = String(data.message || '');
+
+                if (res.ok && (data.success === true || data.success === 'true')) {
+                    if (typeof gtag === 'function') {
+                        gtag('event', 'presentation_lead', {
+                            company,
+                            reason,
+                            document_name: currentRequestedDoc
+                        });
+                    }
+
+                    if (feedbackEl) {
+                        const box = document.createElement('div');
+                        box.style.cssText = 'padding: 14px 16px; border-radius: 14px; background: rgba(48, 209, 88, 0.12); border: 1px solid rgba(48, 209, 88, 0.35); color: #166534; text-align: left; line-height: 1.5;';
+
+                        const title = document.createElement('strong');
+                        title.style.display = 'block';
+                        title.style.marginBottom = '4px';
+                        title.textContent = `Apresentação enviada para ${email}`;
+
+                        const desc = document.createElement('span');
+                        desc.style.display = 'block';
+                        desc.style.fontSize = '0.8125rem';
+                        desc.style.marginBottom = '10px';
+                        desc.textContent = 'Confira sua caixa de entrada ou spam. Você também pode abrir agora:';
+
+                        const openLink = document.createElement('a');
+                        openLink.href = `${basePrefix}apresentacao.html`;
+                        openLink.target = '_blank';
+                        openLink.rel = 'noopener noreferrer';
+                        openLink.className = 'btn btn-primary w-full';
+                        openLink.style.cssText = 'display: inline-flex; width: 100%; justify-content: center; align-items: center; gap: 6px; padding: 10px 16px; border-radius: 999px; text-decoration: none; font-size: 0.85rem;';
+                        openLink.textContent = 'Abrir Apresentação Executiva →';
+
+                        box.appendChild(title);
+                        box.appendChild(desc);
+                        box.appendChild(openLink);
+                        feedbackEl.appendChild(box);
+                    }
+
+                    authDownloadForm.reset();
+                } else if (serverMsg.toLowerCase().includes('activat')) {
+                    if (feedbackEl) {
+                        const actBox = document.createElement('div');
+                        actBox.style.cssText = 'padding: 14px 16px; border-radius: 14px; background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.35); color: #92400E; text-align: left; font-size: 0.8125rem; line-height: 1.5;';
+
+                        const actTitle = document.createElement('strong');
+                        actTitle.style.cssText = 'display: block; margin-bottom: 4px;';
+                        actTitle.textContent = 'Ativação inicial pendente no serviço de e-mail';
+
+                        const actDesc = document.createElement('span');
+                        actDesc.style.cssText = 'display: block;';
+                        actDesc.textContent = 'O serviço acabou de enviar um link de ativação única para contato@giovanialmeida.com. Assim que o proprietário confirmar uma única vez, os próximos envios serão automáticos. Enquanto isso, solicite por aqui:';
+
+                        actBox.appendChild(actTitle);
+                        actBox.appendChild(actDesc);
+                        actBox.appendChild(createFallbackActions(name, email, company, reason));
+                        feedbackEl.appendChild(actBox);
+                    }
+                } else {
+                    throw new Error(serverMsg || 'Falha ao enviar solicitação.');
                 }
-
-                if (typeof gtag === 'function') {
-                    gtag('event', 'presentation_lead', {
-                        company,
-                        reason,
-                        document_name: currentRequestedDoc
-                    });
-                }
-
-                if (feedbackEl) {
-                    const box = document.createElement('div');
-                    box.style.cssText = 'padding: 14px 16px; border-radius: 14px; background: rgba(48, 209, 88, 0.12); border: 1px solid rgba(48, 209, 88, 0.35); color: #166534; text-align: left; line-height: 1.5;';
-
-                    const title = document.createElement('strong');
-                    title.style.display = 'block';
-                    title.style.marginBottom = '4px';
-                    title.textContent = `Apresentação enviada para ${email}`;
-
-                    const desc = document.createElement('span');
-                    desc.style.display = 'block';
-                    desc.style.fontSize = '0.8125rem';
-                    desc.style.marginBottom = '10px';
-                    desc.textContent = 'Confira sua caixa de entrada ou spam. Você também pode abrir agora:';
-
-                    const openLink = document.createElement('a');
-                    openLink.href = `${basePrefix}apresentacao.html`;
-                    openLink.target = '_blank';
-                    openLink.rel = 'noopener noreferrer';
-                    openLink.className = 'btn btn-primary w-full';
-                    openLink.style.cssText = 'display: inline-flex; width: 100%; justify-content: center; align-items: center; gap: 6px; padding: 10px 16px; border-radius: 999px; text-decoration: none; font-size: 0.85rem;';
-                    openLink.textContent = 'Abrir Apresentação Executiva →';
-
-                    box.appendChild(title);
-                    box.appendChild(desc);
-                    box.appendChild(openLink);
-                    feedbackEl.appendChild(box);
-                }
-
-                authDownloadForm.reset();
             } catch (err) {
                 if (feedbackEl) {
                     const errBox = document.createElement('div');
                     errBox.style.cssText = 'padding: 12px 14px; border-radius: 12px; background: rgba(255, 69, 58, 0.1); border: 1px solid rgba(255, 69, 58, 0.3); color: #991B1B; text-align: left; font-size: 0.8125rem; line-height: 1.45;';
-                    errBox.textContent = 'Não foi possível concluir o envio automático agora. Você pode solicitar diretamente pelo WhatsApp abaixo: ';
-
-                    const waFallback = document.createElement('a');
-                    const fallbackText = `Olá Giovani! Sou ${name} (${company} - ${email}) e solicitei acesso à ${currentRequestedDoc} (${reason}).`;
-                    waFallback.href = `https://wa.me/${PHONE_NUMBER}?text=${encodeURIComponent(fallbackText)}`;
-                    waFallback.target = '_blank';
-                    waFallback.rel = 'noopener noreferrer';
-                    waFallback.style.cssText = 'display: inline-block; margin-top: 6px; font-weight: 700; color: #991B1B; text-decoration: underline;';
-                    waFallback.textContent = 'Receber pelo WhatsApp →';
-
-                    errBox.appendChild(waFallback);
+                    errBox.textContent = 'Não foi possível concluir o envio automático agora. Você pode solicitar diretamente pelos canais abaixo:';
+                    errBox.appendChild(createFallbackActions(name, email, company, reason));
                     feedbackEl.appendChild(errBox);
                 }
             } finally {
@@ -403,19 +481,54 @@ document.addEventListener('DOMContentLoaded', () => {
     // -------------------------------------------------------------
     const copyEmailBtn = document.getElementById('btn-copy-email');
     if (copyEmailBtn) {
+        const showCopiedTooltip = () => {
+            const tooltip = copyEmailBtn.querySelector('.copy-tooltip');
+            if (tooltip) {
+                const originalText = tooltip.textContent;
+                tooltip.textContent = 'Copiado!';
+                setTimeout(() => {
+                    tooltip.textContent = originalText;
+                }, 2000);
+            }
+        };
+
+        const legacyCopy = (text) => {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.setAttribute('readonly', '');
+            textarea.style.cssText = 'position: fixed; top: -9999px; left: -9999px; opacity: 0;';
+            document.body.appendChild(textarea);
+            textarea.select();
+            let copied = false;
+            try {
+                copied = document.execCommand('copy');
+            } catch (_) {
+                copied = false;
+            }
+            document.body.removeChild(textarea);
+            return copied;
+        };
+
         copyEmailBtn.addEventListener('click', () => {
-            navigator.clipboard.writeText('contato@giovanialmeida.com').then(() => {
-                const tooltip = copyEmailBtn.querySelector('.copy-tooltip');
-                if (tooltip) {
-                    const originalText = tooltip.textContent;
-                    tooltip.textContent = 'Copiado!';
-                    setTimeout(() => {
-                        tooltip.textContent = originalText;
-                    }, 2000);
-                }
-            }).catch(() => {
-                window.location.href = 'mailto:contato@giovanialmeida.com';
-            });
+            const emailAddress = 'contato@giovanialmeida.com';
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(emailAddress)
+                    .then(showCopiedTooltip)
+                    .catch(() => {
+                        if (legacyCopy(emailAddress)) {
+                            showCopiedTooltip();
+                        } else {
+                            window.location.href = `mailto:${emailAddress}`;
+                        }
+                    });
+                return;
+            }
+
+            if (legacyCopy(emailAddress)) {
+                showCopiedTooltip();
+            } else {
+                window.location.href = `mailto:${emailAddress}`;
+            }
         });
     }
 
